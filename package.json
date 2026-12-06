@@ -19,7 +19,9 @@
         "lint": "eslint && npm run typecheck",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "update": "rm -rf node_modules package-lock.json && ncu -u && npm install"
+        "update": "rm -rf node_modules package-lock.json && ncu -u && npm install",
+        "coverage": "node --disable-warning=ExperimentalWarning scripts/coverage-report.ts",
+        "sync-surface": "node --disable-warning=ExperimentalWarning scripts/sync-surface.ts"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

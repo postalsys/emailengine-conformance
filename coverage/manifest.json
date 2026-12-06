@@ -1,0 +1,2385 @@
+{
+    "about": "The coverage manifest of the conformance suite, see src/coverage.ts and docs/coverage.md",
+    "items": {
+        "area:account-lifecycle": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Create, update, delete, reconnect, flush, hosted authentication form, autodiscovery"
+        },
+        "area:admin-ui": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Login methods, CSRF, every admin flow, queue browser, message browser, API reference, TLS page, hosted form languages"
+        },
+        "area:ai-features": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Summaries, pre-processing conditions, model listing; on the Rust build a stored filter script sends nothing and warns"
+        },
+        "area:bounces-complaints-autoreplies": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Detection and the resulting webhooks, corpora delivered through ImapKit"
+        },
+        "area:configuration-and-cli": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Flags, TOML, environment, the _FILE convention, every CLI subcommand"
+        },
+        "area:data-compatibility": {
+            "status": "planned",
+            "phase": 6,
+            "note": "Encoding vectors, snapshots in both directions, key schema, queue interoperability"
+        },
+        "area:export": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Create, progress, download, encryption, NDJSON content, completion and failure events"
+        },
+        "area:gmail-api": {
+            "status": "planned",
+            "phase": 4,
+            "note": "Sync, labels, threads, send, drafts, Pub/Sub and polling fallback, service accounts"
+        },
+        "area:graph-api": {
+            "status": "planned",
+            "phase": 4,
+            "note": "Sync, folders, send, drafts, subscriptions, lifecycle events, fallback poll, shared mailboxes"
+        },
+        "area:imap-proxy": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Login, passthrough, OAuth accounts, client limit, PROXY protocol"
+        },
+        "area:imap-resilience": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Auth failure parking, auth flapping, connect errors, phantom folders, stale view, learned IDLE interval, reconnect backoff"
+        },
+        "area:imap-sync": {
+            "status": "planned",
+            "phase": 3,
+            "note": "All message and mailbox events, initial sync, resync, special-use folders, subconnections"
+        },
+        "area:library-parity": {
+            "status": "planned",
+            "phase": 5,
+            "note": "MIME parsing, composition, address parsing, encodings, bounce classification corpora"
+        },
+        "area:licensing": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Validation request, grace handling, worker suspension without a license"
+        },
+        "area:mailbox-api": {
+            "status": "planned",
+            "phase": 3,
+            "note": "List, create, rename, delete, counters"
+        },
+        "area:mcp": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Protocol, tool list, scopes, consent page"
+        },
+        "area:message-api": {
+            "status": "planned",
+            "phase": 3,
+            "note": "List, search through the journal, details, text, raw source, attachments, flags and labels, move, delete, upload, bulk actions"
+        },
+        "area:message-content": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Parsed output for the MIME corpus, web-safe HTML, thread collapse, calendar events, OTP tokens"
+        },
+        "area:network-egress": {
+            "status": "planned",
+            "phase": 5,
+            "note": "SOCKS and HTTP proxies for IMAP, SMTP and HTTP, local address strategies"
+        },
+        "area:oauth2-applications": {
+            "status": "planned",
+            "phase": 4,
+            "note": "App CRUD, authorization flow, token refresh, revoke on delete, app verification"
+        },
+        "area:openapi-and-validation": {
+            "status": "planned",
+            "phase": 5,
+            "note": "/swagger.json and the error body of every route on invalid input"
+        },
+        "area:operations": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Health, metrics, stats, logs API, log line schema, security headers, CSP"
+        },
+        "area:packaging": {
+            "status": "planned",
+            "phase": 7,
+            "note": "Binary starts, reports its version, installs as a service, on each target platform"
+        },
+        "area:process-behaviour": {
+            "status": "planned",
+            "phase": 6,
+            "note": "Account reassignment, kill during send without a duplicate, graceful shutdown, Redis reconnect"
+        },
+        "area:scale": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Around 100 accounts connect, sync and send; reassignment, connection limits, no backoff storms after a fixture restart"
+        },
+        "area:settings": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Round trip of every key, environment overrides, prepared settings, privileged keys"
+        },
+        "area:smtp-server": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Auth, STARTTLS and implicit TLS, PROXY protocol, size limit, client limit, queueing"
+        },
+        "area:submit-and-outbox": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Submit, mail merge, templates, reply and forward, scheduled send, idempotency, drafts, sent copy, retries, delivery errors, gateways, composed MIME"
+        },
+        "area:templates": {
+            "status": "planned",
+            "phase": 5,
+            "note": "CRUD and rendering against the template corpus"
+        },
+        "area:tls-and-acme": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Certificate precedence, upload, issuance, renewal, self-signed fallback"
+        },
+        "area:tokens-and-access-control": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Scopes, permission matrix, address restrictions, audit log, prepared token"
+        },
+        "area:tracking-and-unsubscribe": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Open and click tracking, signatures, lists and blocklists"
+        },
+        "area:webhooks": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Targets, routes with conditions and templates, signatures, headers, retries, timeout penalty, egress policy, redirects"
+        },
+        "cli:(server)": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:check-bounce": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:encrypt": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:export": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:help": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:license": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:license export": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:license import": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:password": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:scan": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:tokens": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:tokens export": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:tokens import": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:tokens issue": {
+            "status": "planned",
+            "phase": 2
+        },
+        "cli:version": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_ACME_DIRECTORY_URL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_ACME_ENVIRONMENT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_ADMIN_ACCESS_ADDRESSES": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_API_PROXY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_API_PROXY_ADDRESSES": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_API_TLS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_API_TLS_*": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_BEACON_DISABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_CHUNK_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_CONNECTION_SETUP_DELAY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_CORS_MAX_AGE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_CORS_ORIGIN": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_CSP_MODE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_DISABLE_COMPRESSION": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_DISABLE_MESSAGE_BROWSER": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_DISABLE_SETUP_WARNINGS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_DISABLE_THREAD_COLLAPSE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_DOCEAN": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_ENABLE_OAUTH_TOKENS_API": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_EXPORT_MAX_AGE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_EXPORT_PATH": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_EXPORT_QC": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_EXPORT_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_FETCH_BATCH_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_FETCH_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_GCP_METADATA_HOST": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_GMAIL_FALLBACK_POLL_INTERVAL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_HOST": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_HTTP_PROXY_ENABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_HTTP_PROXY_URL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAPPROXY_MAX_CLIENTS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAPPROXY_TLS_*": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_PROXY_ENABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_PROXY_HOST": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_PROXY_PORT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_PROXY_PROXY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_PROXY_SECRET": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_SOCKET_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_IMAP_STALE_CHECK_INTERVAL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_INSTALL_SCRIPT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_LOG_LEVEL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_LOG_RAW": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_LOG_REDACT_HEADERS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MAX_BODY_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MAX_IMAP_AUTH_FAILURE_TIME": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MAX_PAYLOAD_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MAX_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MAX_SMTP_MESSAGE_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_MCP_ENABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_NOTIFY_QC": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_OUTLOOK_FALLBACK_POLL_INTERVAL": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_PORT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_PREPARED_LICENSE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_PREPARED_PASSWORD": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_PREPARED_TOKEN": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_QUEUE_KEEP_FAILED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_QUEUE_KEEP_FAILED_AGE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_QUEUE_KEEP_FAILED_CONTENT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_QUEUE_KEEP_FAILED_CONTENT_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_QUEUE_REMOVE_AFTER": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_REDIS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_REDIS_PREFIX": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_REDIS_TLS_REJECT_UNAUTHORIZED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_REQUIRE_API_AUTH": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SECRET": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SETTINGS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_ENABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_HOST": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_MAX_CLIENTS": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_PORT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_PROXY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_SECRET": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SMTP_TLS_*": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SUBMIT_DELAY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_SUBMIT_QC": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_TLS_CIPHERS": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:tls-ciphers"
+        },
+        "env:EENGINE_TLS_MIN_DH_SIZE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_TLS_MIN_VERSION": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_TOKEN_LOG_AGE": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_TOKEN_LOG_ENTRIES": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_UPDATE_CHECK_DISABLED": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_WEBHOOK_EGRESS_POLICY": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_WEBHOOK_TIMEOUT": {
+            "status": "planned",
+            "phase": 2
+        },
+        "env:EENGINE_WORKERS": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_WORKERS_API": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_WORKERS_EXPORT": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_WORKERS_SUBMIT": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "env:EENGINE_WORKERS_WEBHOOKS": {
+            "status": "planned",
+            "phase": 2,
+            "note": "see runtime:worker-counts"
+        },
+        "event:accountAdded": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:accountDeleted": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:accountInitialized": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:authenticationError": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:authenticationSuccess": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:connectError": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:exportCompleted": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:exportFailed": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:listSubscribe": {
+            "status": "planned",
+            "phase": 2
+        },
+        "event:listUnsubscribe": {
+            "status": "planned",
+            "phase": 2
+        },
+        "event:mailboxDeleted": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:mailboxNew": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:mailboxReset": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageBounce": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageComplaint": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageDeleted": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageDeliveryError": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageFailed": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageMissing": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageNew": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageSent": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:messageUpdated": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:test": {
+            "status": "planned",
+            "phase": 3
+        },
+        "event:trackClick": {
+            "status": "planned",
+            "phase": 2
+        },
+        "event:trackOpen": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:* /{any*}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:DELETE /admin/accounts/{account}/export/{exportId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /mcp": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:DELETE /v1/account/{account}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/export/{exportId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/mailbox": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/message/{message}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/outbox/{queueId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/webhooks/failed/{delivery}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/blocklist/{listId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/blocklists/{listId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/gateway/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/license": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/logs/{account}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/oauth2/{app}": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:DELETE /v1/outbox/{queueId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:DELETE /v1/templates/account/{account}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/templates/template/{template}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/token/{token}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:DELETE /v1/tokens/{token}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:DELETE /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:DELETE /v1/webhooks/failed/{delivery}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /.well-known/acme-challenge/{token}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /.well-known/oauth-authorization-server": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /.well-known/oauth-protected-resource/{suffix?}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /LICENSE.txt": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /LICENSE_EMAILENGINE.txt": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /accounts/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/account/passkeys": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/account/password": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/account/security": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/suggestions": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/browse": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/export/{exportId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/export/{exportId}/download": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/exports": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/logs.txt": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/bull-board": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/bull-board/{path*}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/changes": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/ai": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/branding": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/email-processing": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/imap-proxy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/license": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/logging": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/mcp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/network": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/oauth": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/oauth/app/{app}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/oauth/edit/{app}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/oauth/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/oauth/subscriptions": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/security": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/service": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/smtp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/tls": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/tls/upload": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/config/webhooks": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/gateways": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/gateways/edit/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/gateways/gateway/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/gateways/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/internals": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/internals/thread/{threadId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/legal": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/legal/sbom.json": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/login": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/login/oidc": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/login/okta": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/logout": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/mcp/authorize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/queues": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/queues/counts": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/queues/{queue}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/queues/{queue}/jobs/{jobId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/reference": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/reference/token": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/reference/{tag}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/suppression-lists": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/suppression-lists/list/{listId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/swagger": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/templates": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/templates/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/templates/template/{template}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/templates/template/{template}/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/tokens": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/tokens/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/tokens/token/{token}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/totp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/upgrade": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/webhooks": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/webhooks/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/webhooks/webhook/{webhook}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /admin/webhooks/webhook/{webhook}/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /favicon.ico": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /health": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /health/live": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /health/ready": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /license.html": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /licenses.html": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /mcp": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /metrics": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /oauth": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:GET /open.gif": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /redirect": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /robots.txt": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /sbom.json": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /static/{file*}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /swagger.json": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /unsubscribe": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/account/{account}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/attachment/{attachment}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/export/{exportId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/export/{exportId}/download": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/exports": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/mailboxes": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/message/{message}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/message/{message}/source": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/messages": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/oauth-token": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/outbox": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/outbox/{queueId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/server-signatures": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/text/{text}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/thread/{thread}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/account/{account}/webhooks/failed": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/accounts": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/autoconfig": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/blocklist/{listId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/blocklists": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/changes": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/delivery-test/check/{deliveryTest}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/gateway/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/gateways": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/license": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/logs/{account}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/oauth2": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:GET /v1/oauth2/{app}": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:GET /v1/outbox": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/outbox/{queueId}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:GET /v1/pubsub/status": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/settings": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/settings/queue/{queue}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/stats": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/templates": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/templates/template/{template}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/tokens": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /v1/tokens/account/{account}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /v1/tokens/{token}": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /v1/tokens/{token}/log": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:GET /v1/webhookRoutes": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:GET /v1/webhooks/failed": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /accounts/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /accounts/new/imap": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /accounts/new/imap/server": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /accounts/new/imap/settings": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /accounts/new/imap/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/logout-all": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/passkeys/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/passkeys/register/options": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/passkeys/register/verify": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/password": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/tfa/disable": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/account/tfa/enable": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/bulk": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/export": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/logs": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/logs-flush": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/reconnect": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/resume": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/accounts/{account}/sync": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/ai": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/ai/reload-models": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/ai/test-filter": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/ai/test-prompt": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/branding": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/branding/preview": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/browser": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/clear-error": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/email-processing": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/imap-proxy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/license": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/license/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/license/recheck": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/license/trial": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/logging": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/logging/reconnect": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/mcp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/network": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/network/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/network/reload": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/app/{app}/add-account": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/metadata-probe": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/subscriptions": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/verify/{app}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/security": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/service": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/service/clean": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/smtp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/hostnames": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/hostnames/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/listeners": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/preflight": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/request": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/tls/upload": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/webhooks": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/webhooks/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/dbsc/refresh": {
+            "status": "dropped",
+            "reason": "DBSC (device-bound admin sessions) does not carry over, a plan decision"
+        },
+        "route:POST /admin/dbsc/start": {
+            "status": "dropped",
+            "reason": "DBSC (device-bound admin sessions) does not carry over, a plan decision"
+        },
+        "route:POST /admin/gateways/delete/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/gateways/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/gateways/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/gateways/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/internals/kill": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/internals/snapshot": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/login": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/login/oidc": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/login/okta": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/mcp/authorize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/passkey/auth/options": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/passkey/auth/verify": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/clean": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/jobs/{jobId}/promote": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/jobs/{jobId}/remove": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/jobs/{jobId}/retry": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/pause": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/queues/{queue}/resume": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/reference/token": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/reference/token/revoke": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/smtp/check-test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/smtp/create-test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/suppression-lists/add": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/suppression-lists/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/suppression-lists/list/{listId}/remove": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/templates/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/templates/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/templates/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/templates/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/tokens/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/tokens/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/tokens/{token}/bulk": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/totp": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/webhooks/delete": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/webhooks/edit": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/webhooks/new": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/webhooks/test-filter": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /mcp": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /mcp/oauth/register": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /mcp/oauth/token": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /oauth/msg/lifecycle": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:POST /oauth/msg/notification": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:POST /unsubscribe": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /unsubscribe/address": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/account": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/export": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/mailbox": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/message": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/message/{message}/submit": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/outbox/{queueId}/promote": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/outbox/{queueId}/retry": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/search": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/submit": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/authentication/form": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/autoconfig": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/blocklist/{listId}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/delivery-test/account/{account}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/gateway": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/gateway/{gateway}/verify": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/license": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/oauth2": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:POST /v1/oauth2/{app}/verify": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:POST /v1/outbox/{queueId}/promote": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/outbox/{queueId}/retry": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:POST /v1/settings": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/templates/template": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/token": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /v1/tokens": {
+            "status": "planned",
+            "phase": 2
+        },
+        "route:POST /v1/verifyAccount": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/webhookRoutes": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/webhooks/failed/{delivery}/retry": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /v1/webhooks/test": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:PUT /v1/account/{account}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/flush": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/mailbox": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/message/{message}": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/message/{message}/move": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/messages": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/messages/delete": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/messages/move": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/reconnect": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/resume": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/account/{account}/sync": {
+            "status": "planned",
+            "phase": 3
+        },
+        "route:PUT /v1/gateway/edit/{gateway}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:PUT /v1/oauth2/{app}": {
+            "status": "planned",
+            "phase": 4
+        },
+        "route:PUT /v1/settings/queue/{queue}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:PUT /v1/templates/template/{template}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:PUT /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+            "status": "planned",
+            "phase": 5
+        },
+        "runtime:log-fields": {
+            "status": "planned",
+            "phase": 5,
+            "note": "pino fields (numeric level, time, msg, pid, hostname) are kept through the documented log schema",
+            "decision": "keep"
+        },
+        "runtime:node-extra-ca": {
+            "status": "planned",
+            "phase": 2,
+            "note": "NODE_EXTRA_CA_CERTS and other Node variables are replaced by the neutral extra CA setting",
+            "decision": "replace"
+        },
+        "runtime:node-metrics": {
+            "status": "dropped",
+            "decision": "drop",
+            "reason": "nodejs_* and process_* default metrics, thread_starts and thread_stops describe the Node runtime; the EmailEngine metrics stay in the contract"
+        },
+        "runtime:tls-ciphers": {
+            "status": "planned",
+            "phase": 5,
+            "note": "OpenSSL cipher strings in EENGINE_*_TLS_CIPHERS are mapped to the TLS stack of the build, an unmappable name is an error",
+            "decision": "map"
+        },
+        "runtime:worker-counts": {
+            "status": "planned",
+            "phase": 2,
+            "note": "EENGINE_WORKERS, EENGINE_WORKERS_*, EENGINE_*_QC: accepted and documented; a build may map them to its own concurrency or ignore them with a startup notice",
+            "decision": "keep"
+        },
+        "setting:apiTLSCertificate": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:authServer": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:dbscEnabled": {
+            "status": "dropped",
+            "reason": "DBSC (device-bound admin sessions) does not carry over, a plan decision"
+        },
+        "setting:deliveryAttempts": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:disableThreadCollapse": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:documentStoreEnabled": {
+            "status": "dropped",
+            "reason": "deprecated: accepted and ignored until it is removed, nothing to verify beyond acceptance"
+        },
+        "setting:enableApiProxy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxAge": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxConcurrent": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxGlobalConcurrent": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxMessageSize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxMessages": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:exportMaxSize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:generateEmailSummary": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:generateRiskAssessment": {
+            "status": "dropped",
+            "reason": "deprecated: accepted and ignored until it is removed, nothing to verify beyond acceptance"
+        },
+        "setting:gmailExportBatchSize": {
+            "status": "planned",
+            "phase": 4
+        },
+        "setting:gmailSubscriptionTtl": {
+            "status": "planned",
+            "phase": 4
+        },
+        "setting:httpProxyEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:httpProxyUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:ignoreMailCertErrors": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapClientName": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapClientSupportUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapClientVendor": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapClientVersion": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapIndexer": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerHost": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerPassword": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerPort": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerProxy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerTLSCertificate": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapProxyServerTLSEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:imapStrategy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:inboxNewOnly": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:localAddresses": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:locale": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:logs": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:mcpEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:mcpOAuthEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notificationBaseUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyAttachmentSize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyAttachments": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyCalendarEvents": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyHeaders": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyText": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyTextSize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:notifyWebSafeHtml": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiAPIKey": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiAPIUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiGenerateEmbeddings": {
+            "status": "dropped",
+            "reason": "deprecated: accepted and ignored until it is removed, nothing to verify beyond acceptance"
+        },
+        "setting:openAiMaxTokens": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiModel": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiPreProcessingFilter": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiPreProcessingFn": {
+            "status": "planned",
+            "phase": 5,
+            "note": "the Rust build keeps the stored value and fails closed: nothing goes to the provider and the logs and admin UI say why"
+        },
+        "setting:openAiPrompt": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiReasoningEffort": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiTemperature": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:openAiTopP": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:outlookExportBatchSize": {
+            "status": "planned",
+            "phase": 4
+        },
+        "setting:pageBrandName": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:proxyEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:proxyUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:queueKeep": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:queueKeepFailed": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:queueKeepFailedAge": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:queueKeepFailedContent": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:queueKeepFailedContentSize": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:resolveGmailCategories": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:scriptEnv": {
+            "status": "dropped",
+            "reason": "feeds only the webhook route scripts and the AI filter script, which do not carry over"
+        },
+        "setting:sentryDsn": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:sentryEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:serviceSecret": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:serviceUrl": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpEhloName": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerAuthEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerHost": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerPassword": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerPort": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerProxy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerTLSCertificate": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpServerTLSEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:smtpStrategy": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:templateHeader": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:templateHtmlHead": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:timezone": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:tlsHostnames": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:tlsProvisioning": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:tokenAuditLog": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:tokenLogAge": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:tokenLogEntries": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:trackClicks": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:trackOpens": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:trackSentMessages": {
+            "status": "dropped",
+            "reason": "deprecated: accepted and ignored until it is removed, nothing to verify beyond acceptance"
+        },
+        "setting:webhookEvents": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhookRouteTargetHosts": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhooks": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhooksCustomHeaders": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhooksDeliveryAttempts": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhooksEnabled": {
+            "status": "planned",
+            "phase": 5
+        },
+        "setting:webhooksRetryDelay": {
+            "status": "planned",
+            "phase": 5
+        }
+    }
+}
