@@ -2,6 +2,21 @@
 
 Phase 1, Dec 6, 2026, against ImapKit 5.6.0. Sizes: S under a day, M a few days, L a week or more.
 
+## Update for ImapKit 6.0.0 (released Dec 6, 2026)
+
+The audit below was made against 5.6.0. ImapKit 6.0.0 gives every user a mail store of its own and closes these gaps:
+
+- **Many accounts:** each user has an independent mailbox tree, built on first use from the `storage` option or `users[name].storage`. `store: 'owner'` shares a store when a test needs it. One process and one port serve 1,000 accounts in the benchmark, so the `scale` tier needs no launcher.
+- **Generated users:** `userTemplate`, `--users=N`, `--user-pattern` (with XOAUTH2 tokens), and users files.
+- **Per-account control:** `/v1/accounts/{user}/...` for every mailbox and message route, `control.account(user)`, `GET /v1/accounts`.
+- **`[LIMIT]`:** `maxConnections`, per server or per user.
+- **Faults per account:** script rules match `user` by name, list or pattern, and `chance` draws per user from `scriptSeed`, so the same accounts fault on every run.
+- **UIDVALIDITY per account:** `uidvalidity: 'perAccount'` catches a client that mixes accounts up.
+- **Counters:** `GET /v1/stats` and `/v1/accounts/{user}/stats` count commands by result, logins and bytes per account. That covers the "request counts within a tolerance" rule, but not the journal of what was asked.
+- **SMTP:** with several accounts, AUTH with the IMAP password is required and the message lands in that user's INBOX.
+
+Still open after 6.0.0: the stored request journal (IMAP arguments, SMTP envelope), scriptable SMTP replies per stage and recipient, JSON-able `replace` and freeze-view script actions, named capability profiles, TLS certificate flags, SMTP OAUTHBEARER, a groups claim, the JWT bearer grant, and the protocol-neutral store the Gmail and Graph emulators need.
+
 **Bottom line:** ImapKit already covers most of the IMAP fixture work. It has a REST control API with live updates to connected clients, scripted faults over REST, capability plugins and an OAuth provider. The gaps are a stored request journal, scriptable SMTP, separate mailboxes per account, a few OAuth extras (groups claim, JWT exchange), and the whole Gmail and Graph emulator layer, where the store's design is the biggest obstacle.
 
 **EmailEngine's own tests never use ImapKit.** A grep of `test/`, `test/integration` and `test/e2e` finds nothing. They use hand-written `net.createServer` mocks (`test/integration/helpers.js:151` `startMockImapServer`, `phantom-folder-test.js`, `imap4rev2-disable-test.js`, `auth-success-flap-test.js`, `imap-max-idle-time-test.js`), Ethereal and a Dovecot tier. What is proven in practice comes from Inbox Classic: `inbox-classic/core/e2e/harness.mjs` runs ImapKit with every plugin, plus SMTP, REST and OAuth. Its Rust tests mostly call `/v1/script/rules` (21 call sites), `/v1/oauth/tokens`, `token-faults`, `tokens/expire`, `tokens/revoke`, `decisions`, `/v1/mailboxes/*`, `uidvalidity`, `rename` and `/v1/sessions`. It also starts a second server for a second account, because all users share one mailbox tree.
