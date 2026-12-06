@@ -23,4 +23,4 @@ npm test
 
 ## License
 
-Licensed under the [EmailEngine License Agreement](LICENSE_EMAILENGINE.txt).
+Licensed under the [EmailEngine License Agreement](LICENSE_EMAILENGINE.txt). The agreement applies to this suite as part of EmailEngine. Running the suite to develop, test or verify EmailEngine builds is permitted, and does not need a license key of your own.
