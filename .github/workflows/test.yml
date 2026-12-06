@@ -52,3 +52,80 @@ jobs:
             - run: npm ci
             - name: Run tests
               run: npm test
+
+    # The scenarios against EmailEngine's master branch, on every platform pull request CI covers
+    # for EmailEngine. The build is started from its source (node bin/emailengine.js); Redis comes
+    # from a service container on Linux, Homebrew on macOS and Memurai on Windows, which cannot
+    # run service containers. A run without the EE_CI_LICENSE_TOKEN secret (a fork) runs unlicensed
+    scenarios:
+        name: Scenarios (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-24.04, macos-15, windows-2025]
+        services:
+            redis:
+                image: ${{ matrix.os == 'ubuntu-24.04' && 'redis:8.2.10-alpine' || '' }}
+                ports:
+                    - 6379:6379
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - name: Check out EmailEngine
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: postalsys/emailengine
+                  path: emailengine
+            - name: Use Node.js 24
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: |
+                      package-lock.json
+                      emailengine/package-lock.json
+            - name: Wait for Redis (Linux)
+              if: runner.os == 'Linux'
+              run: |
+                  for i in $(seq 1 30); do
+                      if (exec 3<>/dev/tcp/127.0.0.1/6379) 2>/dev/null; then exit 0; fi
+                      sleep 1
+                  done
+                  echo "redis never answered" >&2
+                  exit 1
+            - name: Start Redis (macOS)
+              if: runner.os == 'macOS'
+              env:
+                  HOMEBREW_NO_AUTO_UPDATE: '1'
+              run: |
+                  brew install redis
+                  redis-server --daemonize yes
+                  for i in $(seq 1 30); do
+                      if redis-cli ping; then exit 0; fi
+                      sleep 1
+                  done
+                  echo "redis never answered" >&2
+                  exit 1
+            - name: Start Memurai (Windows)
+              if: runner.os == 'Windows'
+              shell: pwsh
+              run: |
+                  choco install memurai-developer --no-progress -y
+                  for ($i = 0; $i -lt 30; $i++) {
+                      & "C:\Program Files\Memurai\memurai-cli.exe" ping
+                      if ($LASTEXITCODE -eq 0) { exit 0 }
+                      Start-Sleep -Seconds 1
+                  }
+                  Write-Error "Memurai never answered"
+                  exit 1
+            - run: npm ci
+            - name: Install EmailEngine
+              run: npm ci --omit=dev
+              working-directory: emailengine
+            - name: Run the scenarios
+              run: npm run scenarios
+              env:
+                  EE_SUT_CMD: node ${{ github.workspace }}/emailengine/bin/emailengine.js
+                  EE_SUT_REDIS: redis://127.0.0.1:6379/14
+                  EE_CI_LICENSE_TOKEN: ${{ secrets.EE_CI_LICENSE_TOKEN }}

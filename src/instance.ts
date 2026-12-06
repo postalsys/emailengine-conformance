@@ -1,0 +1,145 @@
+// One running build under test, with the fixtures every scenario needs: a flushed Redis database,
+// the fake license server, the no-egress guard, a license when the run has a CI token, and an API
+// token minted through the build's own CLI. A scenario gets an Instance and talks to it over HTTP.
+
+import { createServer } from 'node:net';
+
+import { ciLicenseToken, githubMaskCommands, mintCiLicense } from './license.ts';
+import { readSutConfig, type SutConfig } from './sut.ts';
+import { flushDatabase } from './runner/redis.ts';
+import { listenLoopback, parseJsonOrText } from './runner/net.ts';
+import { runCli, startBuild, waitForReady, type BuildProcess } from './runner/process.ts';
+import { RELEASE_PATH, startLicenseServer } from './fixtures/license-server.ts';
+import { startEgressGuard, type EgressGuard } from './fixtures/egress-guard.ts';
+import type { RecordingServer } from './fixtures/recording-server.ts';
+
+export interface InstanceOptions {
+    /** Settings applied at start, through EENGINE_SETTINGS */
+    settings?: Record<string, unknown>;
+    /** Extra environment for the build */
+    env?: Record<string, string>;
+    /** How long to wait for readiness */
+    readyTimeoutMs?: number;
+}
+
+export interface ApiResponse {
+    status: number;
+    headers: Headers;
+    body: unknown;
+}
+
+export interface Instance {
+    readonly baseUrl: string;
+    /** An API token with every scope */
+    readonly token: string;
+    /** Whether the build runs with a license, so its workers run */
+    readonly licensed: boolean;
+    readonly build: BuildProcess;
+    readonly licenseServer: RecordingServer;
+    readonly egress: EgressGuard;
+    /** Calls the API with the instance token */
+    api(method: string, path: string, body?: unknown): Promise<ApiResponse>;
+    stop(): Promise<void>;
+}
+
+/** A free TCP port on the loopback interface */
+// The port is free when it is handed out; another process could take it before the build binds it,
+// which on a loopback interface of a CI runner has not been seen
+export async function freePort(): Promise<number> {
+    const server = createServer();
+    const port = await listenLoopback(server);
+    await new Promise(resolve => server.close(resolve));
+    return port;
+}
+
+async function mintLicenseFile(): Promise<string | null> {
+    const token = ciLicenseToken();
+    if (!token) {
+        return null;
+    }
+    const license = await mintCiLicense({ token, hostname: `conformance-${process.env.GITHUB_RUN_ID || 'local'}`, hours: 1 });
+    if (process.env.GITHUB_ACTIONS === 'true') {
+        for (const line of githubMaskCommands(license.file)) {
+            process.stdout.write(`${line}\n`);
+        }
+    }
+    return license.file;
+}
+
+/** Starts the build from EE_SUT_CMD against EE_SUT_REDIS, with its fixtures */
+export async function startInstance(options: InstanceOptions = {}, config: SutConfig = readSutConfig()): Promise<Instance> {
+    await flushDatabase(config.redisUrl);
+
+    // minted before the guard exists: the one request a hermetic run makes to the internet
+    const licenseFile = await mintLicenseFile();
+
+    const licenseServer = await startLicenseServer();
+    const egress = await startEgressGuard();
+    let build: BuildProcess | null = null;
+    const stop = async () => {
+        await build?.stop();
+        await Promise.all([licenseServer.close(), egress.close()]);
+    };
+
+    let token: string;
+    let baseUrl: string;
+    try {
+        const port = await freePort();
+        baseUrl = `http://127.0.0.1:${port}`;
+        const env: Record<string, string> = Object.assign(
+            {
+                EENGINE_REDIS: config.redisUrl,
+                EENGINE_HOST: '127.0.0.1',
+                EENGINE_PORT: String(port),
+                EENGINE_LICENSE_SERVER_URL: licenseServer.url,
+                EENGINE_RELEASE_INFO_URL: `${licenseServer.url}${RELEASE_PATH}`,
+                EENGINE_HTTP_PROXY_ENABLED: 'true',
+                EENGINE_HTTP_PROXY_URL: egress.url,
+                EENGINE_LOG_LEVEL: 'info'
+            },
+            licenseFile ? { EENGINE_PREPARED_LICENSE: licenseFile } : {},
+            options.settings ? { EENGINE_SETTINGS: JSON.stringify(options.settings) } : {},
+            options.env || {}
+        );
+
+        const issued = await runCli(config.command, ['tokens', 'issue', '--scope', '*', '--description', 'conformance suite'], env);
+        token = issued.stdout.trim();
+        if (issued.status !== 0 || !/^[0-9a-f]{64}$/.test(token)) {
+            throw new Error(`Could not mint an API token with the build's CLI (status ${issued.status}): ${issued.stderr.trim() || issued.stdout.trim()}`);
+        }
+
+        const started = startBuild({ command: config.command, env });
+        build = started;
+        try {
+            await waitForReady(`${baseUrl}/health/ready`, options.readyTimeoutMs ?? 60000, () => started.isRunning());
+        } catch (err) {
+            await started.stop();
+            throw new Error(`${(err as Error).message}\nLast output of the build:\n${started.output.slice(-20).join('\n')}`, { cause: err });
+        }
+    } catch (err) {
+        // nothing a failed start opened may keep the test process alive
+        await stop();
+        throw err;
+    }
+
+    const running = build as BuildProcess;
+    return {
+        baseUrl,
+        token,
+        licensed: !!licenseFile,
+        build: running,
+        licenseServer,
+        egress,
+        async api(method, path, body) {
+            const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+            const init: RequestInit = { method, headers };
+            if (body !== undefined) {
+                headers['Content-Type'] = 'application/json';
+                init.body = JSON.stringify(body);
+            }
+            const res = await fetch(`${baseUrl}${path}`, init);
+            return { status: res.status, headers: res.headers, body: parseJsonOrText(await res.text()) };
+        },
+        stop
+    };
+}

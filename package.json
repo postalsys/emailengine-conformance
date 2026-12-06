@@ -21,7 +21,8 @@
         "format:check": "prettier --check .",
         "update": "rm -rf node_modules package-lock.json && ncu -u && npm install",
         "coverage": "node --disable-warning=ExperimentalWarning scripts/coverage-report.ts",
-        "sync-surface": "node --disable-warning=ExperimentalWarning scripts/sync-surface.ts"
+        "sync-surface": "node --disable-warning=ExperimentalWarning scripts/sync-surface.ts",
+        "scenarios": "node --test --test-concurrency=1 --disable-warning=ExperimentalWarning scenarios/*.test.ts"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

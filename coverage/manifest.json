@@ -387,6 +387,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_LICENSE_SERVER_URL": {
+            "status": "planned",
+            "phase": 2,
+            "note": "set by the runner for every run, pointing at the fake license server"
+        },
         "env:EENGINE_LOG_LEVEL": {
             "status": "planned",
             "phase": 2
@@ -479,6 +484,11 @@
         "env:EENGINE_REDIS_TLS_REJECT_UNAUTHORIZED": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_RELEASE_INFO_URL": {
+            "status": "planned",
+            "phase": 2,
+            "note": "set by the runner for every run, pointing at the fake license server"
         },
         "env:EENGINE_REQUIRE_API_AUTH": {
             "status": "planned",
