@@ -757,7 +757,10 @@
         },
         "event:mailboxNew": {
             "status": "covered",
-            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
+            "scenarios": [
+                "imap-messages: a mailbox is created, renamed, unsubscribed, and takes a moved message",
+                "imap-sync: the account connects and lists the mailboxes of the server"
+            ]
         },
         "event:mailboxReset": {
             "status": "planned",
@@ -789,7 +792,10 @@
         },
         "event:messageNew": {
             "status": "covered",
-            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
+            "scenarios": [
+                "imap-messages: uploaded messages are announced, listed and counted",
+                "imap-sync: a message delivered on the server is announced and can be read"
+            ]
         },
         "event:messageSent": {
             "status": "covered",
@@ -797,7 +803,10 @@
         },
         "event:messageUpdated": {
             "status": "covered",
-            "scenarios": ["imap-sync: flag changes and removals on the server are announced"]
+            "scenarios": [
+                "imap-messages: search finds the unseen message, and marking it seen is announced",
+                "imap-sync: flag changes and removals on the server are announced"
+            ]
         },
         "event:test": {
             "status": "planned",
@@ -1298,8 +1307,8 @@
             ]
         },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
         },
         "route:GET /v1/account/{account}/export/{exportId}": {
             "status": "planned",
@@ -1317,23 +1326,28 @@
             "status": "covered",
             "scenarios": [
                 "imap-errors: a phantom folder that refuses SELECT is skipped, the rest syncs, and nothing loops",
+                "imap-messages: uploaded messages are announced, listed and counted",
                 "imap-sync: the account connects and lists the mailboxes of the server"
             ]
         },
         "route:GET /v1/account/{account}/message/{message}": {
             "status": "covered",
             "scenarios": [
+                "imap-messages: the text, an attachment, the details plain and web-safe, and the raw source",
                 "imap-sync: a message delivered on the server is announced and can be read",
                 "tracking: an opened and clicked tracked message fires trackOpen and trackClick"
             ]
         },
         "route:GET /v1/account/{account}/message/{message}/source": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
         },
         "route:GET /v1/account/{account}/messages": {
             "status": "covered",
-            "scenarios": ["draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent"]
+            "scenarios": [
+                "draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent",
+                "imap-messages: uploaded messages are announced, listed and counted"
+            ]
         },
         "route:GET /v1/account/{account}/oauth-token": {
             "status": "planned",
@@ -1352,8 +1366,8 @@
             "phase": 3
         },
         "route:GET /v1/account/{account}/text/{text}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
         },
         "route:GET /v1/account/{account}/thread/{thread}": {
             "status": "planned",
@@ -1367,6 +1381,7 @@
             "status": "covered",
             "scenarios": [
                 "auth-failure-park: an account whose password keeps failing is switched off, and every surface says so",
+                "imap-messages: a registered account connects, and starts with an empty Inbox",
                 "scale: no account ended in an error state"
             ]
         },
@@ -1928,12 +1943,15 @@
             "phase": 3
         },
         "route:POST /v1/account/{account}/mailbox": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: a mailbox is created, renamed, unsubscribed, and takes a moved message"]
         },
         "route:POST /v1/account/{account}/message": {
             "status": "covered",
-            "scenarios": ["draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent"]
+            "scenarios": [
+                "draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent",
+                "imap-messages: uploaded messages are announced, listed and counted"
+            ]
         },
         "route:POST /v1/account/{account}/message/{message}/submit": {
             "status": "covered",
@@ -1948,12 +1966,15 @@
             "phase": 3
         },
         "route:POST /v1/account/{account}/search": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: search finds the unseen message, and marking it seen is announced"]
         },
         "route:POST /v1/account/{account}/submit": {
             "status": "covered",
-            "scenarios": ["submit: a submitted message is queued, sent over SMTP and reaches the server"]
+            "scenarios": [
+                "imap-messages: upload and submit by reference forward the message with its attachment",
+                "submit: a submitted message is queued, sent over SMTP and reaches the server"
+            ]
         },
         "route:POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
             "status": "planned",
@@ -2023,8 +2044,8 @@
             ]
         },
         "route:POST /v1/verifyAccount": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["imap-messages: verifyAccount checks both servers and lists the mailboxes"]
         },
         "route:POST /v1/webhookRoutes": {
             "status": "covered",
@@ -2054,16 +2075,16 @@
             "phase": 3
         },
         "route:PUT /v1/account/{account}/mailbox": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: a mailbox is created, renamed, unsubscribed, and takes a moved message"]
         },
         "route:PUT /v1/account/{account}/message/{message}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: search finds the unseen message, and marking it seen is announced"]
         },
         "route:PUT /v1/account/{account}/message/{message}/move": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-messages: a mailbox is created, renamed, unsubscribed, and takes a moved message"]
         },
         "route:PUT /v1/account/{account}/messages": {
             "status": "planned",
