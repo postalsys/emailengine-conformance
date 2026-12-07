@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
+import { listMessages, waitForMessage } from '../src/fixtures/poll.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
 
 const CLIENT_ID = 'emailengine-conformance';
@@ -258,20 +259,9 @@ test('an uploaded Gmail draft is submitted by its id and moves from Drafts to Se
     assert.equal(answer.messageId, messageId, 'the draft keeps its Message-ID');
     await webhooks.waitFor('messageSent', 'gmail-api', hook => hook.data?.queueId === answer.queueId, 60000);
 
-    const listing = async (path: string) =>
-        (
-            (await instance.api('GET', `/v1/account/gmail-api/messages?path=${encodeURIComponent(path)}`)).body as {
-                messages?: { id: string; subject: string; messageId: string }[];
-            }
-        ).messages || [];
-    const deadline = Date.now() + 60000;
-    while (!(await listing('\\Sent')).some(message => message.subject === subject)) {
-        assert.ok(Date.now() < deadline, 'the sent draft appears in Sent');
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-    assert.ok(!(await listing('\\Drafts')).some(message => message.messageId === messageId), 'the draft left Drafts');
+    const sentCopy = await waitForMessage(instance, 'gmail-api', '\\Sent', message => message.subject === subject);
+    assert.ok(!(await listMessages(instance, 'gmail-api', '\\Drafts')).some(message => message.messageId === messageId), 'the draft left Drafts');
 
-    const sentCopy = (await listing('\\Sent')).find(message => message.subject === subject) as { id: string };
     const notDraft = await instance.api('POST', `/v1/account/gmail-api/message/${sentCopy.id}/submit`, {});
     assert.equal(notDraft.status, 400);
     assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');

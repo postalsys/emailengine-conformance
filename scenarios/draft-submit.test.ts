@@ -11,6 +11,7 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+import { listMessages, waitForMessage, waitUntil } from '../src/fixtures/poll.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -34,15 +35,7 @@ before(async () => {
         settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['*'] },
         env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate }
     });
-    const { user, password } = imapkit.user(1);
-    const server = (port: number) => ({ host: imapkit.host, port, secure: false, auth: { user, pass: password } });
-    const created = await instance.api('POST', '/v1/account', {
-        account: ACCOUNT,
-        name: 'Draft submit',
-        email: user,
-        imap: server(imapkit.imapPort),
-        smtp: server(imapkit.smtpPort)
-    });
+    const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'Draft submit', ...imapkit.account(1) });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     await webhooks.waitFor('accountInitialized', ACCOUNT, undefined, 60000);
 });
@@ -50,25 +43,6 @@ before(async () => {
 after(async () => {
     await Promise.allSettled([instance?.stop(), webhooks?.close(), imapkit?.stop()]);
 });
-
-interface Listed {
-    id: string;
-    messageId: string;
-    subject: string;
-}
-
-async function waitInFolder(path: string, check: (messages: Listed[]) => Listed | boolean, what: string): Promise<Listed | boolean> {
-    const deadline = Date.now() + 60000;
-    for (;;) {
-        const res = await instance.api('GET', `/v1/account/${ACCOUNT}/messages?path=${encodeURIComponent(path)}`);
-        const found = check(((res.body as { messages?: Listed[] }).messages || []) as Listed[]);
-        if (found) {
-            return found;
-        }
-        assert.ok(Date.now() < deadline, what);
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-}
 
 test('a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent', { skip, timeout: 180000 }, async () => {
     const { user } = imapkit.user(1);
@@ -107,14 +81,12 @@ test('a stored draft is submitted by its id, sent, moved out of Drafts and kept 
     const sent = await webhooks.waitFor('messageSent', ACCOUNT, hook => hook.data?.queueId === answer.queueId, 60000);
     assert.equal(sent.data.envelope.to[0], user);
 
-    const delivered = (await waitInFolder(
-        'INBOX',
-        messages => messages.find(message => message.messageId === messageId) || false,
-        'the message arrived'
-    )) as Listed;
+    const [delivered] = await Promise.all([
+        waitForMessage(instance, ACCOUNT, 'INBOX', message => message.messageId === messageId),
+        waitUntil(async () => !(await listMessages(instance, ACCOUNT, 'Drafts')).some(message => message.messageId === messageId), 'the draft left Drafts'),
+        waitForMessage(instance, ACCOUNT, 'Sent', message => message.messageId === messageId)
+    ]);
     assert.equal(delivered.subject, subject);
-    await waitInFolder('Drafts', messages => !messages.some(message => message.messageId === messageId), 'the draft left Drafts');
-    await waitInFolder('Sent', messages => messages.some(message => message.messageId === messageId), 'a copy was kept in Sent');
 
     const notDraft = await instance.api('POST', `/v1/account/${ACCOUNT}/message/${delivered.id}/submit`, {});
     assert.equal(notDraft.status, 400);

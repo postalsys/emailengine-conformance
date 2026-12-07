@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
+import { listMessages, waitForMessage, waitUntil } from '../src/fixtures/poll.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
 
 const CLIENT_ID = 'emailengine-conformance';
@@ -125,30 +126,32 @@ test('a Graph account syncs from the emulator and announces a delivered message'
     assert.match(JSON.stringify(message.body), /Hello over REST/);
 });
 
+// how many recovery passes of a kind the instance has run, from its metrics
+async function recoveryPasses(reason: string): Promise<number> {
+    const res = await fetch(`${instance.baseUrl}/metrics`, { headers: { Authorization: `Bearer ${instance.token}` } });
+    // one series per outcome (recovered or none), so every series of the reason is added up
+    return (await res.text())
+        .split('\n')
+        .filter(entry => entry.startsWith('outlook_missed_recovery{') && entry.includes(`reason="${reason}"`))
+        .reduce((sum, entry) => sum + Number(entry.split(' ').pop()), 0);
+}
+
 test('later passes do not announce the message again, and Run sync takes a start within 30 days only', { skip, timeout: 120000 }, async () => {
     // ported from EmailEngine's outlook-polling integration test: two more 10 s passes find it again and must not
     // announce it twice
-    await new Promise(resolve => setTimeout(resolve, 25000));
+    const periodicBefore = await recoveryPasses('periodic');
+    await waitUntil(async () => (await recoveryPasses('periodic')) >= periodicBefore + 2, 'two more periodic passes ran', 30000);
     const announced = webhooks
         .received()
         .filter(hook => hook.account === 'graph-api' && hook.event === 'messageNew' && hook.data?.subject === 'Through Microsoft Graph');
     assert.equal(announced.length, 1, 'announced once');
 
-    const manualPasses = async () => {
-        const res = await fetch(`${instance.baseUrl}/metrics`, { headers: { Authorization: `Bearer ${instance.token}` } });
-        const line = (await res.text()).split('\n').find(entry => entry.startsWith('outlook_missed_recovery{') && entry.includes('reason="manual"'));
-        return line ? Number(line.split(' ').pop()) : 0;
-    };
-    const before = await manualPasses();
+    const before = await recoveryPasses('manual');
     const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const recent = await instance.api('PUT', '/v1/account/graph-api/sync', { sync: true, since: hourAgo });
     assert.equal(recent.status, 200, JSON.stringify(recent.body));
     assert.equal((recent.body as { sync: boolean }).sync, true);
-    const deadline = Date.now() + 20000;
-    while ((await manualPasses()) <= before) {
-        assert.ok(Date.now() < deadline, 'the manual pass ran');
-        await new Promise(resolve => setTimeout(resolve, 250));
-    }
+    await waitUntil(async () => (await recoveryPasses('manual')) > before, 'the manual pass ran', 20000);
     assert.equal(
         (await instance.api('PUT', '/v1/account/graph-api/sync', { sync: true, since: new Date(Date.now() - 40 * 86400000).toISOString() })).status,
         400
@@ -197,21 +200,10 @@ test('an uploaded Outlook draft is submitted by its id, arrives, and leaves Draf
     assert.equal(answer.response, 'Queued for delivery');
     await webhooks.waitFor('messageSent', 'graph-api', hook => hook.data?.queueId === answer.queueId, 60000);
 
-    const listing = async (path: string) =>
-        (
-            (await instance.api('GET', `/v1/account/graph-api/messages?path=${encodeURIComponent(path)}`)).body as {
-                messages?: { id: string; subject: string; messageId: string }[];
-            }
-        ).messages || [];
-    const deadline = Date.now() + 60000;
-    while (!(await listing('INBOX')).some(message => message.subject === subject)) {
-        assert.ok(Date.now() < deadline, 'the sent draft arrives in INBOX');
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-    assert.ok(!(await listing('\\Drafts')).some(message => message.messageId === draft.messageId), 'the draft left Drafts');
+    const arrived = await waitForMessage(instance, 'graph-api', 'INBOX', message => message.subject === subject);
+    assert.ok(!(await listMessages(instance, 'graph-api', '\\Drafts')).some(message => message.messageId === draft.messageId), 'the draft left Drafts');
 
-    const inboxMessage = (await listing('INBOX'))[0];
-    const notDraft = await instance.api('POST', `/v1/account/graph-api/message/${inboxMessage.id}/submit`, {});
+    const notDraft = await instance.api('POST', `/v1/account/graph-api/message/${arrived.id}/submit`, {});
     assert.equal(notDraft.status, 400);
     assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');
 });

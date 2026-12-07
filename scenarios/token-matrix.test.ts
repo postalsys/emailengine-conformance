@@ -17,6 +17,7 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { provisionRootToken } from '../src/fixtures/root-token.ts';
+import { waitForAccountState, waitForMessage } from '../src/fixtures/poll.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -129,14 +130,17 @@ function assertRefused(res: Answer, label: string, status: number, message?: str
     }
 }
 
+const mintCall = (payload: Json, creator = instance.token, headers?: Record<string, string>) =>
+    call(creator, 'POST', '/v1/tokens', { description: `token matrix ${marker}`, scopes: ['api'], ...payload }, headers);
+
 async function mint(payload: Json, creator = instance.token): Promise<string> {
-    const res = await call(creator, 'POST', '/v1/tokens', { description: `token matrix ${marker}`, scopes: ['api'], ...payload });
+    const res = await mintCall(payload, creator);
     assert.equal(res.status, 200, `mint ${JSON.stringify(payload)}: ${describe(res)}`);
     return res.body.token;
 }
 
 async function mintRefused(payload: Json, status: number, creator = instance.token): Promise<Answer> {
-    const res = await call(creator, 'POST', '/v1/tokens', { description: `token matrix ${marker}`, scopes: ['api'], ...payload });
+    const res = await mintCall(payload, creator);
     assert.equal(res.status, status, `mint ${JSON.stringify(payload)} should be refused with ${status}: ${describe(res)}`);
     return res;
 }
@@ -147,34 +151,16 @@ before(async () => {
     }
     imapkit = await startImapKit({ users: 1, userPattern: 'user{n}@example.com' });
     instance = await startInstance({ env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate } });
-    const { user, password } = imapkit.user(1);
-    ownAddress = user;
-    const server = (port: number) => ({ host: imapkit.host, port, secure: false, auth: { user, pass: password } });
-    const created = await instance.api('POST', '/v1/account', {
-        account: ACCOUNT,
-        name: 'Token matrix',
-        email: user,
-        imap: server(imapkit.imapPort),
-        smtp: server(imapkit.smtpPort)
-    });
+    const account = imapkit.account(1);
+    ownAddress = account.email;
+    const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'Token matrix', ...account });
     assert.equal(created.status, 200, JSON.stringify(created.body));
+    await waitForAccountState(instance, ACCOUNT);
 
     // a stored message to reply to
     const subject = `Token matrix ${marker}`;
-    const deadline = Date.now() + 90000;
-    while (((await instance.api('GET', `/v1/account/${ACCOUNT}`)).body as { state: string }).state !== 'connected') {
-        assert.ok(Date.now() < deadline, 'the account connects');
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
-    assert.equal((await instance.api('POST', `/v1/account/${ACCOUNT}/submit`, { to: [{ address: user }], subject, text: 'reply to me' })).status, 200);
-    while (!storedMessage) {
-        assert.ok(Date.now() < deadline, 'the seed message arrived');
-        const listing = (await instance.api('GET', `/v1/account/${ACCOUNT}/messages?path=INBOX`)).body as { messages?: { id: string; subject: string }[] };
-        storedMessage = (listing.messages || []).find(message => message.subject === subject)?.id || '';
-        if (!storedMessage) {
-            await new Promise(resolve => setTimeout(resolve, 500));
-        }
-    }
+    assert.equal((await instance.api('POST', `/v1/account/${ACCOUNT}/submit`, { to: [{ address: ownAddress }], subject, text: 'reply to me' })).status, 200);
+    storedMessage = (await waitForMessage(instance, ACCOUNT, 'INBOX', message => message.subject === subject)).id;
 });
 
 after(async () => {
@@ -199,33 +185,36 @@ test('every probe sits in the cell the published route map gives it', { skip }, 
 test('grants: the exact pair is allowed, one action or one section away is refused', { skip, timeout: 180000 }, async () => {
     for (const probe of PROBES) {
         const label = `${probe.method} ${probe.path}`;
-        const exact = await mint({ permissions: { grants: [{ action: probe.action, group: probe.group }] } });
-        assertAllowed(await probeAs(exact, probe), `${label} with its own grant`);
-
-        for (const action of ACTIONS.filter(entry => entry !== probe.action)) {
-            const token = await mint({ permissions: { grants: [{ action, group: probe.group }] } });
-            const res = await probeAs(token, probe);
-            assertRefused(res, `${label} with ${action} on ${probe.group}`, 403, 'Unauthorized permission');
-            assert.deepEqual(res.body.requiredPermission, { action: probe.action, group: probe.group }, `${label} names what it needed`);
-        }
-
+        const otherActions = ACTIONS.filter(entry => entry !== probe.action);
         const otherGroup = grantable.find(group => group !== probe.group);
-        const token = await mint({ permissions: { grants: [{ action: probe.action, group: otherGroup }] } });
-        assertRefused(await probeAs(token, probe), `${label} with ${probe.action} on ${otherGroup}`, 403, 'Unauthorized permission');
+        const [exact, wrongSection, ...wrongActions] = await Promise.all([
+            mint({ permissions: { grants: [{ action: probe.action, group: probe.group }] } }),
+            mint({ permissions: { grants: [{ action: probe.action, group: otherGroup }] } }),
+            ...otherActions.map(action => mint({ permissions: { grants: [{ action, group: probe.group }] } }))
+        ]);
+        const [allowed, sectionRefused, ...actionRefused] = await Promise.all([exact, wrongSection, ...wrongActions].map(token => probeAs(token, probe)));
+
+        assertAllowed(allowed, `${label} with its own grant`);
+        assertRefused(sectionRefused, `${label} with ${probe.action} on ${otherGroup}`, 403, 'Unauthorized permission');
+        actionRefused.forEach((res, i) => {
+            assertRefused(res, `${label} with ${otherActions[i]} on ${probe.group}`, 403, 'Unauthorized permission');
+            assert.deepEqual(res.body.requiredPermission, { action: probe.action, group: probe.group }, `${label} names what it needed`);
+        });
     }
 });
 
 test('axes: both have to match, and every other action or section is not enough', { skip, timeout: 180000 }, async () => {
     for (const probe of PROBES) {
         const label = `${probe.method} ${probe.path}`;
-        assertAllowed(
-            await probeAs(await mint({ permissions: { actions: [probe.action], groups: [probe.group] } }), probe),
-            `${label} with its action and section`
-        );
-        const otherActions = await mint({ permissions: { actions: ACTIONS.filter(a => a !== probe.action), groups: [probe.group] } });
-        assertRefused(await probeAs(otherActions, probe), `${label} with every other action`, 403, 'Unauthorized permission');
-        const otherGroups = await mint({ permissions: { actions: [probe.action], groups: grantable.filter(g => g !== probe.group) } });
-        assertRefused(await probeAs(otherGroups, probe), `${label} with every other section`, 403, 'Unauthorized permission');
+        const tokens = await Promise.all([
+            mint({ permissions: { actions: [probe.action], groups: [probe.group] } }),
+            mint({ permissions: { actions: ACTIONS.filter(a => a !== probe.action), groups: [probe.group] } }),
+            mint({ permissions: { actions: [probe.action], groups: grantable.filter(g => g !== probe.group) } })
+        ]);
+        const [both, otherActions, otherGroups] = await Promise.all(tokens.map(token => probeAs(token, probe)));
+        assertAllowed(both, `${label} with its action and section`);
+        assertRefused(otherActions, `${label} with every other action`, 403, 'Unauthorized permission');
+        assertRefused(otherGroups, `${label} with every other section`, 403, 'Unauthorized permission');
     }
 });
 
@@ -327,10 +316,10 @@ test('rate limit: the limit and not one more, and a refused request spends nothi
 });
 
 test('expiry: works until the moment, refused after it', { skip, timeout: 30000 }, async () => {
-    const expires = new Date(Date.now() + 3000).toISOString();
-    const token = await mint({ account: ACCOUNT, expires });
+    const expiresAt = Date.now() + 2000;
+    const token = await mint({ account: ACCOUNT, expires: new Date(expiresAt).toISOString() });
     assertAllowed(await get(token, `/v1/account/${ACCOUNT}`), 'before expiry');
-    await new Promise(resolve => setTimeout(resolve, Math.max(0, new Date(expires).getTime() - Date.now()) + 1500));
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, expiresAt - Date.now()) + 1000));
     assertRefused(await get(token, `/v1/account/${ACCOUNT}`), 'after expiry', 401);
 });
 
@@ -340,7 +329,7 @@ test('revocation: a deleted token is refused at once, by value or by id', { skip
     assert.equal((await instance.api('DELETE', `/v1/tokens/${byValue}`)).status, 200);
     assertRefused(await get(byValue, `/v1/account/${ACCOUNT}`), 'after revocation', 401);
 
-    const res = await call(instance.token, 'POST', '/v1/tokens', { description: `token matrix ${marker}`, scopes: ['api'], account: ACCOUNT });
+    const res = await mintCall({ account: ACCOUNT });
     assert.equal((await instance.api('DELETE', `/v1/tokens/${res.body.id}`)).status, 200);
     assertRefused(await get(res.body.token, `/v1/account/${ACCOUNT}`), 'after revocation by id', 401);
 });
@@ -420,54 +409,51 @@ test('a limited root token can not mint a successor without its limits', { skip,
         assert.equal(res.body.code, 'MintWidensRestrictions', `${label}: ${describe(res)}`);
     };
 
-    const byAddress = await provisionRootToken(instance, { scopes: ['*'], restrictions: { addresses: ['127.0.0.0/8'] } });
+    // independent of each other, so provisioned together
+    const expiry = Date.now() + 3600 * 1000;
+    const [byAddress, byReferrer, byRate, bySend, byReply, byScope, byExpiry] = await Promise.all([
+        provisionRootToken(instance, { scopes: ['*'], restrictions: { addresses: ['127.0.0.0/8'] } }),
+        provisionRootToken(instance, {
+            scopes: ['*'],
+            restrictions: { addresses: ['127.0.0.1'], referrers: ['https://app.example.com/*'] }
+        }),
+        provisionRootToken(instance, { scopes: ['*'], restrictions: { rateLimit: { maxRequests: 100, timeWindow: 60 } } }),
+        provisionRootToken(instance, { scopes: ['*'], restrictions: { sendRateLimit: { maxMessages: 5, timeWindow: 3600 } } }),
+        provisionRootToken(instance, { scopes: ['api'], restrictions: { replyOnly: true } }),
+        provisionRootToken(instance, { scopes: ['api'] }),
+        provisionRootToken(instance, { scopes: ['*'], expires: new Date(expiry) })
+    ]);
+
     await mint({ account: ACCOUNT, restrictions: { addresses: ['127.0.0.1'] } }, byAddress);
     await mint({ account: ACCOUNT, restrictions: { addresses: ['127.0.0.0/8'] } }, byAddress);
     await widens(byAddress, { account: ACCOUNT }, 'no addresses');
     await widens(byAddress, { account: ACCOUNT, restrictions: { addresses: ['127.0.0.0/7'] } }, 'a wider range');
     await widens(byAddress, { account: ACCOUNT, restrictions: { addresses: ['127.0.0.1', '10.0.0.1'] } }, 'one address outside');
 
-    const byReferrer = await provisionRootToken(instance, {
-        scopes: ['*'],
-        restrictions: { addresses: ['127.0.0.1'], referrers: ['https://app.example.com/*'] }
-    });
-    const viaApp = (restrictions: Json) =>
-        call(
-            byReferrer,
-            'POST',
-            '/v1/tokens',
-            { description: `token matrix ${marker}`, scopes: ['api'], account: ACCOUNT, restrictions },
-            { Referer: 'https://app.example.com/admin' }
-        );
+    const viaApp = (restrictions: Json) => mintCall({ account: ACCOUNT, restrictions }, byReferrer, { Referer: 'https://app.example.com/admin' });
     const same = await viaApp({ addresses: ['127.0.0.1'], referrers: ['https://app.example.com/*'] });
     assert.equal(same.status, 200, describe(same));
     const wider = await viaApp({ addresses: ['127.0.0.1'], referrers: ['https://*.example.com/*'] });
     assert.equal(wider.status, 403, describe(wider));
     assert.equal(wider.body.code, 'MintWidensRestrictions');
 
-    const byRate = await provisionRootToken(instance, { scopes: ['*'], restrictions: { rateLimit: { maxRequests: 100, timeWindow: 60 } } });
     await mint({ account: ACCOUNT, restrictions: { rateLimit: { maxRequests: 100, timeWindow: 60 } } }, byRate);
     await mint({ account: ACCOUNT, restrictions: { rateLimit: { maxRequests: 10, timeWindow: 60 } } }, byRate);
     await widens(byRate, { account: ACCOUNT }, 'no rate limit');
     await widens(byRate, { account: ACCOUNT, restrictions: { rateLimit: { maxRequests: 101, timeWindow: 60 } } }, 'a larger burst');
     await widens(byRate, { account: ACCOUNT, restrictions: { rateLimit: { maxRequests: 100, timeWindow: 30 } } }, 'a faster rate');
 
-    const bySend = await provisionRootToken(instance, { scopes: ['*'], restrictions: { sendRateLimit: { maxMessages: 5, timeWindow: 3600 } } });
     await mint({ account: ACCOUNT, restrictions: { sendRateLimit: { maxMessages: 5, timeWindow: 3600 } } }, bySend);
     await widens(bySend, { account: ACCOUNT }, 'no send limit');
     await widens(bySend, { account: ACCOUNT, restrictions: { sendRateLimit: { maxMessages: 6, timeWindow: 3600 } } }, 'more messages');
     await widens(bySend, { account: ACCOUNT, restrictions: { sendRateLimit: { maxMessages: 1, timeWindow: 60 } } }, 'a faster sustained rate');
 
-    const byReply = await provisionRootToken(instance, { scopes: ['api'], restrictions: { replyOnly: true } });
     await mint({ account: ACCOUNT, scopes: ['api'], restrictions: { replyOnly: true } }, byReply);
     await widens(byReply, { account: ACCOUNT, scopes: ['api'] }, 'not reply-only');
 
-    const byScope = await provisionRootToken(instance, { scopes: ['api'] });
     await mint({ account: ACCOUNT, scopes: ['api'] }, byScope);
     await widens(byScope, { account: ACCOUNT, scopes: ['api', 'smtp'] }, 'another scope');
 
-    const expiry = Date.now() + 3600 * 1000;
-    const byExpiry = await provisionRootToken(instance, { scopes: ['*'], expires: new Date(expiry) });
     await mint({ account: ACCOUNT, expires: new Date(expiry - 60000).toISOString() }, byExpiry);
     await widens(byExpiry, { account: ACCOUNT }, 'no expiry');
     await widens(byExpiry, { account: ACCOUNT, expires: new Date(expiry + 60000).toISOString() }, 'a later expiry');

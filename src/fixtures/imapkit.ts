@@ -47,6 +47,13 @@ export interface ImapKitUser {
     password: string;
 }
 
+/** What POST /v1/account takes for an ImapKit user: its address and both servers, plain text on loopback */
+export interface ImapKitAccount {
+    email: string;
+    imap: { host: string; port: number; secure: false; auth: { user: string; pass: string } };
+    smtp: { host: string; port: number; secure: false; auth: { user: string; pass: string } };
+}
+
 export interface ImapKit {
     readonly host: string;
     readonly imapPort: number;
@@ -59,6 +66,8 @@ export interface ImapKit {
     readonly process: BuildProcess;
     /** the credentials of generated user n, from 1 */
     user(n: number): ImapKitUser;
+    /** generated user n as the account fields of POST /v1/account */
+    account(n: number): ImapKitAccount;
     /** calls the REST control API, throwing on an error answer */
     rest(method: string, path: string, body?: unknown): Promise<unknown>;
     /** adds a message to a mailbox of an account, as a delivery from outside */
@@ -111,6 +120,8 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         return res.body;
     };
 
+    const user = (n: number): ImapKitUser => ({ user: (options.userPattern || 'user{n}').replace('{n}', String(n)), password: `pass${n}` });
+
     return {
         host: '127.0.0.1',
         imapPort: ports.imap,
@@ -119,7 +130,12 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         oauthUrl: ports.oauth ? `http://127.0.0.1:${ports.oauth}` : null,
         certificate: ports.certificate,
         process: child,
-        user: n => ({ user: (options.userPattern || 'user{n}').replace('{n}', String(n)), password: `pass${n}` }),
+        user,
+        account(n) {
+            const { user: name, password } = user(n);
+            const server = (port: number) => ({ host: '127.0.0.1', port, secure: false as const, auth: { user: name, pass: password } });
+            return { email: name, imap: server(ports.imap), smtp: server(ports.smtp) };
+        },
         rest,
         async deliver(user, mailbox, raw, flags = []) {
             const path = `/v1/accounts/${encodeURIComponent(user)}/mailboxes/${encodeURIComponent(mailbox)}/messages`;

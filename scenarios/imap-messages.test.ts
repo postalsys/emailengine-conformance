@@ -13,6 +13,7 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+import { waitUntil } from '../src/fixtures/poll.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -50,16 +51,10 @@ after(async () => {
 
 const api = (method: string, path: string, body?: unknown) => instance.api(method, path, body) as Promise<{ status: number; body: Json }>;
 
-function servers() {
-    const { user, password } = imapkit.user(1);
-    const server = (port: number) => ({ host: imapkit.host, port, secure: false, auth: { user, pass: password } });
-    return { user, imap: server(imapkit.imapPort), smtp: server(imapkit.smtpPort) };
-}
-
 const messageNew = (messageId: string) => webhooks.waitFor('messageNew', ACCOUNT, hook => hook.path === 'INBOX' && hook.data?.messageId === messageId, 60000);
 
 test('verifyAccount checks both servers and lists the mailboxes', { skip }, async () => {
-    const { imap, smtp } = servers();
+    const { imap, smtp } = imapkit.account(1);
     const res = await api('POST', '/v1/verifyAccount', { mailboxes: true, imap, smtp });
     assert.equal(res.status, 200, JSON.stringify(res.body));
     assert.equal(res.body.imap.success, true);
@@ -69,8 +64,8 @@ test('verifyAccount checks both servers and lists the mailboxes', { skip }, asyn
 
 test('a registered account connects, and starts with an empty Inbox', { skip, timeout: 90000 }, async () => {
     assert.equal((await api('GET', '/v1/accounts')).body.accounts.length, 0);
-    const { user, imap, smtp } = servers();
-    const res = await api('POST', '/v1/account', { account: ACCOUNT, name: 'Test User \u{1FAE5}', email: user, imap: { ...imap, resyncDelay: 60000 }, smtp });
+    const { email, imap, smtp } = imapkit.account(1);
+    const res = await api('POST', '/v1/account', { account: ACCOUNT, name: 'Test User \u{1FAE5}', email, imap: { ...imap, resyncDelay: 60000 }, smtp });
     assert.equal(res.status, 200, JSON.stringify(res.body));
     assert.equal(res.body.state, 'new');
     await webhooks.waitFor('accountInitialized', ACCOUNT, undefined, 60000);
@@ -157,7 +152,7 @@ test('search finds the unseen message, and marking it seen is announced', { skip
 test('upload and submit by reference forward the message with its attachment', { skip, timeout: 90000 }, async () => {
     const forward = (messageId: string, referenceId: string) => ({
         reference: { message: message2.id, action: 'forward', inline: true, forwardAttachments: true, messageId: referenceId },
-        to: [{ name: 'Test Received', address: servers().user }],
+        to: [{ name: 'Test Received', address: imapkit.account(1).email }],
         text: 'Hallo hallo! \u{1F643}',
         html: '<b>Hallo hallo! \u{1F643}</b>',
         messageId
@@ -203,14 +198,14 @@ test('a mailbox is created, renamed, unsubscribed, and takes a moved message', {
     assert.equal(moved.status, 200, JSON.stringify(moved.body));
     assert.equal(moved.body.path, 'My Final Folder');
     assert.equal(moved.body.uid, 1);
-    const deadline = Date.now() + 10000;
-    let search: Json;
-    do {
-        search = (await api('POST', `/v1/account/${ACCOUNT}/search?path=${encodeURIComponent('My Final Folder')}`, { search: { uid: '1' } })).body;
-        if (search.total !== 1) {
-            await new Promise(resolve => setTimeout(resolve, 500));
-        }
-    } while (search.total !== 1 && Date.now() < deadline);
+    const search = await waitUntil(
+        async () => {
+            const found = (await api('POST', `/v1/account/${ACCOUNT}/search?path=${encodeURIComponent('My Final Folder')}`, { search: { uid: '1' } })).body;
+            return found.total === 1 && found;
+        },
+        'the moved message is found in its new folder',
+        10000
+    );
     assert.equal(search.total, 1);
     assert.equal(search.messages[0].messageId, '<test2@example.com>');
 });

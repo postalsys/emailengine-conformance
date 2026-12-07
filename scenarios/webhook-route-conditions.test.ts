@@ -8,12 +8,12 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import http from 'node:http';
-import type { AddressInfo } from 'node:net';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
+import { startRecordingServer, type RecordingServer } from '../src/fixtures/recording-server.ts';
+import { waitForAccountState, waitUntil } from '../src/fixtures/poll.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -47,7 +47,7 @@ const MESSAGES: Record<string, MessageSpec> = {
         headers: { 'X-Route-Test': 'alpha' }
     }
 };
-const ALL = Object.keys(MESSAGES) as (keyof typeof MESSAGES)[];
+const ALL = Object.keys(MESSAGES);
 
 // Every route also requires the run's marker in the subject, so mail from earlier runs or
 // other tests never counts. `expect` lists the messages the route must deliver, no more
@@ -194,86 +194,55 @@ const SCRIPT_ROUTES = [
     }
 ];
 
-interface Delivery {
-    path: string;
-    // the delivered JSON, read field by field by the assertions
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    body: any;
-}
+// delivered JSON, read field by field by the assertions
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Json = Record<string, any>;
 
 let imapkit: ImapKit;
 let instance: Instance;
-let receiver: http.Server;
-const deliveries: Delivery[] = [];
-let port = 0;
+let receiver: RecordingServer;
 let ownAddress = '';
 
 before(async () => {
     if (skip) {
         return;
     }
-    receiver = http.createServer((req, res) => {
-        const chunks: Buffer[] = [];
-        req.on('data', chunk => chunks.push(chunk));
-        req.on('end', () => {
-            let parsed: unknown = null;
-            try {
-                parsed = JSON.parse(Buffer.concat(chunks).toString());
-            } catch {
-                // not JSON
-            }
-            deliveries.push({ path: req.url || '', body: parsed });
-            res.writeHead(200, { 'Content-Type': 'text/plain' });
-            res.end('OK');
-        });
-    });
-    await new Promise<void>(resolve => receiver.listen(0, '127.0.0.1', resolve));
-    port = (receiver.address() as AddressInfo).port;
-
-    imapkit = await startImapKit({ users: 1, userPattern: 'user{n}@example.com' });
+    [receiver, imapkit] = await Promise.all([
+        startRecordingServer({}, () => ({ status: 200, body: 'OK' })),
+        startImapKit({ users: 1, userPattern: 'user{n}@example.com' })
+    ]);
     instance = await startInstance({
         settings: { webhooksEnabled: true, notifyHeaders: ['x-route-test'] },
         env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate }
     });
-    const { user, password } = imapkit.user(1);
-    ownAddress = user;
-    const server = (p: number) => ({ host: imapkit.host, port: p, secure: false, auth: { user, pass: password } });
-    const created = await instance.api('POST', '/v1/account', {
-        account: ACCOUNT,
-        name: 'Route conditions',
-        email: user,
-        imap: server(imapkit.imapPort),
-        smtp: server(imapkit.smtpPort)
-    });
+    const account = imapkit.account(1);
+    ownAddress = account.email;
+    const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'Route conditions', ...account });
     assert.equal(created.status, 200, JSON.stringify(created.body));
-    const deadline = Date.now() + 60000;
-    while (((await instance.api('GET', `/v1/account/${ACCOUNT}`)).body as { state: string }).state !== 'connected') {
-        assert.ok(Date.now() < deadline, 'the account connects');
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
+    await waitForAccountState(instance, ACCOUNT);
 });
 
 after(async () => {
-    await Promise.allSettled([instance?.stop(), imapkit?.stop(), receiver ? new Promise(resolve => receiver.close(resolve)) : null]);
+    await Promise.allSettled([instance?.stop(), imapkit?.stop(), receiver?.close()]);
 });
 
 test('every route is stored as sent, and the script twins are created', { skip }, async () => {
     for (const route of ROUTES) {
         const res = await instance.api('POST', '/v1/webhookRoutes', {
             name: `${route.name} ${marker}`,
-            targetUrl: `http://127.0.0.1:${port}/r/${route.name}`,
+            targetUrl: `${receiver.url}/r/${route.name}`,
             filter: route.filter
         });
         assert.equal(res.status, 200, `${route.name}: ${JSON.stringify(res.body)}`);
         const stored = (await instance.api('GET', `/v1/webhookRoutes/webhookRoute/${(res.body as { id: string }).id}`)).body as {
             filter: { conditions: unknown };
         };
-        assert.deepEqual(stored.filter.conditions, (route.filter as { conditions: unknown }).conditions, `${route.name} is stored as sent`);
+        assert.deepEqual(stored.filter.conditions, route.filter.conditions, `${route.name} is stored as sent`);
     }
     for (const route of SCRIPT_ROUTES) {
         const res = await instance.api('POST', '/v1/webhookRoutes', {
             name: `${route.name} ${marker}`,
-            targetUrl: `http://127.0.0.1:${port}/r/${route.name}`,
+            targetUrl: `${receiver.url}/r/${route.name}`,
             content: { fn: route.fn }
         });
         assert.equal(res.status, 200, `${route.name}: ${JSON.stringify(res.body)}`);
@@ -295,18 +264,13 @@ test('every route delivers exactly the messages its filter selects', { skip, tim
     const keyOf = (subject: string) => ALL.find(key => MESSAGES[key].subject === subject);
     const received = (name: string) =>
         new Set(
-            deliveries
+            receiver.requests
                 .filter(entry => entry.path === `/r/${name}`)
-                .map(entry =>
-                    keyOf(entry.body && (entry.body.data ? entry.body.data.subject : String(entry.body.text || '').replace(/^Mail from [^:]*: /, '')))
-                )
+                .map(entry => entry.json as Json | undefined)
+                .map(body => keyOf(body && (body.data ? body.data.subject : String(body.text || '').replace(/^Mail from [^:]*: /, ''))))
                 .filter(Boolean)
         );
-    const deadline = Date.now() + 180000;
-    while (received('inbox').size !== ALL.length) {
-        assert.ok(Date.now() < deadline, 'every message produced a messageNew delivery');
-        await new Promise(resolve => setTimeout(resolve, 500));
-    }
+    await waitUntil(async () => received('inbox').size === ALL.length, 'every message produced a messageNew delivery', 180000);
     await new Promise(resolve => setTimeout(resolve, QUIET_PERIOD));
     const wrong: string[] = [];
     for (const route of ROUTES) {
@@ -323,9 +287,9 @@ test('every route delivers exactly the messages its filter selects', { skip, tim
 });
 
 test('the template route delivers the rendered body, nothing of the payload besides', { skip }, () => {
-    const entry = deliveries.find(item => item.path === '/r/template');
+    const entry = receiver.requests.find(item => item.path === '/r/template');
     assert.ok(entry, 'the template route delivered');
-    const { body } = entry;
+    const body = entry.json as Json;
     assert.deepEqual(Object.keys(body).sort(), ['attachment', 'missing', 'text', 'to']);
     assert.equal(body.text, `Mail from ${ownAddress}: ${MESSAGES.urgent.subject}`);
     assert.ok(Array.isArray(body.to) && body.to.includes('ops@example.com') && body.to.includes(ownAddress), JSON.stringify(body.to));

@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
 import { startInstance, type Instance } from '../src/instance.ts';
+import { mcpCall } from '../src/fixtures/mcp.ts';
 
 // JSON answers, read field by field by the assertions
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -57,20 +58,7 @@ async function mcpToken(level: string): Promise<string> {
     return token;
 }
 
-let rpcId = 0;
-async function mcp(token: string, method: string, params: Record<string, unknown> = {}) {
-    const res = await fetch(`${instance.baseUrl}/mcp`, {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-            Accept: 'application/json, text/event-stream',
-            'MCP-Protocol-Version': '2025-06-18'
-        },
-        body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method, params })
-    });
-    return { status: res.status, body: (await res.json()) as Json };
-}
+const mcp = (token: string, method: string, params: Record<string, unknown> = {}) => mcpCall(instance, token, method, params);
 
 const route = (id: string) => instance.api('GET', `/v1/webhookRoutes/webhookRoute/${id}`) as Promise<{ status: number; body: Json }>;
 

@@ -11,6 +11,7 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+import { waitForMessage } from '../src/fixtures/poll.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -34,15 +35,7 @@ before(async () => {
     });
     // the tracker URLs point at the Service URL: this instance
     assert.equal((await instance.api('POST', '/v1/settings', { serviceUrl: instance.baseUrl })).status, 200);
-    const { user, password } = imapkit.user(1);
-    const server = (port: number) => ({ host: imapkit.host, port, secure: false, auth: { user, pass: password } });
-    const created = await instance.api('POST', '/v1/account', {
-        account: ACCOUNT,
-        name: 'Tracking',
-        email: user,
-        imap: server(imapkit.imapPort),
-        smtp: server(imapkit.smtpPort)
-    });
+    const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'Tracking', ...imapkit.account(1) });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     await webhooks.waitFor('accountInitialized', ACCOUNT, undefined, 60000);
 });
@@ -71,18 +64,7 @@ test('an opened and clicked tracked message fires trackOpen and trackClick', { s
     });
     assert.equal(queued.status, 200, JSON.stringify(queued.body));
 
-    const deadline = Date.now() + 90000;
-    let found: { id: string } | undefined;
-    while (!found) {
-        assert.ok(Date.now() < deadline, 'the tracked message arrived');
-        const listing = (await instance.api('GET', `/v1/account/${ACCOUNT}/messages?path=INBOX&pageSize=20`)).body as {
-            messages?: { id: string; subject: string }[];
-        };
-        found = (listing.messages || []).find(message => message.subject === subject);
-        if (!found) {
-            await new Promise(resolve => setTimeout(resolve, 500));
-        }
-    }
+    const found = await waitForMessage(instance, ACCOUNT, 'INBOX', message => message.subject === subject, 90000);
     const html = ((await instance.api('GET', `/v1/account/${ACCOUNT}/message/${found.id}?textType=*`)).body as { text?: { html?: string } }).text?.html || '';
     const openMatch = /src="([^"]*\/open\.gif[^"]*)"/i.exec(html);
     const clickMatch = /href="([^"]*\/redirect\?[^"]*)"/i.exec(html);
