@@ -104,7 +104,7 @@
         "area:openapi-and-validation": {
             "status": "planned",
             "phase": 5,
-            "note": "/swagger.json and the error body of every route on invalid input"
+            "note": "/swagger.json matches EmailEngine's golden (scenarios/openapi.test.ts); still open: the error body of every route on invalid input"
         },
         "area:operations": {
             "status": "planned",
@@ -372,6 +372,10 @@
             "phase": 3,
             "note": "a timer override; the scenarios that wait for the timer set it"
         },
+        "env:EENGINE_GOOGLE_API_URL": {
+            "status": "covered",
+            "scenarios": ["gmail-api: a Gmail API account syncs from the emulator and announces a delivered message"]
+        },
         "env:EENGINE_HOST": {
             "status": "planned",
             "phase": 2
@@ -494,6 +498,14 @@
             "status": "planned",
             "phase": 3,
             "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_MICROSOFT_GRAPH_URL": {
+            "status": "covered",
+            "scenarios": ["graph-api: a Graph account syncs from the emulator and announces a delivered message"]
+        },
+        "env:EENGINE_MICROSOFT_LOGIN_URL": {
+            "status": "covered",
+            "scenarios": ["graph-api: a Graph account syncs from the emulator and announces a delivered message"]
         },
         "env:EENGINE_NOTIFY_QC": {
             "status": "planned",
@@ -1290,7 +1302,7 @@
         },
         "route:GET /swagger.json": {
             "status": "covered",
-            "scenarios": ["smoke: the swagger document is served"]
+            "scenarios": ["openapi: the served document matches the golden, info and servers aside", "smoke: the swagger document is served"]
         },
         "route:GET /unsubscribe": {
             "status": "covered",
