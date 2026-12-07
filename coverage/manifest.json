@@ -211,16 +211,19 @@
             "scenarios": ["token-scope: an account-bound token reaches its own account only"]
         },
         "cli:tokens export": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-matrix: a limited root token can not mint a successor without its limits"]
         },
         "cli:tokens import": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-matrix: a limited root token can not mint a successor without its limits"]
         },
         "cli:tokens issue": {
             "status": "covered",
-            "scenarios": ["smoke: the API takes the token the CLI minted, and refuses a request without one"]
+            "scenarios": [
+                "smoke: the API takes the token the CLI minted, and refuses a request without one",
+                "token-matrix: a limited root token can not mint a successor without its limits"
+            ]
         },
         "cli:version": {
             "status": "planned",
@@ -885,8 +888,8 @@
             "scenarios": ["narrowed-tokens: the deprecated token aliases still work"]
         },
         "route:DELETE /v1/tokens/{token}": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-matrix: revocation: a deleted token is refused at once, by value or by id"]
         },
         "route:DELETE /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
             "status": "planned",
@@ -1445,7 +1448,10 @@
         },
         "route:GET /v1/tokens": {
             "status": "covered",
-            "scenarios": ["narrowed-tokens: listings filter by account and query and page, and a bound token lists only its own"]
+            "scenarios": [
+                "narrowed-tokens: listings filter by account and query and page, and a bound token lists only its own",
+                "token-matrix: account binding: its own account only, and nothing instance-wide"
+            ]
         },
         "route:GET /v1/tokens/account/{account}": {
             "status": "covered",
@@ -2011,7 +2017,10 @@
         },
         "route:POST /v1/tokens": {
             "status": "covered",
-            "scenarios": ["token-scope: address and referrer restrictions refuse what they do not list"]
+            "scenarios": [
+                "token-matrix: mint refusals: what can not be issued at all",
+                "token-scope: address and referrer restrictions refuse what they do not list"
+            ]
         },
         "route:POST /v1/verifyAccount": {
             "status": "planned",
