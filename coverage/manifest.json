@@ -921,32 +921,32 @@
             "phase": 2
         },
         "route:GET /accounts/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/account/passkeys": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/account/password": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/account/security": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/accounts": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/accounts/suggestions": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/accounts/{account}": {
             "status": "covered",
@@ -977,8 +977,8 @@
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
         "route:GET /admin/bull-board": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/bull-board/{path*}": {
             "status": "planned",
@@ -989,40 +989,43 @@
             "phase": 5
         },
         "route:GET /admin/config/ai": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/branding": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/email-processing": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/imap-proxy": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/license": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/logging": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/mcp": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/network": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/oauth": {
             "status": "covered",
-            "scenarios": ["http-endpoints: the OAuth2 apps page lists an app with its client id"]
+            "scenarios": [
+                "http-endpoints: the OAuth2 apps page lists an app with its client id",
+                "ui-pages: every parameterless admin page is registered and does not crash"
+            ]
         },
         "route:GET /admin/config/oauth/app/{app}": {
             "status": "planned",
@@ -1033,40 +1036,43 @@
             "phase": 5
         },
         "route:GET /admin/config/oauth/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/oauth/subscriptions": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/security": {
             "status": "covered",
-            "scenarios": ["token-scope: a caller without a credential can not mint a token, even with tokens disabled"]
+            "scenarios": [
+                "token-scope: a caller without a credential can not mint a token, even with tokens disabled",
+                "ui-pages: every parameterless admin page is registered and does not crash"
+            ]
         },
         "route:GET /admin/config/service": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/smtp": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/tls": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/tls/upload": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/config/webhooks": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/gateways": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/gateways/edit/{gateway}": {
             "status": "planned",
@@ -1077,28 +1083,31 @@
             "phase": 5
         },
         "route:GET /admin/gateways/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/internals": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/internals/thread/{threadId}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/legal": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/legal/sbom.json": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/login": {
             "status": "covered",
-            "scenarios": ["http-endpoints: admin forms need the crumb of the page they came from"]
+            "scenarios": [
+                "http-endpoints: admin forms need the crumb of the page they came from",
+                "ui-pages: every parameterless admin page is registered and does not crash"
+            ]
         },
         "route:GET /admin/login/oidc": {
             "status": "planned",
@@ -1109,60 +1118,60 @@
             "phase": 5
         },
         "route:GET /admin/logout": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/mcp/authorize": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/queues": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/queues/counts": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/queues/{queue}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/queues/{queue}/jobs/{jobId}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/reference": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/reference/token": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/reference/{tag}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/suppression-lists": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/suppression-lists/list/{listId}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/swagger": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/templates": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/templates/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/templates/template/{template}": {
             "status": "planned",
@@ -1173,32 +1182,32 @@
             "phase": 5
         },
         "route:GET /admin/tokens": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/tokens/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/tokens/token/{token}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/totp": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/upgrade": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/webhooks": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/webhooks/new": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
         "route:GET /admin/webhooks/webhook/{webhook}": {
             "status": "planned",
@@ -1270,7 +1279,10 @@
         },
         "route:GET /unsubscribe": {
             "status": "covered",
-            "scenarios": ["unsubscribe: the hosted page unsubscribes, and subscribes again"]
+            "scenarios": [
+                "ui-pages: every parameterless admin page is registered and does not crash",
+                "unsubscribe: the hosted page unsubscribes, and subscribes again"
+            ]
         },
         "route:GET /v1/account/{account}": {
             "status": "covered",
