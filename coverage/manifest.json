@@ -801,12 +801,12 @@
             "phase": 3
         },
         "event:trackClick": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["tracking: an opened and clicked tracked message fires trackOpen and trackClick"]
         },
         "event:trackOpen": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["tracking: an opened and clicked tracked message fires trackOpen and trackClick"]
         },
         "route:* /{any*}": {
             "status": "planned",
@@ -1319,7 +1319,10 @@
         },
         "route:GET /v1/account/{account}/message/{message}": {
             "status": "covered",
-            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
+            "scenarios": [
+                "imap-sync: a message delivered on the server is announced and can be read",
+                "tracking: an opened and clicked tracked message fires trackOpen and trackClick"
+            ]
         },
         "route:GET /v1/account/{account}/message/{message}/source": {
             "status": "planned",
@@ -2410,8 +2413,8 @@
             "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
         },
         "setting:serviceUrl": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["tracking: an opened and clicked tracked message fires trackOpen and trackClick"]
         },
         "setting:smtpEhloName": {
             "status": "planned",
