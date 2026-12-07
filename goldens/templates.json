@@ -1,0 +1,72 @@
+{
+    "escaped and raw values": {
+        "subject": "Hello Ada <Lovelace> & \"Co\"",
+        "html": "<p>Ada &lt;Lovelace&gt; &amp; &quot;Co&quot; <b>bold</b> &lt;b&gt;bold&lt;/b&gt;</p>",
+        "text": "Ada <Lovelace> & \"Co\" bold <b>bold</b>"
+    },
+    "if, unless and else": {
+        "subject": "if, unless and else",
+        "html": "<p>has count zero is falsy empty is falsy</p>",
+        "text": "has count zero is falsy empty is falsy"
+    },
+    "each with index, key and parent scope": {
+        "subject": "each with index, key and parent scope",
+        "html": "<ul><li>0:first:3</li><li>1:second:3</li><li>2:third:3</li></ul><p>id total lines </p>",
+        "text": "* 0:first:3 * 1:second:3 * 2:third:3 id total lines"
+    },
+    "with and lookup": {
+        "subject": "with and lookup",
+        "html": "<p>4815 42.5 4815</p>",
+        "text": "4815 42.5 4815"
+    },
+    "comments and whitespace control": {
+        "subject": "comments and whitespace control",
+        "html": "<p>a3b</p>",
+        "text": "a3b"
+    },
+    "comparison helpers": {
+        "subject": "comparison helpers",
+        "html": "<p>loose equal not four more than two not less both neither</p>",
+        "text": "loose equal not four more than two not less both neither"
+    },
+    "prototype properties render empty": {
+        "subject": "prototype properties render empty",
+        "html": "<p>[][][][]</p>",
+        "text": "[][][][]"
+    },
+    "missing values render empty": {
+        "subject": "Order",
+        "html": "<p>[]</p>",
+        "text": "[]"
+    },
+    "markdown with escaped values": {
+        "subject": "Markdown for Ada <Lovelace> & \"Co\"",
+        "html": "<h1>Hello Ada &lt;Lovelace&gt; &amp; &quot;Co&quot;</h1><p>A list:</p><ul><li><em>first</em></li><li><em>second</em></li><li><em>third</em></li></ul><p>Raw: <b>bold</b></p><p>Escaped: &lt;b&gt;bold&lt;/b&gt;</p>",
+        "text": "Hello Ada <Lovelace> & \"Co\" A list: * first * second * third Raw: bold Escaped: <b>bold</b>"
+    },
+    "markdown strips unsafe link and image schemes": {
+        "subject": "markdown strips unsafe link and image schemes",
+        "html": "<p><a href=\"https://example.com\">ok</a><a href=\"mailto:a@example.com\">mail</a> bad <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" alt=\"img\"> bad</p>",
+        "text": "ok [https://example.com] mail [a@example.com] bad bad"
+    },
+    "text part generated from the HTML": {
+        "subject": "text part generated from the HTML",
+        "html": "<h1>Title</h1><p>First paragraph with <a href=\"https://example.com/x\">a link</a>.</p><ul><li>one</li><li>two</li></ul><table><tr><td>a</td><td>b</td></tr></table>",
+        "text": "Title First paragraph with a link [https://example.com/x]. * one * two a b"
+    },
+    "text part given alongside": {
+        "subject": "text part given alongside",
+        "html": "<p>Ada &lt;Lovelace&gt; &amp; &quot;Co&quot;</p>",
+        "text": "Plain Ada <Lovelace> & \"Co\" 3"
+    },
+    "the context beside params": {
+        "subject": "For Templates",
+        "html": "<p>user1@example.com 3 []</p>",
+        "text": "user1@example.com 3 []"
+    },
+    "a stored template by its id": {
+        "subject": "Stored for Ada <Lovelace> & \"Co\"",
+        "html": "<p>first second third </p>",
+        "text": "first second third"
+    }
+}

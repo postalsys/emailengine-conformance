@@ -142,9 +142,12 @@
             "note": "Submit, mail merge, templates, reply and forward, scheduled send, idempotency, drafts, sent copy, retries, delivery errors, gateways, composed MIME"
         },
         "area:templates": {
-            "status": "planned",
-            "phase": 5,
-            "note": "CRUD and rendering against the template corpus"
+            "status": "covered",
+            "scenarios": [
+                "templates: every case of the corpus renders as the golden records",
+                "templates: a template is created, read back, changed, listed and deleted, alone and with its account"
+            ],
+            "note": "CRUD and rendering against the template corpus (goldens/templates.json); the admin template pages and the templateHeader / templateHtmlHead settings are still planned"
         },
         "area:tls-and-acme": {
             "status": "planned",
@@ -897,12 +900,12 @@
             "phase": 3
         },
         "route:DELETE /v1/templates/account/{account}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
         },
         "route:DELETE /v1/templates/template/{template}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
         },
         "route:DELETE /v1/token/{token}": {
             "status": "covered",
@@ -1470,11 +1473,14 @@
         },
         "route:GET /v1/templates": {
             "status": "covered",
-            "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
+            "scenarios": [
+                "narrowed-tokens: a 404 carries code NotFound, and the list filters narrow",
+                "templates: a template is created, read back, changed, listed and deleted, alone and with its account"
+            ]
         },
         "route:GET /v1/templates/template/{template}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
         },
         "route:GET /v1/tokens": {
             "status": "covered",
@@ -2044,8 +2050,8 @@
             "scenarios": ["narrowed-tokens: masked credentials round-trip without being destroyed"]
         },
         "route:POST /v1/templates/template": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
         },
         "route:POST /v1/token": {
             "status": "covered",
@@ -2138,8 +2144,8 @@
             "phase": 5
         },
         "route:PUT /v1/templates/template/{template}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
         },
         "route:PUT /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
             "status": "covered",
