@@ -1,0 +1,35 @@
+{
+ "generatedBy": "EmailEngine 2.91.5",
+ "secret": "conformance-vector-secret",
+ "serviceSecret": "conformance-vector-service-secret",
+ "encrypted": {
+  "plaintext": "https://example.com/conformance-vector",
+  "wd01": "$wd01$aes-256-gcm$f5a3d9f0cfb84c5090d6bdba79a097a0$fb27be7b6ec4f06c5528b12f$beceff96c9d26832e3b3847fb8927336$385ddfd4fa3b6af8dba677b0450b00dfb7c6fbc4ca0e5cea2174bd82c22f8cc5f7b8540aca822573",
+  "wd02": "$wd02$aes-256-gcm$8ca75464f388c59363cc6e5d1790ebf7$9f297129d964169e759f0124$8f4a185a0aa828e4a8c855510392c11b$6fc42fd4e98fc18352fd64fc5d7256e8ee45278f5ca937abe0e67daa97249613371fb2c9a7183102"
+ },
+ "links": {
+  "click": {
+   "target": "https://example.com/conformance-target",
+   "current": "/redirect?data=eyJhY3QiOiJjbGljayIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vY29uZm9ybWFuY2UtdGFyZ2V0IiwiYWNjIjoidmVjdG9yLWFjY3QiLCJtc2ciOiI8dmVjdG9yQGV4YW1wbGUuY29tPiJ9&sig=tEbvYnFyYVXletoXNaCoIO2stEp0WsT7wPAiVzUg1uQ",
+   "legacy": "/redirect?data=eyJhY3QiOiJjbGljayIsInVybCI6Imh0dHBzOi8vZXhhbXBsZS5jb20vY29uZm9ybWFuY2UtdGFyZ2V0IiwiYWNjIjoidmVjdG9yLWFjY3QiLCJtc2ciOiI8dmVjdG9yQGV4YW1wbGUuY29tPiJ9&sig=phjf3UrvAKdobbf8NEsV-b2KabS9qUTm_VjdFa2VBSs"
+  },
+  "open": {
+   "current": "/open.gif?data=eyJhY3QiOiJvcGVuIiwiYWNjIjoidmVjdG9yLWFjY3QiLCJtc2ciOiI8dmVjdG9yQGV4YW1wbGUuY29tPiJ9&sig=kxTbi6df3H_foVGrZLG9ssP4rqTKd-rwAhdPHq4Z2fY",
+   "legacy": "/open.gif?data=eyJhY3QiOiJvcGVuIiwiYWNjIjoidmVjdG9yLWFjY3QiLCJtc2ciOiI8dmVjdG9yQGV4YW1wbGUuY29tPiJ9&sig=InFJjdZcgQt5tmORO0--wJBuw7KYKHR_1yT7UEXvXsg"
+  },
+  "unsubscribe": {
+   "current": "/unsubscribe?data=eyJhY3QiOiJ1bnN1YiIsImFjYyI6InZlY3Rvci1hY2N0IiwibGlzdCI6InZlY3Rvci1saXN0IiwicmNwdCI6InZlY3RvckBleGFtcGxlLmNvbSJ9&sig=SaMOLoCEWBSobV8G-s5UDJfctWVQsOKUPvIrccNJmwE",
+   "legacy": "/unsubscribe?data=eyJhY3QiOiJ1bnN1YiIsImFjYyI6InZlY3Rvci1hY2N0IiwibGlzdCI6InZlY3Rvci1saXN0IiwicmNwdCI6InZlY3RvckBleGFtcGxlLmNvbSJ9&sig=fuP0btPjmjxe3Pie9wQvEao9gQfZfIfqbCD-8Mrc9No"
+  }
+ },
+ "prepared": {
+  "password": {
+   "value": "JHBia2RmMi1zaGEyNTYkaT02MDAwMDAkV0FCL1M1NjM5ai9qdlBEYVVRdkZJUSR1OVRqUkxTNE56U3UyVnZyZVJvcy9uY3pKZmpUTTBsSDk4b2VaUitvNldj",
+   "password": "conformance-vector-password"
+  },
+  "token": {
+   "value": "hKJpZNlAZThlOTdiMjNkZDEwZjg1ODc1MzM2Yjg1NmVlYTgxNWJjNjdmOWM4ZTdmYjJjZmQyYzE1NTVkZmVhMGYyNzQ3M6djcmVhdGVk1_-InSUAaxa7kKZzY29wZXORoSqrZGVzY3JpcHRpb26yY29uZm9ybWFuY2UgdmVjdG9y",
+   "token": "bb8a8e324c8c0ff1599a4eb46cb3e500e5bc5af8a42ee673e96f3485f7f86aee"
+  }
+ }
+}

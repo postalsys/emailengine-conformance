@@ -79,7 +79,8 @@ function cachedLicense(): CiLicense | null {
     }
 }
 
-async function mintLicenseFile(): Promise<string | null> {
+/** The run's CI license file, minted once and shared by the scenario files; null without a CI token */
+export async function mintLicenseFile(): Promise<string | null> {
     const token = ciLicenseToken();
     if (!token) {
         return null;
