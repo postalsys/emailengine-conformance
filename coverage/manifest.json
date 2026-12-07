@@ -334,6 +334,10 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_EXTRA_CA_CERTS": {
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
+        },
         "env:EENGINE_FETCH_BATCH_SIZE": {
             "status": "planned",
             "phase": 2
@@ -2064,10 +2068,10 @@
             "decision": "keep"
         },
         "runtime:node-extra-ca": {
-            "status": "planned",
-            "phase": 2,
-            "note": "NODE_EXTRA_CA_CERTS and other Node variables are replaced by the neutral extra CA setting",
-            "decision": "replace"
+            "status": "covered",
+            "decision": "replace",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"],
+            "note": "NODE_EXTRA_CA_CERTS is replaced by EENGINE_EXTRA_CA_CERTS, which every build reads"
         },
         "runtime:node-metrics": {
             "status": "dropped",

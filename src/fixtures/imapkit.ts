@@ -50,6 +50,8 @@ export interface ImapKit {
     readonly imapPort: number;
     readonly smtpPort: number;
     readonly restUrl: string;
+    /** the PEM certificate the server presents, for EENGINE_EXTRA_CA_CERTS */
+    readonly certificate: string;
     readonly process: BuildProcess;
     /** the credentials of generated user n, from 1 */
     user(n: number): ImapKitUser;
@@ -83,7 +85,7 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         onLine: line => line.startsWith('{"imap"') && announce(line)
     });
 
-    let ports: { imap: number; smtp: number; rest: number };
+    let ports: { imap: number; smtp: number; rest: number; certificate: string };
     try {
         const line = await Promise.race([
             announced,
@@ -110,6 +112,7 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         imapPort: ports.imap,
         smtpPort: ports.smtp,
         restUrl,
+        certificate: ports.certificate,
         process: child,
         user: n => ({ user: `user${n}`, password: `pass${n}` }),
         rest,

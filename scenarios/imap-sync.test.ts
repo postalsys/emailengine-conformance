@@ -24,18 +24,15 @@ before(async () => {
     }
     imapkit = await startImapKit({ users: 3 });
     webhooks = await startWebhookReceiver();
-    instance = await startInstance({ settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['*'], notifyText: true } });
+    instance = await startInstance({
+        settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['*'], notifyText: true },
+        // the build trusts the fixture's certificate the way an operator trusts a private CA
+        env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate }
+    });
 
     const credentials = imapkit.user(1);
     user = credentials.user;
-    // the fixture's certificate is self-signed; the neutral extra-CA setting of the plan replaces this
-    const server = (port: number) => ({
-        host: imapkit.host,
-        port,
-        secure: false,
-        auth: { user, pass: credentials.password },
-        tls: { rejectUnauthorized: false }
-    });
+    const server = (port: number) => ({ host: imapkit.host, port, secure: false, auth: { user, pass: credentials.password } });
     const created = await instance.api('POST', '/v1/account', {
         account: ACCOUNT,
         name: 'Sync test',
