@@ -1,0 +1,253 @@
+{
+    "text only": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Text only",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["text/plain"],
+        "text": "Plain body second line",
+        "html": "",
+        "attachments": []
+    },
+    "html only, text generated": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "HTML only",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["multipart/alternative", "text/plain", "text/html"],
+        "text": "Title Body with a link [https://example.com/]",
+        "html": "<h1>Title</h1><p>Body with <a href=\"https://example.com/\">a link</a></p>",
+        "attachments": []
+    },
+    "text and html": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Both",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["multipart/alternative", "text/plain", "text/html"],
+        "text": "Plain version",
+        "html": "<p>HTML version</p>",
+        "attachments": []
+    },
+    "unicode names and subject": {
+        "from": [
+            {
+                "name": "Jörg Müller, Ltd.",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "Zoë 李",
+                "address": "zoe@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Grüße ☕ 你好",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["text/plain"],
+        "text": "Ünïcödé body",
+        "html": "",
+        "attachments": []
+    },
+    "copies, reply-to and custom headers": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "to@example.com"
+            }
+        ],
+        "cc": [
+            {
+                "name": "Copy",
+                "address": "cc@example.com"
+            }
+        ],
+        "bcc": [
+            {
+                "name": "",
+                "address": "hidden@example.com"
+            }
+        ],
+        "replyTo": [
+            {
+                "name": "Replies",
+                "address": "replies@example.com"
+            }
+        ],
+        "subject": "Addressing",
+        "messageId": "<composition-addressing@example.com>",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {
+            "X-Campaign": "winter-2026",
+            "X-Priority": "1"
+        },
+        "parts": ["text/plain"],
+        "text": "See headers",
+        "html": "",
+        "attachments": []
+    },
+    "attachments, inline image and text file": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Attachments",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["multipart/mixed", "multipart/alternative", "text/plain", "multipart/related", "text/html", "image/gif", "application/pdf", "text/plain"],
+        "text": "Logo:",
+        "html": "<p>Logo: <img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=\"></p>",
+        "attachments": [
+            {
+                "filename": "logo.gif",
+                "contentType": "image/gif",
+                "contentDisposition": "inline",
+                "cid": "logo@example.com",
+                "size": 35,
+                "checksum": "c2196de8ba412c60c22ab491af7b1409"
+            },
+            {
+                "filename": "report.pdf",
+                "contentType": "application/pdf",
+                "contentDisposition": "attachment",
+                "cid": null,
+                "size": 9,
+                "checksum": "6446a98080f5e51ab7f0abc0e8eda635"
+            },
+            {
+                "filename": "notes – draft.txt",
+                "contentType": "text/plain",
+                "contentDisposition": "attachment",
+                "cid": null,
+                "size": 11,
+                "checksum": "1f892e1ee2fc728c32e6e4609867b6ee"
+            }
+        ]
+    },
+    "preview text": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Preview",
+        "messageId": "generated",
+        "inReplyTo": null,
+        "references": null,
+        "headers": {},
+        "parts": ["multipart/alternative", "text/plain", "text/html"],
+        "text": "Body",
+        "html": "<!--[if !gte mso 9]><!----><div style=\" display:none !important; max-height: 0px; max-width: 1px; font-size: 1px; line-height: 1px; opacity: 0.0; mso-hide: all; overflow: hidden !important; visibility: hidden !important; \">Shown in the list view &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; </div><!--<![endif]--><p>Body</p>",
+        "attachments": []
+    },
+    "a reply quoting a stored message": {
+        "from": [
+            {
+                "name": "Composition",
+                "address": "user1@example.com"
+            }
+        ],
+        "to": [
+            {
+                "name": "Original Sender",
+                "address": "original@example.com"
+            }
+        ],
+        "cc": [],
+        "bcc": [],
+        "replyTo": [],
+        "subject": "Re: Question",
+        "messageId": "generated",
+        "inReplyTo": "<original@example.com>",
+        "references": ["<earlier@example.com>", "<original@example.com>"],
+        "headers": {},
+        "parts": ["multipart/alternative", "text/plain", "text/html"],
+        "text": "I think yes. > On Mon, Dec 7, 2026, 9:00 AM, Original Sender <original@example.com> wrote: > > > What do you think? >",
+        "html": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"></head><body style=\"word-wrap: break-word; -webkit-nbsp-mode: space; line-break: after-white-space;\"><p>I think yes.</p><br><div><br><blockquote type=\"cite\" class=\"ee-block-1\"><div>On Mon, Dec 7, 2026, 9:00 AM, Original Sender &lt;<a href=\"mailto:original@example.com\">original@example.com</a>&gt; wrote:</div><br><div><p> What do you think? </p><p></p></div></blockquote></div></body></html>",
+        "attachments": []
+    }
+}

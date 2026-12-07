@@ -142,7 +142,7 @@
         "area:submit-and-outbox": {
             "status": "planned",
             "phase": 3,
-            "note": "Submit, mail merge, templates, reply and forward, scheduled send, idempotency, drafts, sent copy, retries, delivery errors, gateways, composed MIME"
+            "note": "Submit, mail merge, templates, reply and forward, scheduled send, idempotency, drafts, sent copy, retries, delivery errors, gateways, composed MIME; composed MIME compared semantically against a corpus (scenarios/composition.test.ts)"
         },
         "area:templates": {
             "status": "covered",
