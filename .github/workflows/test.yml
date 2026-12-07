@@ -123,6 +123,8 @@ jobs:
             - name: Install EmailEngine
               run: npm ci --omit=dev
               working-directory: emailengine
+            - name: Install Chromium for the admin UI scenarios
+              run: npx playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
             - name: Run the scenarios
               run: npm run scenarios
               env:
