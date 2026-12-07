@@ -583,8 +583,8 @@
             "phase": 2
         },
         "env:EENGINE_SETTINGS": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["listeners: the IMAP proxy logs in as the account and lists its mailboxes"]
         },
         "env:EENGINE_SMTP_ENABLED": {
             "status": "planned",
@@ -786,8 +786,8 @@
             "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "event:messageSent": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["submit: a submitted message is queued, sent over SMTP and reaches the server"]
         },
         "event:messageUpdated": {
             "status": "covered",
@@ -1382,8 +1382,8 @@
             "phase": 4
         },
         "route:GET /v1/outbox": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["submit: the outbox is empty once the message is sent"]
         },
         "route:GET /v1/outbox/{queueId}": {
             "status": "planned",
@@ -1910,8 +1910,8 @@
             "phase": 3
         },
         "route:POST /v1/account/{account}/submit": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["submit: a submitted message is queued, sent over SMTP and reaches the server"]
         },
         "route:POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
             "status": "planned",
@@ -2191,20 +2191,20 @@
             "phase": 5
         },
         "setting:imapProxyServerEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the IMAP proxy logs in as the account and lists its mailboxes"]
         },
         "setting:imapProxyServerHost": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the IMAP proxy logs in as the account and lists its mailboxes"]
         },
         "setting:imapProxyServerPassword": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the IMAP proxy refuses a wrong password"]
         },
         "setting:imapProxyServerPort": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the IMAP proxy logs in as the account and lists its mailboxes"]
         },
         "setting:imapProxyServerProxy": {
             "status": "planned",
@@ -2388,24 +2388,24 @@
             "phase": 5
         },
         "setting:smtpServerAuthEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the SMTP server refuses a wrong password"]
         },
         "setting:smtpServerEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the SMTP server takes a message for an account and queues it for delivery"]
         },
         "setting:smtpServerHost": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the SMTP server takes a message for an account and queues it for delivery"]
         },
         "setting:smtpServerPassword": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the SMTP server refuses a wrong password"]
         },
         "setting:smtpServerPort": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["listeners: the SMTP server takes a message for an account and queues it for delivery"]
         },
         "setting:smtpServerProxy": {
             "status": "planned",
@@ -2468,16 +2468,16 @@
             "reason": "deprecated: accepted and ignored until it is removed, nothing to verify beyond acceptance"
         },
         "setting:webhookEvents": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "setting:webhookRouteTargetHosts": {
             "status": "planned",
             "phase": 5
         },
         "setting:webhooks": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "setting:webhooksCustomHeaders": {
             "status": "planned",
@@ -2488,8 +2488,8 @@
             "phase": 5
         },
         "setting:webhooksEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "setting:webhooksRetryDelay": {
             "status": "planned",
