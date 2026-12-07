@@ -973,8 +973,8 @@
             "phase": 5
         },
         "route:GET /admin/accounts/{account}/logs.txt": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
         "route:GET /admin/bull-board": {
             "status": "planned",
@@ -1526,8 +1526,8 @@
             "phase": 5
         },
         "route:POST /admin/accounts/{account}/logs-flush": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["account-logs: clearing the logs makes both entries inert again"]
         },
         "route:POST /admin/accounts/{account}/reconnect": {
             "status": "covered",
@@ -2013,8 +2013,8 @@
             "phase": 5
         },
         "route:PUT /v1/account/{account}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
         "route:PUT /v1/account/{account}/flush": {
             "status": "planned",
