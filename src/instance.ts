@@ -7,7 +7,7 @@ import { createServer } from 'node:net';
 import { ciLicenseToken, githubMaskCommands, mintCiLicense } from './license.ts';
 import { readSutConfig, type SutConfig } from './sut.ts';
 import { flushDatabase } from './runner/redis.ts';
-import { listenLoopback, parseJsonOrText } from './runner/net.ts';
+import { jsonRequest, listenLoopback, type JsonResponse } from './runner/net.ts';
 import { runCli, startBuild, waitForReady, type BuildProcess } from './runner/process.ts';
 import { RELEASE_PATH, startLicenseServer } from './fixtures/license-server.ts';
 import { startEgressGuard, type EgressGuard } from './fixtures/egress-guard.ts';
@@ -22,11 +22,7 @@ export interface InstanceOptions {
     readyTimeoutMs?: number;
 }
 
-export interface ApiResponse {
-    status: number;
-    headers: Headers;
-    body: unknown;
-}
+export type ApiResponse = JsonResponse;
 
 export interface Instance {
     readonly baseUrl: string;
@@ -130,16 +126,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
         build: running,
         licenseServer,
         egress,
-        async api(method, path, body) {
-            const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
-            const init: RequestInit = { method, headers };
-            if (body !== undefined) {
-                headers['Content-Type'] = 'application/json';
-                init.body = JSON.stringify(body);
-            }
-            const res = await fetch(`${baseUrl}${path}`, init);
-            return { status: res.status, headers: res.headers, body: parseJsonOrText(await res.text()) };
-        },
+        api: (method, path, body) => jsonRequest(baseUrl, method, path, body, { Authorization: `Bearer ${token}` }),
         stop
     };
 }

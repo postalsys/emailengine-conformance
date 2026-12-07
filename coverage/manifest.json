@@ -219,8 +219,8 @@
             "phase": 2
         },
         "cli:tokens issue": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: the API takes the token the CLI minted, and refuses a request without one"]
         },
         "cli:version": {
             "status": "planned",
@@ -438,8 +438,8 @@
             "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_LICENSE_SERVER_URL": {
-            "status": "planned",
-            "phase": 2,
+            "status": "covered",
+            "scenarios": ["smoke: nothing left the machine"],
             "note": "set by the runner for every run, pointing at the fake license server"
         },
         "env:EENGINE_LOG_LEVEL": {
@@ -517,8 +517,8 @@
             "phase": 2
         },
         "env:EENGINE_PREPARED_LICENSE": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: the license page reports what the run holds"]
         },
         "env:EENGINE_PREPARED_PASSWORD": {
             "status": "planned",
@@ -566,8 +566,8 @@
             "phase": 2
         },
         "env:EENGINE_RELEASE_INFO_URL": {
-            "status": "planned",
-            "phase": 2,
+            "status": "covered",
+            "scenarios": ["smoke: nothing left the machine"],
             "note": "set by the runner for every run, pointing at the fake license server"
         },
         "env:EENGINE_REQUIRE_API_AUTH": {
@@ -702,16 +702,16 @@
             "note": "see runtime:worker-counts"
         },
         "event:accountAdded": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:accountDeleted": {
             "status": "planned",
             "phase": 3
         },
         "event:accountInitialized": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:authenticationError": {
             "status": "planned",
@@ -762,8 +762,8 @@
             "phase": 3
         },
         "event:messageDeleted": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: flag changes and removals on the server are announced"]
         },
         "event:messageDeliveryError": {
             "status": "planned",
@@ -778,16 +778,16 @@
             "phase": 3
         },
         "event:messageNew": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "event:messageSent": {
             "status": "planned",
             "phase": 3
         },
         "event:messageUpdated": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: flag changes and removals on the server are announced"]
         },
         "event:test": {
             "status": "planned",
@@ -1206,16 +1206,16 @@
             "phase": 2
         },
         "route:GET /health": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: health: live and ready answer 200"]
         },
         "route:GET /health/live": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: health: live and ready answer 200"]
         },
         "route:GET /health/ready": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: health: live and ready answer 200"]
         },
         "route:GET /license.html": {
             "status": "planned",
@@ -1258,16 +1258,16 @@
             "phase": 2
         },
         "route:GET /swagger.json": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["smoke: the swagger document is served"]
         },
         "route:GET /unsubscribe": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /v1/account/{account}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
             "status": "planned",
@@ -1286,12 +1286,12 @@
             "phase": 3
         },
         "route:GET /v1/account/{account}/mailboxes": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "route:GET /v1/account/{account}/message/{message}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "route:GET /v1/account/{account}/message/{message}/source": {
             "status": "planned",
@@ -1330,8 +1330,8 @@
             "phase": 3
         },
         "route:GET /v1/accounts": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["smoke: the API takes the token the CLI minted, and refuses a request without one"]
         },
         "route:GET /v1/autoconfig": {
             "status": "planned",
@@ -1362,8 +1362,8 @@
             "phase": 5
         },
         "route:GET /v1/license": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["smoke: the license page reports what the run holds"]
         },
         "route:GET /v1/logs/{account}": {
             "status": "planned",
@@ -1874,8 +1874,8 @@
             "phase": 5
         },
         "route:POST /v1/account": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "route:POST /v1/account/{account}/export": {
             "status": "planned",

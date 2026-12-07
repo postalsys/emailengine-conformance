@@ -9,7 +9,7 @@ export default tseslint.config(
     },
     js.configs.recommended,
     {
-        files: ['**/*.js', '**/*.ts'],
+        files: ['**/*.js', '**/*.mjs', '**/*.ts'],
         languageOptions: {
             ecmaVersion: 2023,
             sourceType: 'module',

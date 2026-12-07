@@ -31,3 +31,20 @@ export function parseJsonOrText(text: string): unknown {
         return text;
     }
 }
+
+export interface JsonResponse {
+    status: number;
+    headers: Headers;
+    body: unknown;
+}
+
+/** An HTTP request with a JSON body, answered with the body parsed as JSON (or as text) */
+export async function jsonRequest(baseUrl: string, method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<JsonResponse> {
+    const init: RequestInit = { method, headers: { ...headers } };
+    if (body !== undefined) {
+        init.headers = { ...headers, 'Content-Type': 'application/json' };
+        init.body = JSON.stringify(body);
+    }
+    const res = await fetch(`${baseUrl}${path}`, init);
+    return { status: res.status, headers: res.headers, body: parseJsonOrText(await res.text()) };
+}

@@ -33,5 +33,9 @@
         "prettier": "3.10.2",
         "typescript": "6.0.3",
         "typescript-eslint": "8.74.0"
+    },
+    "dependencies": {
+        "imapkit": "6.0.0",
+        "smtp-server": "3.21.9"
     }
 }

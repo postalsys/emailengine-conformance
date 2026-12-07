@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { checkManifest, diffItems, summarize, surfaceItemIds, type Manifest, type Surface } from '../src/coverage.ts';
+import { scenarioIds, testNames } from '../src/scenarios.ts';
 
 const readJson = (relative: string) => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 
@@ -86,6 +87,13 @@ test('the summary counts entries by status', () => {
 test('the committed manifest covers the committed EmailEngine surface', () => {
     const manifest = readJson('../coverage/manifest.json') as Manifest;
     const committed = readJson('../fixtures/emailengine/surface.json') as Surface;
-    // no scenario exists yet; a covered entry naming one fails here until it does
-    assert.deepEqual(checkManifest(manifest, committed, []), []);
+    // a covered entry has to name scenarios that exist
+    assert.deepEqual(checkManifest(manifest, committed, scenarioIds()), []);
+});
+
+test('scenario ids are the file and the test name, read from the source', () => {
+    assert.deepEqual(testNames("test('one', () => {});\n  test('it\\'s two', { skip }, async () => {});\ntest(`template`, () => {});"), ['one', "it's two"]);
+    const ids = scenarioIds();
+    assert.ok(ids.includes('smoke: the swagger document is served'), ids.join('\n'));
+    assert.equal(new Set(ids).size, ids.length, 'scenario ids are unique');
 });
