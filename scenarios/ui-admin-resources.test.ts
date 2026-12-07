@@ -170,7 +170,7 @@ test(
                 const box = document.getElementById('editor-html')!.getBoundingClientRect();
                 return { x: box.x, y: box.y, w: box.width, h: box.height, vw: innerWidth, vh: innerHeight };
             });
-        const fullscreen = button('Toggle fullscreen').first();
+        const fullscreen = button('Toggle fullscreen: HTML content');
         await fullscreen.click();
         let box = await editorBox();
         assert.deepEqual([box.x, box.y, box.w, box.h], [0, 0, box.vw, box.vh], 'the editor fills the window');
