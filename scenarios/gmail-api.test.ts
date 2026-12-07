@@ -1,0 +1,134 @@
+// The Gmail API backend against ImapKit's Gmail emulator (the `oauth.google` option): an OAuth app and an account
+// added over the API with a refresh token the emulator issued, every Google request moved to the emulator with
+// EENGINE_GOOGLE_API_URL, and a message delivered to the account announced through the history API (polling, no
+// Pub/Sub). Needs running workers, so a run without a license skips it, and an ImapKit with the Gmail emulator.
+
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { startInstance, type Instance } from '../src/instance.ts';
+import { ciLicenseToken } from '../src/license.ts';
+import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
+import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+
+const CLIENT_ID = 'emailengine-conformance';
+const CLIENT_SECRET = 'conformance-secret';
+const REDIRECT = 'http://127.0.0.1:3000/oauth';
+const GMAIL_SCOPE = 'https://mail.google.com/';
+
+// The emulator came after ImapKit 6.0.0. Detected by what it does rather than by the version: a server built with
+// oauth.google (never started, so it opens no port) knows the Gmail scope only when the installed ImapKit has it
+async function hasGmailEmulator(): Promise<boolean> {
+    const { default: imapkitServer } = await import('imapkit');
+    const probe = imapkitServer({ oauth: { google: true } } as Parameters<typeof imapkitServer>[0]);
+    return Object.hasOwn((probe as unknown as { oauth: { scopes: Record<string, string> } }).oauth.scopes, GMAIL_SCOPE);
+}
+
+const skip = !ciLicenseToken()
+    ? 'needs a license (EE_CI_LICENSE_TOKEN) for the workers'
+    : !(await hasGmailEmulator())
+      ? 'needs an ImapKit with the Gmail emulator'
+      : false;
+
+const GMAIL_STORAGE = {
+    INBOX: {},
+    '': {
+        folders: {
+            '[Gmail]': {
+                flags: ['\\Noselect'],
+                folders: {
+                    'All Mail': { 'special-use': '\\All' },
+                    Sent: { 'special-use': '\\Sent' },
+                    Drafts: { 'special-use': '\\Drafts' },
+                    Trash: { 'special-use': '\\Trash' },
+                    Spam: { 'special-use': '\\Junk' }
+                }
+            }
+        }
+    }
+};
+
+let imapkit: ImapKit;
+let webhooks: WebhookReceiver;
+let instance: Instance;
+
+/** The authorization code flow of a confidential client, the way EmailEngine's own consent redirect would run it */
+async function refreshTokenFor(user: string): Promise<string> {
+    const authorize = new URL('/o/oauth2/v2/auth', imapkit.oauthUrl!);
+    authorize.search = new URLSearchParams({
+        response_type: 'code',
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT,
+        scope: `openid email offline_access ${GMAIL_SCOPE}`,
+        access_type: 'offline',
+        login_hint: user
+    }).toString();
+    const consent = await fetch(authorize, { redirect: 'manual' });
+    const code = new URL(consent.headers.get('location') || 'http://invalid/').searchParams.get('code');
+    assert.ok(code, `no code: ${consent.status} ${await consent.text()}`);
+    const tokens = await fetch(new URL('/token', imapkit.oauthUrl!), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT, client_id: CLIENT_ID, client_secret: CLIENT_SECRET })
+    });
+    const body = (await tokens.json()) as { refresh_token?: string };
+    assert.ok(body.refresh_token, JSON.stringify(body));
+    return body.refresh_token;
+}
+
+before(async () => {
+    if (skip) {
+        return;
+    }
+    imapkit = await startImapKit({
+        users: 2,
+        userPattern: 'user{n}@example.com',
+        options: {
+            storage: GMAIL_STORAGE,
+            oauth: { google: true, consent: 'approve', clients: { [CLIENT_ID]: { secret: CLIENT_SECRET, redirectUris: [REDIRECT] } } }
+        }
+    });
+    webhooks = await startWebhookReceiver();
+    instance = await startInstance({
+        settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['*'] },
+        env: { EENGINE_GOOGLE_API_URL: imapkit.oauthUrl!, EENGINE_GMAIL_FALLBACK_POLL_INTERVAL: '2s' }
+    });
+});
+
+after(async () => {
+    await Promise.allSettled([instance?.stop(), webhooks?.close(), imapkit?.stop()]);
+});
+
+test('a Gmail API account syncs from the emulator and announces a delivered message', { skip, timeout: 240000 }, async () => {
+    const app = await instance.api('POST', '/v1/oauth2', {
+        provider: 'gmail',
+        name: 'Gmail emulator',
+        baseScopes: 'api',
+        clientId: CLIENT_ID,
+        clientSecret: CLIENT_SECRET,
+        redirectUrl: REDIRECT
+    });
+    assert.equal(app.status, 200, JSON.stringify(app.body));
+    const appId = (app.body as { id: string }).id;
+
+    const { user } = imapkit.user(1);
+    const created = await instance.api('POST', '/v1/account', {
+        account: 'gmail-api',
+        name: 'Gmail API',
+        email: user,
+        oauth2: { provider: appId, auth: { user }, refreshToken: await refreshTokenFor(user) }
+    });
+    assert.equal(created.status, 200, JSON.stringify(created.body));
+    await webhooks.waitFor('accountInitialized', 'gmail-api', undefined, 90000);
+
+    await imapkit.deliver(user, 'INBOX', 'From: sender@example.com\r\nTo: user1@example.com\r\nSubject: Through the Gmail API\r\n\r\nHello over REST\r\n');
+    const arrived = await webhooks.waitFor('messageNew', 'gmail-api', hook => hook.data?.subject === 'Through the Gmail API', 90000);
+
+    const message = await instance.api('GET', `/v1/account/gmail-api/message/${encodeURIComponent(arrived.data.id)}?textType=*`);
+    assert.equal(message.status, 200, JSON.stringify(message.body));
+    assert.match(JSON.stringify(message.body), /Hello over REST/);
+});
+
+test('nothing left the machine', { skip }, () => {
+    assert.deepEqual(instance.egress.refused, []);
+});

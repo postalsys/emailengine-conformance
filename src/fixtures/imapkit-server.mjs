@@ -14,7 +14,12 @@ const imap = await server.start(0, '127.0.0.1');
 const packageRoot = join(dirname(createRequire(import.meta.url).resolve('imapkit')), '..', '..');
 const certificate = readFileSync(join(packageRoot, 'cert', 'server.crt'), 'utf8');
 
-process.stdout.write(JSON.stringify({ imap, smtp: server.smtpServer.server.address().port, rest: server.restServer.address().port, certificate }) + '\n');
+// the OAuth provider (and its Google front-end with oauth.google) when the options ask for it
+const oauth = server.oauthServer ? server.oauthServer.address().port : null;
+
+process.stdout.write(
+    JSON.stringify({ imap, smtp: server.smtpServer.server.address().port, rest: server.restServer.address().port, oauth, certificate }) + '\n'
+);
 
 const stop = () => server.stop().finally(() => process.exit(0));
 process.on('SIGTERM', stop);

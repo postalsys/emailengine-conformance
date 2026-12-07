@@ -34,6 +34,8 @@ export const FULL_PROFILE = [
 export interface ImapKitOptions {
     /** how many users to generate: user1 / pass1 ... */
     users?: number;
+    /** the user name pattern of the generated users, `user{n}` without it (address-style names for OAuth) */
+    userPattern?: string;
     /** plugin names, FULL_PROFILE without it */
     plugins?: string[];
     /** other ImapKit options, as the library takes them */
@@ -50,6 +52,8 @@ export interface ImapKit {
     readonly imapPort: number;
     readonly smtpPort: number;
     readonly restUrl: string;
+    /** the OAuth provider (with oauth.google also the Google APIs), null unless the options start it */
+    readonly oauthUrl: string | null;
     /** the PEM certificate the server presents, for EENGINE_EXTRA_CA_CERTS */
     readonly certificate: string;
     readonly process: BuildProcess;
@@ -72,7 +76,7 @@ function shellArg(value: string): string {
 /** Starts ImapKit with generated users, SMTP and the REST API */
 export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKit> {
     const config = {
-        userTemplate: { count: options.users ?? 5, user: 'user{n}', password: 'pass{n}' },
+        userTemplate: { count: options.users ?? 5, user: options.userPattern || 'user{n}', password: 'pass{n}' },
         plugins: options.plugins || FULL_PROFILE,
         ...(options.options || {})
     };
@@ -85,7 +89,7 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         onLine: line => line.startsWith('{"imap"') && announce(line)
     });
 
-    let ports: { imap: number; smtp: number; rest: number; certificate: string };
+    let ports: { imap: number; smtp: number; rest: number; oauth: number | null; certificate: string };
     try {
         const line = await Promise.race([
             announced,
@@ -112,9 +116,10 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         imapPort: ports.imap,
         smtpPort: ports.smtp,
         restUrl,
+        oauthUrl: ports.oauth ? `http://127.0.0.1:${ports.oauth}` : null,
         certificate: ports.certificate,
         process: child,
-        user: n => ({ user: `user${n}`, password: `pass${n}` }),
+        user: n => ({ user: (options.userPattern || 'user{n}').replace('{n}', String(n)), password: `pass${n}` }),
         rest,
         async deliver(user, mailbox, raw, flags = []) {
             const path = `/v1/accounts/${encodeURIComponent(user)}/mailboxes/${encodeURIComponent(mailbox)}/messages`;
