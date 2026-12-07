@@ -111,5 +111,466 @@
                 "date": "2015-04-29T23:34:45.000Z"
             }
         }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2015-04-29T14:34:45.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 2512,
+            "subject": "Abuse Report",
+            "from": {
+                "name": "",
+                "address": "feedbackloop@feedback.example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "feedbackloop@feedback.example.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "feedbackloop@feedback.example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "postmaster@example.jp"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/feedback-report",
+                    "size": 534,
+                    "embedded": false,
+                    "inline": true,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "message/rfc822",
+                    "size": 652,
+                    "embedded": false,
+                    "inline": true,
+                    "encodedInMessage": false
+                }
+            ],
+            "messageId": "<20150429233445.0000000000@fbl-02.r.returnpath.example.net>",
+            "text": {
+                "plain": "This is a Example email abuse report for an email message received from IP 192.0.2.1 on Thu, 29 Apr 2015 23:34:45 +0000\n\n",
+                "rfc822": "Received: from mta-002.rr.example.com (mta-002.rr.example.com\n  [192.0.2.22]) by mxg.senderscore.example.net (Postfix) with ESMTP id FFFFFFFFFF0\n  for <fbl@senderscore.example.net>; Thu, 29 Apr 2015 23:34:45 +0900 (JST)\nReceived: from mail.example.net ([192.0.1.3]) (authenticated bits=0)\n  by mail.example.net (8.13.1/8.13.1) with ESMTP id t3P00000000000\n  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO); Thu, 29\n  Apr 2015 23:34:45 GMT\nSubject: Nyaan\nFrom: Neko <neko@example.jp>\nMessage-Id: <ffffffffffffffffffffffff0000000@example.jp>\nDate: Sun, 29 Apr 2015 23:34:45 +0000\nContent-Transfer-Encoding: 7bit\n\nNyaan\n\n",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "isComplaint": true,
+            "relatedMessageId": "<ffffffffffffffffffffffff0000000@example.jp>",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2015-04-29T23:34:45.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 2364,
+            "subject": "DMARC Forensic report for example.net Mail-From:sironeko@example.org IP:192.0.2.222",
+            "from": {
+                "name": "",
+                "address": "dmarc-noreply@example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "dmarc-noreply@example.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "dmarc-noreply@example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "dmarc-noreply@example.com"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/feedback-report",
+                    "size": 434,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "message/rfc822",
+                    "size": 662,
+                    "embedded": false,
+                    "inline": true,
+                    "encodedInMessage": false
+                }
+            ],
+            "messageId": "<22.220000.0000.00000200@example.org>",
+            "text": {
+                "plain": "This is an email abuse report for an email message received from IP 192.0.2.222 on Thu, 29 Apr 2015 23:34:45 +0000.\nThe message below did not meet the sending domain's dmarc policy.\nFor more information about this format please see http://tools.ietf.org/html/rfc6591 .\n",
+                "rfc822": "Received: from [192.0.2.222] ([192.0.2.222:222] helo=mta-2.example.org)\n\tby example.org (envelope-from <sironeko@example.org>)\n\t(ecelerity 3.6.5.1 r(Core:3.6.5.0)) with ESMTPS (cipher=AES256-GCM-SHA384\n\tid 22/00-00000-EEEEEEEE; Thu, 29 Apr 2015 23:34:45 +0000\nReceived: from neko (localhost [127.0.0.1])\n\tby mta-2.example.org (Postfix) with ESMTP id EEEEEEEEE22;\n\tThu, 29 Apr 2015 23:34:45 +0000 (UTC)\nDate: Thu, 29 Apr 2015 23:34:45 +0900 (JST)\nFrom: Sironeko <sironeko@example.org>\nTo: kijitora@example.org\nMessage-ID: <000000002.2222222.1500000000022@example.net>\nSubject: Nyaan\nMIME-Version: 1.0\nContent-Type: text/plain\n\nNyaaaaaaaaaaaaaaaan\n",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "isComplaint": true,
+            "relatedMessageId": "<000000002.2222222.1500000000022@example.net>",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2021-02-16T00:57:06.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 2615,
+            "subject": "Delivery Status Notification (Failure)",
+            "from": {
+                "name": "",
+                "address": "MAILER-DAEMON@amazonses.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "MAILER-DAEMON@amazonses.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "MAILER-DAEMON@amazonses.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "xxxxx@gmail.com"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/delivery-status",
+                    "size": 469,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "message/rfc822",
+                    "size": 1060,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                }
+            ],
+            "messageId": "<xxxxxxxxxxx@email.amazonses.com>",
+            "text": {
+                "plain": "An error occurred while trying to deliver the mail to the following recipients:\nxxxx@xxxx.com\nHi,\n\nMessage\n",
+                "html": "<div>Hi, <div>&nbsp;</div><div>test email</div></div>",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "isBounce": true,
+            "relatedMessageId": "<xxxxx@email.amazonses.com>",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2023-01-31T21:06:14.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 4020,
+            "subject": "Undelivered Mail Returned to Sender",
+            "from": {
+                "name": "",
+                "address": "mailer-daemon@mail.zoho.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "mailer-daemon@mail.zoho.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "mailer-daemon@mail.zoho.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "sender@example.com"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/delivery-status",
+                    "size": 474,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "text/rfc822",
+                    "size": 477,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                }
+            ],
+            "messageId": "<18609a6d859.ecd7eab52042649882.84342979897715207@zohomail.com>",
+            "inReplyTo": "<63d982c2660381675199170@smtppro.zoho.com>",
+            "text": {
+                "plain": "This message was created automatically by mail delivery software.\n A message that you sent could not be delivered to one or more of its recipients. This is a permanent error. \n\nrecipient@example.com, ERROR CODE :550 - 5.2.1 The email account that you tried to reach is disabled. Learn more at\n\t\t\t5.2.1  https://support.google.com/mail/?p=DisabledUser j8-20020a170903024800b001946612570csi19333477plh.316 - gsmtp\n\n\n\n",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "isBounce": true,
+            "relatedMessageId": "<63d982c2660381675199170@smtppro.zoho.com>",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2025-01-01T00:00:00.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 752,
+            "subject": "Delayed Mail (still being retried)",
+            "from": {
+                "name": "Mail Delivery System",
+                "address": "MAILER-DAEMON@mx.example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "Mail Delivery System",
+                    "address": "MAILER-DAEMON@mx.example.com"
+                }
+            ],
+            "sender": {
+                "name": "Mail Delivery System",
+                "address": "MAILER-DAEMON@mx.example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "sender@example.com"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/delivery-status",
+                    "size": 162,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "text/rfc822-headers",
+                    "size": 94,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                }
+            ],
+            "messageId": "<dsn1@mx.example.com>",
+            "text": {
+                "plain": "This is a warning message only. Delivery is still being retried.",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "deliveryReport": {
+                "reportingMta": {
+                    "label": "dns",
+                    "value": "mx.example.com"
+                },
+                "finalRecipient": {
+                    "label": "rfc822",
+                    "value": "user@example.com"
+                },
+                "action": "delayed",
+                "status": "4.4.1",
+                "willRetryUntil": "Thu, 02 Jan 2025 00:00:00 +0000"
+            },
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2026-12-07T09:00:00.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 301,
+            "subject": "Your sign-in code",
+            "from": {
+                "name": "Example Login",
+                "address": "login@example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "Example Login",
+                    "address": "login@example.com"
+                }
+            ],
+            "sender": {
+                "name": "Example Login",
+                "address": "login@example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "rcpt@example.com"
+                }
+            ],
+            "messageId": "<otp@example.com>",
+            "text": {
+                "plain": "Your code is 482910.\n",
+                "hasMore": false
+            },
+            "otp": {
+                "code": "482910",
+                "origin": "https://login.example.com",
+                "authenticated": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2030-01-01T09:00:00.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 1165,
+            "subject": "FW: Nyaaan",
+            "from": {
+                "name": "",
+                "address": "kijitora@example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "kijitora@example.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "kijitora@example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "abuse@example.net"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "message/feedback-report",
+                    "size": 102,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                },
+                {
+                    "contentType": "text/rfc822-header",
+                    "size": 370,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false
+                }
+            ],
+            "text": {
+                "plain": "This is an opt-out report for an email message received from IP\n192.0.2.89 on Thu, 9 Apr 2006 23:34:45 JST. For more information\nabout this format please see http://www.example.org/arf/.\n",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "seemsLikeNew": true
+        }
+    },
+    {
+        "event": "messageNew",
+        "data": {
+            "path": "INBOX",
+            "date": "2030-01-01T09:00:00.000Z",
+            "flags": [],
+            "unseen": true,
+            "size": 614,
+            "subject": "Meeting invitation",
+            "from": {
+                "name": "",
+                "address": "organizer@example.com"
+            },
+            "replyTo": [
+                {
+                    "name": "",
+                    "address": "organizer@example.com"
+                }
+            ],
+            "sender": {
+                "name": "",
+                "address": "organizer@example.com"
+            },
+            "to": [
+                {
+                    "name": "",
+                    "address": "attendee@example.com"
+                }
+            ],
+            "attachments": [
+                {
+                    "contentType": "text/calendar",
+                    "size": 272,
+                    "embedded": false,
+                    "inline": false,
+                    "encodedInMessage": false,
+                    "method": "REQUEST"
+                }
+            ],
+            "messageId": "<calendar@example.com>",
+            "text": {
+                "plain": "You are invited.",
+                "hasMore": false
+            },
+            "specialUse": "\\Inbox",
+            "messageSpecialUse": "\\Inbox",
+            "calendarEvents": [
+                {
+                    "eventId": "conformance-1@example.com",
+                    "method": "REQUEST",
+                    "summary": "Conformance review",
+                    "startDate": "2026-12-10T10:00:00.000Z",
+                    "endDate": "2026-12-10T11:00:00.000Z",
+                    "organizer": "mailto:organizer@example.com",
+                    "contentType": "text/calendar",
+                    "encoding": "base64",
+                    "content": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KTUVUSE9EOlJFUVVFU1QNCkJFR0lOOlZFVkVOVA0KVUlEOmNvbmZvcm1hbmNlLTFAZXhhbXBsZS5jb20NCkRUU1RBUlQ6MjAyNjEyMTBUMTAwMDAwWg0KRFRFTkQ6MjAyNjEyMTBUMTEwMDAwWg0KU1VNTUFSWTpDb25mb3JtYW5jZSByZXZpZXcNCk9SR0FOSVpFUjptYWlsdG86b3JnYW5pemVyQGV4YW1wbGUuY29tDQpBVFRFTkRFRTptYWlsdG86YXR0ZW5kZWVAZXhhbXBsZS5jb20NCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVI=",
+                    "filename": "invite.ics"
+                }
+            ],
+            "seemsLikeNew": true
+        }
     }
 ]

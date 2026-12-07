@@ -1,0 +1,10 @@
+From: Example Login <login@example.com>
+To: rcpt@example.com
+Subject: Plain http origin
+Message-ID: <otp-http@example.com>
+Date: Mon, 7 Dec 2026 09:00:00 +0000
+OTP-Token: "333333"; origin="http://login.example.com"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+An http origin: no code is taken.

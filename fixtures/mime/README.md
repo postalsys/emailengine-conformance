@@ -12,5 +12,6 @@ EmailEngine's message API.
   parsed message the golden records.
 - The other files are written for this corpus, with example.com addresses only: encoded words in several charsets and
   address groups, legacy body charsets and an unknown one, RFC 2231 file names with a related inline image and a
-  forwarded message, a calendar invitation, format=flowed text, a message without MIME headers, and three HTML samples (`webhtml-*.eml`: hostile markup, a reply with
+  forwarded message, a calendar invitation, format=flowed text, a message without MIME headers, three OTP-Token samples (one valid, one with two headers, one with an http origin; only the first carries a
+  passcode), and three HTML samples (`webhtml-*.eml`: hostile markup, a reply with
   quoted thread history, remote and inline images) for the web-safe rendering.

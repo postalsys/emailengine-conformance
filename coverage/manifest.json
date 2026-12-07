@@ -87,9 +87,12 @@
             "note": "List, search through the journal, details, text, raw source, attachments, flags and labels, move, delete, upload, bulk actions"
         },
         "area:message-content": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Parsed output for the MIME corpus, web-safe HTML and thread collapse (fixtures/mime, scenarios/mime-parsing.test.ts, done); still open: calendar events, OTP tokens"
+            "status": "covered",
+            "note": "Parsed output for the MIME corpus, web-safe HTML, thread collapse, calendar events and OTP tokens (fixtures/mime, scenarios/mime-parsing.test.ts)",
+            "scenarios": [
+                "mime-parsing: every message of the corpus parses as the golden records",
+                "mime-parsing: detection samples delivered to a connected account announce what the golden records"
+            ]
         },
         "area:network-egress": {
             "status": "planned",
@@ -783,11 +786,11 @@
         },
         "event:messageBounce": {
             "status": "covered",
-            "scenarios": ["mime-parsing: bounce and complaint samples delivered to a connected account announce what the golden records"]
+            "scenarios": ["mime-parsing: detection samples delivered to a connected account announce what the golden records"]
         },
         "event:messageComplaint": {
             "status": "covered",
-            "scenarios": ["mime-parsing: bounce and complaint samples delivered to a connected account announce what the golden records"]
+            "scenarios": ["mime-parsing: detection samples delivered to a connected account announce what the golden records"]
         },
         "event:messageDeleted": {
             "status": "covered",

@@ -1,0 +1,10 @@
+From: Example Login <login@example.com>
+To: rcpt@example.com
+Subject: Your sign-in code
+Message-ID: <otp@example.com>
+Date: Mon, 7 Dec 2026 09:00:00 +0000
+OTP-Token: "482910"; origin="https://login.example.com"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your code is 482910.

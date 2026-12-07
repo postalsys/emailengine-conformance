@@ -1,0 +1,11 @@
+From: Example Login <login@example.com>
+To: rcpt@example.com
+Subject: Two codes
+Message-ID: <otp-two@example.com>
+Date: Mon, 7 Dec 2026 09:00:00 +0000
+OTP-Token: "111111"; origin="https://login.example.com"
+OTP-Token: "222222"; origin="https://login.example.com"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Two headers: no code is taken.

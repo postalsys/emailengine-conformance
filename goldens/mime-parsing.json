@@ -1217,6 +1217,146 @@
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox"
     },
+    "otp-token-http.eml": {
+        "path": "INBOX",
+        "date": "2026-12-07T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 318,
+        "subject": "Plain http origin",
+        "from": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "Example Login",
+                "address": "login@example.com"
+            }
+        ],
+        "sender": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<otp-http@example.com>",
+        "headers": {
+            "from": ["Example Login <login@example.com>"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Plain http origin"],
+            "message-id": ["<otp-http@example.com>"],
+            "date": ["Mon, 7 Dec 2026 09:00:00 +0000"],
+            "otp-token": ["\"333333\"; origin=\"http://login.example.com\""],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=utf-8"]
+        },
+        "text": {
+            "plain": "An http origin: no code is taken.\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "otp-token-twice.eml": {
+        "path": "INBOX",
+        "date": "2026-12-07T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 364,
+        "subject": "Two codes",
+        "from": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "Example Login",
+                "address": "login@example.com"
+            }
+        ],
+        "sender": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<otp-two@example.com>",
+        "headers": {
+            "from": ["Example Login <login@example.com>"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Two codes"],
+            "message-id": ["<otp-two@example.com>"],
+            "date": ["Mon, 7 Dec 2026 09:00:00 +0000"],
+            "otp-token": ["\"111111\"; origin=\"https://login.example.com\"", "\"222222\"; origin=\"https://login.example.com\""],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=utf-8"]
+        },
+        "text": {
+            "plain": "Two headers: no code is taken.\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "otp-token.eml": {
+        "path": "INBOX",
+        "date": "2026-12-07T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 301,
+        "subject": "Your sign-in code",
+        "from": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "Example Login",
+                "address": "login@example.com"
+            }
+        ],
+        "sender": {
+            "name": "Example Login",
+            "address": "login@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<otp@example.com>",
+        "headers": {
+            "from": ["Example Login <login@example.com>"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Your sign-in code"],
+            "message-id": ["<otp@example.com>"],
+            "date": ["Mon, 7 Dec 2026 09:00:00 +0000"],
+            "otp-token": ["\"482910\"; origin=\"https://login.example.com\""],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=utf-8"]
+        },
+        "text": {
+            "plain": "Your code is 482910.\n",
+            "hasMore": false
+        },
+        "otp": {
+            "code": "482910",
+            "origin": "https://login.example.com",
+            "authenticated": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
     "webhtml-hostile.eml": {
         "path": "INBOX",
         "date": "2026-12-01T09:00:00.000Z",

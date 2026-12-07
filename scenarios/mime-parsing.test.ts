@@ -30,16 +30,18 @@ const EVENTS_GOLDEN_URL = new URL('../goldens/detection-events.json', import.met
 const DETECTION = [
     'bounce-delayed.eml',
     'bounce-zoho.eml',
+    'calendar.eml',
     'complaint-dmarc.eml',
     'complaint-optout.eml',
     'complaint-standard-arf.eml',
-    'mailparser-delivery-status.eml'
+    'mailparser-delivery-status.eml',
+    'otp-token.eml'
 ];
 const FILES = readdirSync(CORPUS)
     .filter(name => name.endsWith('.eml'))
     .sort();
 // members that only identify a message to this instance
-const VOLATILE = new Set(['id', 'emailId', 'threadId', 'uid', 'internalDate', 'encodedSize', 'bounceMessage', 'complaintMessage']);
+const VOLATILE = new Set(['id', 'emailId', 'threadId', 'uid', 'internalDate', 'encodedSize', 'bounceMessage', 'complaintMessage', 'attachment']);
 
 // message details, read member by member
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -60,7 +62,14 @@ before(async () => {
     }
     webhooks = await startWebhookReceiver();
     instance = await startInstance({
-        settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['messageBounce', 'messageComplaint'] },
+        settings: {
+            webhooksEnabled: true,
+            webhooks: webhooks.url,
+            webhookEvents: ['messageNew', 'messageBounce', 'messageComplaint'],
+            // calendar events and the OTP-Token passcode ride on messageNew only when asked for
+            notifyCalendarEvents: true,
+            notifyHeaders: ['OTP-Token']
+        },
         env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate }
     });
     const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'MIME', ...imapkit.account(1) });
@@ -126,14 +135,16 @@ test('every message of the corpus parses as the golden records', { skip, timeout
     assert.deepEqual(differences, [], `messages that parse differently:\n  ${differences.join('\n  ')}`);
 });
 
-test('bounce and complaint samples delivered to a connected account announce what the golden records', { skip, timeout: 120000 }, async () => {
-    // arriving now: a message that arrived before the account was added is not announced
+test('detection samples delivered to a connected account announce what the golden records', { skip, timeout: 120000 }, async () => {
+    // arriving after the account was added, or nothing is announced, and at a fixed time, as a message without a Date
+    // header is dated by it
     for (const name of DETECTION) {
-        await imapkit.deliver(imapkit.account(1).email, 'INBOX', readFileSync(new URL(name, CORPUS)));
+        await imapkit.deliver(imapkit.account(1).email, 'INBOX', readFileSync(new URL(name, CORPUS)), [], '01-Jan-2030 09:00:00 +0000');
     }
-    // the samples announce three bounces and three complaints between them; the delayed notice announces nothing
+    // a messageNew for each sample, plus the bounces and complaints among them
     await waitUntil(
-        async () => webhooks.received().filter(hook => hook.account === ACCOUNT).length >= 4 && webhooks.received(),
+        async () =>
+            webhooks.received().filter(hook => hook.account === ACCOUNT && hook.event === 'messageNew').length >= DETECTION.length && webhooks.received(),
         'the detection events were announced',
         60000
     );
