@@ -9,7 +9,7 @@
 // out: its webhook receiver listens on a fixed port that parallel runs cannot share. Writes rehearsal/report.md.
 
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,16 +80,24 @@ function run(copy: string, db: number, label: string): Promise<{ output: string;
     return new Promise(resolve => {
         const child = spawn(process.execPath, ['--test', '--test-concurrency=1', '--test-force-exit', '--disable-warning=ExperimentalWarning', ...scenarios], {
             cwd: ROOT,
-            env: { ...process.env, EE_SUT_CMD: `node ${join(copy, 'server.js')}`, EE_SUT_REDIS: redis.toString() }
+            env: { ...process.env, EE_SUT_CMD: `node ${join(copy, 'bin', 'emailengine.js')}`, EE_SUT_REDIS: redis.toString() }
         });
         let output = '';
         child.stdout.on('data', chunk => (output += chunk));
         child.stderr.on('data', chunk => (output += chunk));
-        const timer = setTimeout(() => child.kill('SIGTERM'), 60 * 60 * 1000);
+        // a killed test runner reports its own exit code, so the timeout is recorded here rather than read off it
+        let timedOut = false;
+        const timer = setTimeout(
+            () => {
+                timedOut = true;
+                child.kill('SIGTERM');
+            },
+            2 * 60 * 60 * 1000
+        );
         child.on('close', code => {
             clearTimeout(timer);
             console.log(`${new Date().toISOString()} ${label} finished (exit ${code})`);
-            resolve({ output, error: code === null ? 'timed out' : undefined });
+            resolve({ output, error: timedOut ? 'timed out' : undefined });
         });
     });
 }
@@ -104,23 +112,32 @@ async function main(): Promise<void> {
     const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
     const bugs = (JSON.parse(readFileSync(join(ROOT, 'rehearsal/bugs.json'), 'utf8')) as Bug[]).filter(bug => !only || only.includes(bug.id));
 
-    const jobs: { bug: Bug | null; db: number }[] = [{ bug: null, db: 1 }, ...bugs.map((bug, i) => ({ bug, db: i + 2 }))];
     const results = new Map<string, Outcome>();
     const copies: string[] = [];
+    const runJob = async (bug: Bug | null, db: number) => {
+        const id = bug ? bug.id : 'baseline';
+        const copy = copyOf(source, bug);
+        copies.push(copy);
+        console.log(`${new Date().toISOString()} ${id} started on database ${db}`);
+        const { output, error } = await run(copy, db, id);
+        writeFileSync(join(ROOT, 'rehearsal', `${id}.log`), output);
+        results.set(id, { id, description: bug ? bug.description : 'no bug planted', failed: failedFiles(output), error });
+    };
+    const jobs = bugs.map((bug, i) => ({ bug, db: i + 2 }));
     let next = 0;
     const worker = async () => {
         while (next < jobs.length) {
             const { bug, db } = jobs[next++];
-            const id = bug ? bug.id : 'baseline';
-            const copy = copyOf(source, bug);
-            copies.push(copy);
-            console.log(`${new Date().toISOString()} ${id} started on database ${db}`);
-            const { output, error } = await run(copy, db, id);
-            writeFileSync(join(ROOT, 'rehearsal', `${id}.log`), output);
-            results.set(id, { id, description: bug ? bug.description : 'no bug planted', failed: failedFiles(output), error });
+            await runJob(bug, db);
         }
     };
     try {
+        // the baseline runs alone and first: a setup that cannot even pass the smoke tier would make every bug look caught
+        await runJob(null, 1);
+        const baseline = results.get('baseline')!;
+        if (baseline.error || baseline.failed.includes('scenarios/smoke.test.ts')) {
+            throw new Error(`The unmodified copy did not pass the smoke tier (${baseline.error || baseline.failed.join(', ')}); see rehearsal/baseline.log`);
+        }
         await Promise.all(Array.from({ length: Math.min(parallel, jobs.length) }, worker));
     } finally {
         for (const copy of copies) {
@@ -153,9 +170,6 @@ async function main(): Promise<void> {
     lines.push('', `${bugs.length - missed} of ${bugs.length} caught.`, '');
     writeFileSync(join(ROOT, 'rehearsal/report.md'), lines.join('\n'));
     console.log(lines.join('\n'));
-    if (!existsSync(join(ROOT, 'rehearsal'))) {
-        throw new Error('rehearsal/ is missing');
-    }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
