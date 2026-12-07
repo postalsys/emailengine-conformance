@@ -1,0 +1,9 @@
+From: Bob <bob@example.com>
+To: Alice <alice@example.com>
+Subject: Re: Lunch
+Message-ID: <webhtml-thread@example.com>
+In-Reply-To: <lunch@example.com>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><div>Sounds good, see you at noon.</div><br><div class="gmail_quote"><div class="gmail_attr">On Mon, Dec 7, 2026 at 9:00 AM Alice &lt;alice@example.com&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Lunch tomorrow? I was thinking of the new place on the corner, the one with the long tables by the window. They open at eleven and get busy after noon, so we should be there early.<br><br>Alice</blockquote></div></body></html>

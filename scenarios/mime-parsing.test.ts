@@ -3,8 +3,8 @@
 // text, a delivery status report, messages with broken or missing MIME headers, and the bounce, complaint and
 // autoreply samples whose detection the parsed message reports. Every message is delivered to an
 // ImapKit mailbox before the account is added, so the first sync finds them in file order, and each is read back
-// through GET /v1/account/{account}/message/{message}?textType=* and compared with goldens/mime-parsing.json (recorded
-// from a Node build with UPDATE_GOLDENS=1).
+// through GET /v1/account/{account}/message/{message}?textType=* (and, for a message with HTML, its webSafeHtml
+// rendering) and compared with goldens/mime-parsing.json (recorded from a Node build with UPDATE_GOLDENS=1).
 //
 // Comparison rule: the whole message object, without what only identifies a message to this instance (ids, the uid,
 // the arrival time, encoded sizes; the arrival time is fixed anyway, as messages without a Date header are dated by it) and with the HTML text whitespace-normalized; every other member must match
@@ -101,6 +101,12 @@ test('every message of the corpus parses as the golden records', { skip, timeout
         const res = await instance.api('GET', `/v1/account/${ACCOUNT}/message/${encodeURIComponent(byUid[i].id)}?textType=*&markAsSeen=false`);
         assert.equal(res.status, 200, `${name}: ${JSON.stringify(res.body)}`);
         parsed[name] = stable(res.body);
+        // the HTML as EmailEngine serves it for display: scripts, handlers and unsafe URLs gone, quoted history folded
+        if ((res.body as { text?: { html?: string } }).text?.html) {
+            const safe = await instance.api('GET', `/v1/account/${ACCOUNT}/message/${encodeURIComponent(byUid[i].id)}?webSafeHtml=true&markAsSeen=false`);
+            assert.equal(safe.status, 200, `${name} web-safe: ${JSON.stringify(safe.body)}`);
+            parsed[name].webSafeHtml = stable({ html: (safe.body as { text: { html: string } }).text.html }).html;
+        }
     }
 
     if (process.env.UPDATE_GOLDENS === '1') {

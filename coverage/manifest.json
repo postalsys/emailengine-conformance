@@ -89,7 +89,7 @@
         "area:message-content": {
             "status": "planned",
             "phase": 5,
-            "note": "Parsed output for the MIME corpus (fixtures/mime, scenarios/mime-parsing.test.ts, done), web-safe HTML, thread collapse, calendar events, OTP tokens"
+            "note": "Parsed output for the MIME corpus, web-safe HTML and thread collapse (fixtures/mime, scenarios/mime-parsing.test.ts, done); still open: calendar events, OTP tokens"
         },
         "area:network-egress": {
             "status": "planned",

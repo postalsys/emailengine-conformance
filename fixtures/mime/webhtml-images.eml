@@ -1,0 +1,18 @@
+From: news@example.com
+To: rcpt@example.com
+Subject: Newsletter with images
+Message-ID: <webhtml-images@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="rel"
+
+--rel
+Content-Type: text/html; charset=utf-8
+
+<html><body><table width="600"><tr><td><img src="https://cdn.example.com/hero.png" width="600" alt="Hero"><img src="https://track.example.com/open?id=1" width="1" height="1"><img src="cid:inline-logo@example.com" alt="Logo"></td></tr></table><p style="font-family:Arial;font-size:14px">Read <a href="https://example.com/article">the article</a>.</p></body></html>
+--rel
+Content-Type: image/gif
+Content-Transfer-Encoding: base64
+Content-ID: <inline-logo@example.com>
+
+R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=
+--rel--
