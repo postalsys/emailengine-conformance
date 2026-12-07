@@ -37,6 +37,8 @@ const SNAPSHOTS = fileURLToPath(new URL('../snapshots/', import.meta.url));
 const SECRET = 'conformance-upgrade-secret-0123456789';
 const ADMIN_PASSWORD = 'conformance-upgrade-password';
 const ACCOUNT = 'upgrade-acct';
+// added while the webhook queue is paused, so its accountAdded webhook is a waiting job in the snapshot
+const SECOND = 'upgrade-second';
 const LIST = 'upgrade-list';
 // The build stores the webhook URL encrypted, so no placeholder can reach it: recording and replay share one address
 const WEBHOOK_PORT = 47315;
@@ -53,6 +55,8 @@ interface Expectations {
     knownMessageIds: string[];
     delayedQueueId: string;
     failedQueueId: string;
+    /** a message waiting in the paused submit queue */
+    waitingQueueId: string;
     sessionCookie: { name: string; value: string };
 }
 
@@ -96,6 +100,13 @@ function substitutions(run: RunAddresses): Substitution[] {
         ...port(run.smtpPort, 'SMTP_PORT'),
         ...port(run.gatewayPort, 'GATEWAY_PORT')
     ];
+}
+
+/** Pauses or resumes a queue from the admin queue page */
+async function queueControl(page: import('playwright').Page, queue: 'submit' | 'notify', action: 'Pause' | 'Resume'): Promise<void> {
+    await page.goto(`/admin/queues/${queue}`);
+    await page.getByRole('button', { name: action, exact: true }).click();
+    await page.getByRole('button', { name: action === 'Pause' ? 'Resume' : 'Pause', exact: true }).waitFor();
 }
 
 /** What the build reads back, reduced to what an upgrade must keep */
@@ -246,8 +257,14 @@ test('record a snapshot of a scripted installation', { skip: RECORD ? skip : 're
         const page = await browser.page();
         await adminLogin(page, ADMIN_PASSWORD);
         const cookie = (await page.context().cookies()).find(entry => entry.name === 'ee');
-        await browser.close();
         assert.ok(cookie, 'a session cookie');
+
+        // waiting jobs: both queues paused, a message and an accountAdded webhook queued behind them
+        await queueControl(page, 'submit', 'Pause');
+        await queueControl(page, 'notify', 'Pause');
+        await browser.close();
+        await api('POST', '/v1/account', { account: SECOND, name: 'Upgrade Second', email: 'second@example.com' });
+        const waiting = await api('POST', `/v1/account/${ACCOUNT}/submit`, { to, subject: 'Upgrade waiting', text: 'waiting' });
 
         const run: RunAddresses = {
             baseUrl: instance.baseUrl,
@@ -262,6 +279,7 @@ test('record a snapshot of a scripted installation', { skip: RECORD ? skip : 're
             knownMessageIds,
             delayedQueueId: delayed.queueId,
             failedQueueId: failed.queueId,
+            waitingQueueId: waiting.queueId,
             sessionCookie: { name: cookie!.name, value: cookie!.value }
         };
         const version = ((await instance.api('GET', '/v1/stats')).body as Json).version as string;
@@ -323,6 +341,20 @@ for (const file of stored) {
                     beforeStart: redisUrl => restoreDatabase(redisUrl, snapshot, subs)
                 });
                 assert.equal(instance.baseUrl, `http://127.0.0.1:${port}`);
+
+                // the queues paused when the snapshot was taken are resumed from the queue page
+                const admin = await openAdminBrowser(instance.baseUrl);
+                try {
+                    const page = await admin.page();
+                    await adminLogin(page, ADMIN_PASSWORD);
+                    await queueControl(page, 'notify', 'Resume');
+                    await queueControl(page, 'submit', 'Resume');
+                } finally {
+                    await admin.close();
+                }
+                // the webhook and the message that waited are delivered by this build
+                await webhooks.waitFor('accountAdded', SECOND);
+                await webhooks.waitFor('messageSent', ACCOUNT, hook => (hook.data as Json)?.queueId === expected.waitingQueueId, 60000);
 
                 // the account connects and announces no message it had announced
                 await waitForAccountState(instance, ACCOUNT, 'connected', 90000);
