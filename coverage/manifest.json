@@ -1326,8 +1326,8 @@
             "phase": 3
         },
         "route:GET /v1/account/{account}/messages": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent"]
         },
         "route:GET /v1/account/{account}/oauth-token": {
             "status": "planned",
@@ -1920,12 +1920,12 @@
             "phase": 3
         },
         "route:POST /v1/account/{account}/message": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent"]
         },
         "route:POST /v1/account/{account}/message/{message}/submit": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["draft-submit: a stored draft is submitted by its id, sent, moved out of Drafts and kept in Sent"]
         },
         "route:POST /v1/account/{account}/outbox/{queueId}/promote": {
             "status": "planned",
