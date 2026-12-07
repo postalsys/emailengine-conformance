@@ -154,8 +154,8 @@ test('a scheduled message is listed under Delayed, sent now, offered for retry a
     assert.match((await listed.textContent()) || '', /Unreachable/);
     const rowMenu = await openMenu(listed, 'Entry actions');
     await rowMenu.getByRole('button', { name: 'Retry' }).waitFor();
-    await page.keyboard.press('Escape');
-    await listed.getByRole('link', { name: 'Open', exact: true }).click();
+    // Open is an item of the same menu
+    await rowMenu.getByRole('link', { name: 'Open', exact: true }).click();
     await page.waitForURL(new RegExp(`/admin/queues/submit/jobs/${queueId}$`));
     await page.getByRole('button', { name: 'Retry' }).waitFor();
 
