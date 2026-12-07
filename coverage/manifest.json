@@ -881,8 +881,8 @@
             "phase": 5
         },
         "route:DELETE /v1/token/{token}": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: the deprecated token aliases still work"]
         },
         "route:DELETE /v1/tokens/{token}": {
             "status": "planned",
@@ -1370,8 +1370,8 @@
             "scenarios": ["unsubscribe: a one-click unsubscribe suppresses the recipient and sends listUnsubscribe"]
         },
         "route:GET /v1/blocklists": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a narrowed token reaches its groups and actions, never the admin group or the privileged settings"]
         },
         "route:GET /v1/changes": {
             "status": "planned",
@@ -1386,8 +1386,8 @@
             "phase": 5
         },
         "route:GET /v1/gateways": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
         },
         "route:GET /v1/license": {
             "status": "covered",
@@ -1398,8 +1398,8 @@
             "phase": 5
         },
         "route:GET /v1/oauth2": {
-            "status": "planned",
-            "phase": 4
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
         },
         "route:GET /v1/oauth2/{app}": {
             "status": "planned",
@@ -1430,32 +1430,32 @@
             "scenarios": ["token-scope: the api scope reaches the API, an smtp-only token does not"]
         },
         "route:GET /v1/templates": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
         },
         "route:GET /v1/templates/template/{template}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /v1/tokens": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: listings filter by account and query and page, and a bound token lists only its own"]
         },
         "route:GET /v1/tokens/account/{account}": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: the deprecated token aliases still work"]
         },
         "route:GET /v1/tokens/{token}": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a token id is the SHA-256 of its value, finds it in the listings, and the getter never returns the value"]
         },
         "route:GET /v1/tokens/{token}/log": {
             "status": "planned",
             "phase": 2
         },
         "route:GET /v1/webhookRoutes": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
         },
         "route:GET /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
             "status": "planned",
@@ -1989,16 +1989,16 @@
             "phase": 3
         },
         "route:POST /v1/settings": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: masked credentials round-trip without being destroyed"]
         },
         "route:POST /v1/templates/template": {
             "status": "planned",
             "phase": 5
         },
         "route:POST /v1/token": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["narrowed-tokens: the deprecated token aliases still work"]
         },
         "route:POST /v1/tokens": {
             "status": "covered",
