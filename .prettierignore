@@ -8,3 +8,5 @@ goldens/key-schema.json
 # the rehearsal's run logs and report, both written by scripts/rehearsal.ts
 rehearsal/*.log
 rehearsal/report.md
+# copied verbatim from an EmailEngine checkout by npm run sync-surface
+fixtures/emailengine
