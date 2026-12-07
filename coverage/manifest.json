@@ -463,8 +463,8 @@
             "phase": 2
         },
         "env:EENGINE_MAX_IMAP_AUTH_FAILURE_TIME": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
         "env:EENGINE_MAX_PAYLOAD_TIMEOUT": {
             "status": "planned",
@@ -949,8 +949,8 @@
             "phase": 5
         },
         "route:GET /admin/accounts/{account}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
         "route:GET /admin/accounts/{account}/browse": {
             "status": "planned",
@@ -1344,7 +1344,10 @@
         },
         "route:GET /v1/accounts": {
             "status": "covered",
-            "scenarios": ["scale: no account ended in an error state"]
+            "scenarios": [
+                "auth-failure-park: an account whose password keeps failing is switched off, and every surface says so",
+                "scale: no account ended in an error state"
+            ]
         },
         "route:GET /v1/autoconfig": {
             "status": "planned",
@@ -1527,12 +1530,12 @@
             "phase": 5
         },
         "route:POST /admin/accounts/{account}/reconnect": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
         "route:POST /admin/accounts/{account}/resume": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["auth-failure-park: resuming lifts the switch, once, and Reconnect is offered again"]
         },
         "route:POST /admin/accounts/{account}/sync": {
             "status": "planned",
@@ -2042,8 +2045,8 @@
             "phase": 3
         },
         "route:PUT /v1/account/{account}/reconnect": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
         "route:PUT /v1/account/{account}/resume": {
             "status": "planned",
