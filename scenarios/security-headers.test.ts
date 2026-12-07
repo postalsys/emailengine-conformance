@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { startInstance, type Instance } from '../src/instance.ts';
+import { goldenUrl } from '../src/goldens.ts';
 
 const HEADERS = [
     'content-security-policy',
@@ -41,7 +42,7 @@ const PATHS: [string, boolean][] = [
     ['/accounts/new', false]
 ];
 
-const GOLDEN_URL = new URL('../goldens/security-headers.json', import.meta.url);
+const GOLDEN_URL = goldenUrl('security-headers.json');
 const NONCE = /'nonce-[^']+'/g;
 
 let instance: Instance;

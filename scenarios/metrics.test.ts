@@ -14,6 +14,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { waitUntil } from '../src/fixtures/poll.ts';
+import { goldenUrl } from '../src/goldens.ts';
 
 interface Family {
     type: string;
@@ -23,7 +24,7 @@ interface Family {
 
 // gauges that report on an interval: the exposition is settled once each has its first samples
 const SETTLED = ['thread_event_loop_delay_p99_seconds', 'thread_event_loop_delay_max_seconds', 'imap_connections', 'outlook_subscriptions'];
-const GOLDEN_URL = new URL('../goldens/metrics.json', import.meta.url);
+const GOLDEN_URL = goldenUrl('metrics.json');
 // the manifest's runtime:node-metrics item: the runtime's defaults and the thread start and stop counters
 const RUNTIME = /^(nodejs_|process_|thread_starts$|thread_stops$)/;
 

@@ -8,13 +8,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { Instance } from '../instance.ts';
 import type { ImapKit } from './imapkit.ts';
 import { listMessages, waitUntil } from './poll.ts';
+import { goldenUrl } from '../goldens.ts';
 
 // message details, read member by member
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Json = any;
 
 export const CORPUS = new URL('../../fixtures/mime/', import.meta.url);
-export const MIME_GOLDEN = new URL('../../goldens/mime-parsing.json', import.meta.url);
+export const MIME_GOLDEN = goldenUrl('mime-parsing.json');
 export const CORPUS_FILES = readdirSync(CORPUS)
     .filter(name => name.endsWith('.eml'))
     .sort();

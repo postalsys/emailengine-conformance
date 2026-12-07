@@ -19,11 +19,12 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { waitForAccountState } from '../src/fixtures/poll.ts';
+import { goldenUrl } from '../src/goldens.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
 const ACCOUNT = 'templates';
-const GOLDEN_URL = new URL('../goldens/templates.json', import.meta.url);
+const GOLDEN_URL = goldenUrl('templates.json');
 
 interface Case {
     /** rendered as is, not wrapped in {{#with params}} */

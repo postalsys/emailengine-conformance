@@ -20,11 +20,12 @@ import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { waitForAccountState, waitUntil } from '../src/fixtures/poll.ts';
 import { corpusDifferences, deliverCorpus, MIME_GOLDEN, readCorpus, readSample, stable } from '../src/fixtures/mime-corpus.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+import { goldenUrl } from '../src/goldens.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
 const ACCOUNT = 'mime-parsing';
-const EVENTS_GOLDEN_URL = new URL('../goldens/detection-events.json', import.meta.url);
+const EVENTS_GOLDEN_URL = goldenUrl('detection-events.json');
 // delivered again once the account is connected, so their detection events are announced
 const DETECTION = [
     'bounce-delayed.eml',

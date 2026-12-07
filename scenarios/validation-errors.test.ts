@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { startInstance, type Instance } from '../src/instance.ts';
+import { goldenUrl } from '../src/goldens.ts';
 
 interface Route {
     method: string;
@@ -28,7 +29,7 @@ interface Answer {
 }
 
 const SURFACE = JSON.parse(readFileSync(new URL('../fixtures/emailengine/surface.json', import.meta.url), 'utf8')) as { routes: Route[] };
-const GOLDEN_URL = new URL('../goldens/validation-errors.json', import.meta.url);
+const GOLDEN_URL = goldenUrl('validation-errors.json');
 const UNKNOWN = '__conformance_unknown__';
 const STAND_IN = 'conformance-missing';
 // Routes the probe must not call, with the reason. DELETE /v1/license takes no query rules, so the probe would
