@@ -845,8 +845,8 @@
             "phase": 3
         },
         "route:DELETE /v1/account/{account}/message/{message}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["graph-api: a Graph message is read, searched, flagged and deleted through the API"]
         },
         "route:DELETE /v1/account/{account}/outbox/{queueId}": {
             "status": "planned",

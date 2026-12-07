@@ -216,6 +216,39 @@ test('an uploaded Outlook draft is submitted by its id, arrives, and leaves Draf
     assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');
 });
 
+test('a Graph message is read, searched, flagged and deleted through the API', { skip, timeout: 60000 }, async () => {
+    // ported from EmailEngine's api-test integration test (the Outlook message operations)
+    const listing = (await instance.api('GET', '/v1/account/graph-api/messages?path=INBOX')).body as { messages?: { id: string; subject: string }[] };
+    const target = (listing.messages || []).find(message => message.subject === 'Through Microsoft Graph');
+    assert.ok(target, 'the delivered message is listed');
+    const id = encodeURIComponent(target.id);
+
+    const details = await instance.api('GET', `/v1/account/graph-api/message/${id}`);
+    assert.equal(details.status, 200, JSON.stringify(details.body));
+    assert.equal((details.body as { subject: string }).subject, 'Through Microsoft Graph');
+    assert.ok((details.body as { from?: unknown }).from);
+
+    const text = await instance.api('GET', `/v1/account/graph-api/text/${id}`);
+    assert.equal(text.status, 200, JSON.stringify(text.body));
+    assert.match(JSON.stringify(text.body), /Hello over REST/);
+
+    const source = await fetch(`${instance.baseUrl}/v1/account/graph-api/message/${id}/source`, { headers: { Authorization: `Bearer ${instance.token}` } });
+    assert.equal(source.status, 200);
+    assert.match(await source.text(), /Subject: Through Microsoft Graph/);
+
+    const search = await instance.api('POST', '/v1/account/graph-api/search?path=INBOX', { search: { unseen: true } });
+    assert.equal(search.status, 200, JSON.stringify(search.body));
+    assert.ok(Array.isArray((search.body as { messages?: unknown[] }).messages));
+
+    const flagged = await instance.api('PUT', `/v1/account/graph-api/message/${id}`, { flags: { add: ['\\Seen'] } });
+    assert.equal(flagged.status, 200, JSON.stringify(flagged.body));
+    assert.ok((flagged.body as { flags?: unknown }).flags);
+
+    const deleted = await instance.api('DELETE', `/v1/account/graph-api/message/${id}`);
+    assert.equal(deleted.status, 200, JSON.stringify(deleted.body));
+    assert.ok((deleted.body as { deleted?: boolean }).deleted);
+});
+
 test('nothing left the machine', { skip }, () => {
     assert.deepEqual(instance.egress.refused, []);
 });

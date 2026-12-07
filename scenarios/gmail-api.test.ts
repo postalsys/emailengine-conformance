@@ -157,6 +157,27 @@ test('a message one Gmail account sends is found by the other through the histor
     assert.equal(found.data.subject.trim(), 'Polling proof');
 });
 
+test('a reply by reference reaches the original sender, threaded to the message it answers', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's api-test integration test: gmail-api answers the message gmail-sender sent it
+    const listing = (await instance.api('GET', '/v1/account/gmail-api/messages?path=INBOX')).body as {
+        messages?: { id: string; subject: string; messageId: string }[];
+    };
+    const original = (listing.messages || []).find(message => message.subject?.trim() === 'Polling proof');
+    assert.ok(original, 'the message to answer is listed');
+    const messageId = `<reply-${Date.now()}@example.com>`;
+    const queued = await instance.api('POST', '/v1/account/gmail-api/submit', {
+        reference: { message: original.id, action: 'reply', inline: true },
+        text: 'Keedu kartul! \u{1F35F}',
+        html: '<b>Keedu kartul! \u{1F35F}</b>',
+        messageId
+    });
+    assert.equal(queued.status, 200, JSON.stringify(queued.body));
+    const sent = await webhooks.waitFor('messageSent', 'gmail-api', hook => hook.data?.originalMessageId === messageId, 60000);
+    const received = await webhooks.waitFor('messageNew', 'gmail-sender', hook => hook.data?.messageId === sent.data.messageId, 60000);
+    assert.equal(received.data.subject.trim(), 'Re: Polling proof');
+    assert.equal(received.data.inReplyTo, original.messageId);
+});
+
 test('an account whose app only asks to send is send-only, and its submissions go out', { skip, timeout: 120000 }, async () => {
     // ported from EmailEngine's sendonly integration test: gmail.send instead of gmail.modify
     const app = await instance.api('POST', '/v1/oauth2', {
@@ -190,6 +211,16 @@ test('an account whose app only asks to send is send-only, and its submissions g
         data = (await instance.api('GET', '/v1/account/gmail-sendonly')).body as typeof data;
     }
     assert.equal(data.sendOnly, true, 'detected as send-only');
+    // reading is refused on a send-only account
+    for (const path of [
+        '/v1/account/gmail-sendonly/mailboxes',
+        '/v1/account/gmail-sendonly/messages?path=INBOX',
+        '/v1/account/gmail-sendonly/message/AAAAAQAAAAE'
+    ]) {
+        const refused = await instance.api('GET', path);
+        assert.equal(refused.status, 403, `${path}: ${JSON.stringify(refused.body)}`);
+        assert.ok((refused.body as { error?: string }).error);
+    }
 
     const messageId = `<sendonly-${Date.now()}@example.com>`;
     const queued = await instance.api('POST', '/v1/account/gmail-sendonly/submit', {
