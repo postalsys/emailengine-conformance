@@ -741,12 +741,12 @@
             "phase": 3
         },
         "event:listSubscribe": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["unsubscribe: the hosted page unsubscribes, and subscribes again"]
         },
         "event:listUnsubscribe": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["unsubscribe: a one-click unsubscribe suppresses the recipient and sends listUnsubscribe"]
         },
         "event:mailboxDeleted": {
             "status": "planned",
@@ -1269,8 +1269,8 @@
             "scenarios": ["smoke: the swagger document is served"]
         },
         "route:GET /unsubscribe": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["unsubscribe: the hosted page unsubscribes, and subscribes again"]
         },
         "route:GET /v1/account/{account}": {
             "status": "covered",
@@ -1351,8 +1351,8 @@
             "phase": 5
         },
         "route:GET /v1/blocklist/{listId}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["unsubscribe: a one-click unsubscribe suppresses the recipient and sends listUnsubscribe"]
         },
         "route:GET /v1/blocklists": {
             "status": "planned",
@@ -1880,11 +1880,14 @@
         },
         "route:POST /unsubscribe": {
             "status": "covered",
-            "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
+            "scenarios": [
+                "http-endpoints: tracking and unsubscribe links verify their signature",
+                "unsubscribe: a one-click unsubscribe suppresses the recipient and sends listUnsubscribe"
+            ]
         },
         "route:POST /unsubscribe/address": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["unsubscribe: the hosted page unsubscribes, and subscribes again"]
         },
         "route:POST /v1/account": {
             "status": "covered",
