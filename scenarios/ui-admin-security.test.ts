@@ -12,11 +12,18 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
-import type { CDPSession, Page } from 'playwright';
+import type { Page } from 'playwright';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
-import { adminLogin, dialogOpened, openAdminBrowser, type AdminBrowser } from '../src/fixtures/browser.ts';
+import {
+    adminLogin,
+    dialogOpened,
+    openAdminBrowser,
+    registerPasskey as registerShared,
+    virtualAuthenticator,
+    type AdminBrowser
+} from '../src/fixtures/browser.ts';
 
 const ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex');
 
@@ -45,28 +52,10 @@ after(async () => {
     await instance?.stop();
 });
 
-/** A virtual authenticator on the page, answering WebAuthn requests without a person */
-async function authenticator(target: Page, transport: 'internal' | 'usb'): Promise<{ cdp: CDPSession; id: string }> {
-    const cdp = await target.context().newCDPSession(target);
-    await cdp.send('WebAuthn.enable');
-    const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
-        options: { protocol: 'ctap2', transport, hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true }
-    });
-    return { cdp, id: authenticatorId };
-}
-
 async function registerPasskey(name: string): Promise<void> {
-    // the button is wired by the page's script
-    await page.waitForLoadState('load');
-    await page.getByRole('button', { name: 'Add passkey' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Register a new passkey' });
-    await dialogOpened(dialog);
-    const nameField = dialog.getByRole('textbox', { name: 'Passkey name' });
-    assert.notEqual(await nameField.inputValue(), '', 'a name is suggested');
-    await nameField.fill(name);
-    await dialog.getByRole('textbox', { name: 'Current password' }).fill(ADMIN_PASSWORD);
-    await dialog.getByRole('button', { name: 'Register passkey' }).click();
-    await page.getByRole('row').filter({ hasText: name }).waitFor({ timeout: 15000 });
+    await registerShared(page, name, ADMIN_PASSWORD, async dialog => {
+        assert.notEqual(await dialog.getByRole('textbox', { name: 'Passkey name' }).inputValue(), '', 'a name is suggested');
+    });
 }
 
 test('the security page lists the sign-in methods and opens its dialogs', { timeout: 60000 }, async () => {
@@ -113,10 +102,10 @@ test('passkeys: registered through the page, described per authenticator, counte
     await page.waitForURL(url => url.pathname === '/admin/account/passkeys');
     await page.getByText('No passkeys registered').waitFor();
 
-    const builtIn = await authenticator(page, 'internal');
+    const builtIn = await virtualAuthenticator(page, 'internal');
     await registerPasskey('Conformance Laptop');
     await builtIn.cdp.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId: builtIn.id });
-    const key = await authenticator(page, 'usb');
+    const key = await virtualAuthenticator(page, 'usb');
     await registerPasskey('Conformance Key');
     await key.cdp.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId: key.id });
 
@@ -153,9 +142,9 @@ test('a passkey signs the operator in on its own', { timeout: 60000 }, async () 
     // a new browser session holding the passkey's authenticator
     await page.goto('/admin/account/passkeys');
     const fresh = await browser.page();
-    const virtual = await authenticator(fresh, 'internal');
+    const virtual = await virtualAuthenticator(fresh, 'internal');
     // registered from the signed-in page, the credential lives in this authenticator
-    const cdpPage = await authenticator(page, 'internal');
+    const cdpPage = await virtualAuthenticator(page, 'internal');
     await registerPasskey('Conformance Sign-in');
     const { credentials } = await cdpPage.cdp.send('WebAuthn.getCredentials', { authenticatorId: cdpPage.id });
     assert.equal(credentials.length, 1);

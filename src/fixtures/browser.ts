@@ -10,7 +10,7 @@
 // meets a backdrop left behind. The rule goes in as an adopted stylesheet, which the nonce CSP does not govern, so the
 // policy stays enforced. Only the fade is lost, which no scenario asserts.
 
-import { chromium, type Browser, type BrowserContext, type Locator, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type CDPSession, type Locator, type Page } from 'playwright';
 
 // runs in the page before its own scripts, as source text: the harness compiles for Node, without DOM types
 const NO_MOTION = `{
@@ -48,7 +48,8 @@ export async function adminLogin(page: Page, password: string): Promise<void> {
     await page.goto('/admin/login');
     await page.getByRole('textbox', { name: 'Username' }).fill('admin');
     await page.getByRole('textbox', { name: 'Password' }).fill(password);
-    await page.getByRole('button', { name: /log in|sign in/i }).click();
+    // submitted from the field, as a person presses Enter: the page may offer other sign-in buttons (a passkey)
+    await page.getByRole('textbox', { name: 'Password' }).press('Enter');
     await page.waitForURL(url => !url.pathname.startsWith('/admin/login'));
 }
 
@@ -60,6 +61,33 @@ export interface AdminBrowser {
     /** the errors recorded since the last call, so a test checks its own and not an earlier test's */
     takeErrors(): string[];
     close(): Promise<void>;
+}
+
+/** A virtual authenticator on the page, answering WebAuthn requests without a person (Chromium, over the DevTools protocol) */
+export async function virtualAuthenticator(page: Page, transport: 'internal' | 'usb' = 'internal'): Promise<{ cdp: CDPSession; id: string }> {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('WebAuthn.enable');
+    const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', {
+        options: { protocol: 'ctap2', transport, hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true }
+    });
+    return { cdp, id: authenticatorId };
+}
+
+/**
+ * Registers a passkey from the passkeys page, which the page is on, with the authenticator the page holds. The dialog is
+ * found by visibility: builds before 2.92 do not name it
+ */
+export async function registerPasskey(page: Page, name: string, password: string, opened?: (dialog: Locator) => Promise<void>): Promise<void> {
+    // the button is wired by the page's script
+    await page.waitForLoadState('load');
+    await page.getByRole('button', { name: 'Add passkey' }).click();
+    const dialog = page.getByRole('dialog').filter({ visible: true });
+    await dialogOpened(dialog);
+    await opened?.(dialog);
+    await dialog.getByRole('textbox', { name: 'Passkey name' }).fill(name);
+    await dialog.getByRole('textbox', { name: 'Current password' }).fill(password);
+    await dialog.getByRole('button', { name: 'Register passkey' }).click();
+    await page.getByRole('row').filter({ hasText: name }).waitFor({ timeout: 15000 });
 }
 
 export async function openAdminBrowser(baseUrl: string): Promise<AdminBrowser> {
@@ -75,7 +103,9 @@ export async function openAdminBrowser(baseUrl: string): Promise<AdminBrowser> {
             return fresh;
         },
         async page() {
-            const context = await browser.newContext({ baseURL: baseUrl });
+            // UTC whatever the machine: the admin pages report the browser's time zone and the build stores it, so a
+            // local run would otherwise record the machine's own zone (and differ from CI, whose runners are UTC)
+            const context = await browser.newContext({ baseURL: baseUrl, timezoneId: 'UTC' });
             contexts.push(context);
             await context.addInitScript({ content: NO_MOTION });
             const page = await context.newPage();

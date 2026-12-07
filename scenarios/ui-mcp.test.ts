@@ -300,6 +300,6 @@ test('a signed-out admin is told why the sign-in stands before the consent promp
     await signedOut.goto(`/admin/login?next=${encodeURIComponent(next)}`);
     await signedOut.getByText('Sign in to continue authorizing an MCP client').waitFor();
     await signedOut.goto(`/admin/login?next=${encodeURIComponent('/admin/accounts')}`);
-    await signedOut.getByRole('button', { name: /sign in|log in/i }).waitFor();
+    await signedOut.getByRole('button', { name: /^(sign in|log in)$/i }).waitFor();
     assert.equal(await signedOut.getByText('Sign in to continue authorizing an MCP client').count(), 0);
 });
