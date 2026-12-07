@@ -258,6 +258,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_CHANGE_EVENT_RETRY_DELAYS": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_CHUNK_SIZE": {
             "status": "planned",
             "phase": 2
@@ -302,6 +307,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_EXPORT_LOCK_DURATION": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_EXPORT_MAX_AGE": {
             "status": "planned",
             "phase": 2
@@ -315,6 +325,11 @@
             "phase": 2,
             "note": "see runtime:worker-counts"
         },
+        "env:EENGINE_EXPORT_STALLED_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_EXPORT_TIMEOUT": {
             "status": "planned",
             "phase": 2
@@ -327,6 +342,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_FORM_TTL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_GCP_METADATA_HOST": {
             "status": "planned",
             "phase": 2
@@ -334,6 +354,16 @@
         "env:EENGINE_GMAIL_FALLBACK_POLL_INTERVAL": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_GMAIL_WATCH_MIN_TTL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_GMAIL_WATCH_RENEW_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_HOST": {
             "status": "planned",
@@ -354,6 +384,16 @@
         "env:EENGINE_IMAPPROXY_TLS_*": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_IMAP_FULL_SYNC_DELAY": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_IMAP_PHANTOM_REPROBE_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_IMAP_PROXY_ENABLED": {
             "status": "planned",
@@ -379,6 +419,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_IMAP_STABLE_CONNECTION_TIME": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_IMAP_STALE_CHECK_INTERVAL": {
             "status": "planned",
             "phase": 2
@@ -386,6 +431,11 @@
         "env:EENGINE_INSTALL_SCRIPT": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_LICENSE_CHECK_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_LICENSE_SERVER_URL": {
             "status": "planned",
@@ -428,6 +478,16 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_MCP_OAUTH_CODE_TTL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_MCP_SEND_CONFIRMATION_TTL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_NOTIFY_QC": {
             "status": "planned",
             "phase": 2,
@@ -436,6 +496,21 @@
         "env:EENGINE_OUTLOOK_FALLBACK_POLL_INTERVAL": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_OUTLOOK_SUBSCRIPTION_RENEW_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_OUTLOOK_SUBSCRIPTION_RENEW_LEAD": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_OUTLOOK_SUBSCRIPTION_RETRY_DELAY": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_PORT": {
             "status": "planned",
@@ -452,6 +527,11 @@
         "env:EENGINE_PREPARED_TOKEN": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_PROXY_AUTH_FAILURE_WINDOW": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_QUEUE_KEEP_FAILED": {
             "status": "planned",
@@ -526,6 +606,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_SMTP_SEND_DEADLINE": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
         "env:EENGINE_SMTP_TLS_*": {
             "status": "planned",
             "phase": 2
@@ -533,6 +618,11 @@
         "env:EENGINE_SUBMIT_DELAY": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_SUBMIT_PENALTY": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_SUBMIT_QC": {
             "status": "planned",
@@ -555,6 +645,16 @@
         "env:EENGINE_TLS_MIN_VERSION": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_TLS_RENEW_BLOCK": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
+        },
+        "env:EENGINE_TLS_RENEW_CHECK_INTERVAL": {
+            "status": "planned",
+            "phase": 3,
+            "note": "a timer override; the scenarios that wait for the timer set it"
         },
         "env:EENGINE_TOKEN_LOG_AGE": {
             "status": "planned",
