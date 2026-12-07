@@ -1458,8 +1458,8 @@
             "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
         },
         "route:GET /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
         },
         "route:GET /v1/webhooks/failed": {
             "status": "planned",
@@ -1874,8 +1874,8 @@
             "phase": 5
         },
         "route:POST /mcp": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["webhook-routes: over MCP, Administer creates a route with the filter and Operate does not see the tool"]
         },
         "route:POST /mcp/oauth/register": {
             "status": "planned",
@@ -2009,8 +2009,8 @@
             "phase": 5
         },
         "route:POST /v1/webhookRoutes": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
         },
         "route:POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
             "status": "planned",
@@ -2085,8 +2085,8 @@
             "phase": 5
         },
         "route:PUT /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
         },
         "runtime:log-fields": {
             "status": "planned",
@@ -2266,8 +2266,8 @@
             "phase": 5
         },
         "setting:mcpEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-routes: over MCP, Administer creates a route with the filter and Operate does not see the tool"]
         },
         "setting:mcpOAuthEnabled": {
             "status": "planned",
@@ -2499,8 +2499,8 @@
             "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
         },
         "setting:webhookRouteTargetHosts": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
         },
         "setting:webhooks": {
             "status": "covered",
