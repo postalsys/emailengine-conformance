@@ -236,8 +236,7 @@ test('an account whose app only asks to send is send-only, and its submissions g
 });
 
 test('an uploaded Gmail draft is submitted by its id and moves from Drafts to Sent', { skip, timeout: 120000 }, async () => {
-    // ported from EmailEngine's draft-submit-api integration test (the uploaded-draft path; a draft made with
-    // drafts.create waits for that route in the emulator)
+    // ported from EmailEngine's draft-submit-api integration test (the uploaded-draft path)
     const { user } = imapkit.user(1);
     const messageId = `<draft-gmail-${Date.now()}@example.com>`;
     const subject = `Gmail draft submit ${Date.now()}`;
@@ -265,6 +264,44 @@ test('an uploaded Gmail draft is submitted by its id and moves from Drafts to Se
     const notDraft = await instance.api('POST', `/v1/account/gmail-api/message/${sentCopy.id}/submit`, {});
     assert.equal(notDraft.status, 400);
     assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');
+});
+
+test('a draft made in Gmail is submitted by its message id and sent with drafts.send', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's draft-submit-api integration test (the native draft): the draft is made with the
+    // Gmail API itself, the way another client would make it, and EmailEngine sends it by its message id
+    const { user } = imapkit.user(1);
+    const exchanged = await fetch(new URL('/token', imapkit.oauthUrl!), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            refresh_token: await refreshTokenFor(user),
+            client_id: CLIENT_ID,
+            client_secret: CLIENT_SECRET
+        })
+    });
+    const accessToken = ((await exchanged.json()) as { access_token: string }).access_token;
+    const gmail = (method: string, path: string, body?: unknown) =>
+        fetch(new URL(`/gmail/v1/users/me/${path}`, imapkit.oauthUrl!), {
+            method,
+            headers: { Authorization: `Bearer ${accessToken}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+            ...(body ? { body: JSON.stringify(body) } : {})
+        });
+
+    const subject = `Gmail native draft ${Date.now()}`;
+    const raw = [`From: ${user}`, `To: ${user}`, `Subject: ${subject}`, 'Content-Type: text/plain; charset=utf-8', '', 'Native draft body'].join('\r\n');
+    const created = await gmail('POST', 'drafts', { message: { raw: Buffer.from(raw).toString('base64url') } });
+    assert.equal(created.status, 200);
+    const draft = (await created.json()) as { id: string; message: { id: string } };
+
+    const submitted = await instance.api('POST', `/v1/account/gmail-api/message/${draft.message.id}/submit`, {});
+    assert.equal(submitted.status, 200, JSON.stringify(submitted.body));
+    const answer = submitted.body as { messageId: string; queueId: string };
+    assert.ok(answer.messageId, 'the queued message carries the Message-ID of the draft');
+    const sent = await webhooks.waitFor('messageSent', 'gmail-api', hook => hook.data?.queueId === answer.queueId, 60000);
+    assert.equal(sent.data.originalMessageId, answer.messageId);
+    await waitForMessage(instance, 'gmail-api', '\\Sent', message => message.subject === subject);
+    assert.equal((await gmail('GET', `drafts/${draft.id}`)).status, 404, 'the draft resource is gone after sending');
 });
 
 test('nothing left the machine', { skip }, () => {
