@@ -19,6 +19,19 @@ const NO_MOTION = `{
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 }`;
 
+/**
+ * Signs a page in through the admin login form, for an instance whose admin password was set (the message browser
+ * asks for one). The first admin request after the password was set through the CLI may answer with a redirect to
+ * itself, which the browser follows.
+ */
+export async function adminLogin(page: Page, password: string): Promise<void> {
+    await page.goto('/admin/login');
+    await page.getByRole('textbox', { name: 'Username' }).fill('admin');
+    await page.getByRole('textbox', { name: 'Password' }).fill(password);
+    await page.getByRole('button', { name: /log in|sign in/i }).click();
+    await page.waitForURL(url => !url.pathname.startsWith('/admin/login'));
+}
+
 export interface AdminBrowser {
     /** a new page (in a context of its own) with console errors recorded */
     page(): Promise<Page>;
