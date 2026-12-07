@@ -710,24 +710,24 @@
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:accountDeleted": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
         "event:accountInitialized": {
             "status": "covered",
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:authenticationError": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
         "event:authenticationSuccess": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:connectError": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-resilience: a login refused with [UNAVAILABLE] is a connection error the account recovers from"]
         },
         "event:exportCompleted": {
             "status": "planned",
@@ -750,8 +750,8 @@
             "phase": 3
         },
         "event:mailboxNew": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:mailboxReset": {
             "status": "planned",
@@ -818,8 +818,8 @@
             "phase": 2
         },
         "route:DELETE /v1/account/{account}": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
         "route:DELETE /v1/account/{account}/export/{exportId}": {
             "status": "planned",
