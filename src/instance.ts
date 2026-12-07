@@ -6,6 +6,7 @@ import { createServer } from 'node:net';
 
 import { ciLicenseToken, githubMaskCommands, mintCiLicense, type CiLicense } from './license.ts';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readSutConfig, type SutConfig } from './sut.ts';
@@ -111,9 +112,12 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
     let build: BuildProcess | null = null;
     // the environment of the build, for cli()
     let buildEnv: Record<string, string> = {};
+    // exports of their own: the default is the shared temporary directory, and every build deletes the export files its
+    // own database does not know, so builds on other databases would delete each other's
+    const exportDir = await mkdtemp(join(tmpdir(), 'ee-conformance-exports-'));
     const stop = async () => {
         await build?.stop();
-        await Promise.all([licenseServer.close(), egress.close()]);
+        await Promise.all([licenseServer.close(), egress.close(), rm(exportDir, { recursive: true, force: true })]);
     };
 
     let token: string;
@@ -130,7 +134,8 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
                 EENGINE_RELEASE_INFO_URL: `${licenseServer.url}${RELEASE_PATH}`,
                 EENGINE_HTTP_PROXY_ENABLED: 'true',
                 EENGINE_HTTP_PROXY_URL: egress.url,
-                EENGINE_LOG_LEVEL: 'info'
+                EENGINE_LOG_LEVEL: 'info',
+                EENGINE_EXPORT_PATH: exportDir
             },
             licenseFile ? { EENGINE_PREPARED_LICENSE: licenseFile } : {},
             options.settings ? { EENGINE_SETTINGS: JSON.stringify(options.settings) } : {},
