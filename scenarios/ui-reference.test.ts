@@ -54,7 +54,8 @@ const tokenStatus = () => nav().getByRole('link', { name: /^Access token/ });
 const tokenState = async () => ((await tokenStatus().textContent()) || '').replace(/^\s*Access token\s*/, '').trim();
 const op = (id: string) => page.locator(`[id="${id}"]`);
 const tryPanel = (id: string) => page.locator(`[id="try-${id}"]`);
-const banner = () => page.getByRole('alert').filter({ hasText: 'No access token is set' });
+// a standing notice, so a polite status rather than an alert
+const banner = () => page.getByRole('status').filter({ hasText: 'No access token is set' });
 const groupRow = (name: string) => nav().getByRole('link', { name: new RegExp(`^${name} \\d+$`) });
 // the endpoint hits the filter shows, in the list that replaces the groups while it has input
 const hits = () =>
@@ -200,7 +201,7 @@ test('every endpoint group page renders its operations', { timeout: 120000 }, as
         const response = await page.goto(`/admin/reference/${slug}`);
         assert.equal(response?.status(), 200, `GET /admin/reference/${slug}`);
         // the model produced content: operations, each with its response tabs
-        assert.ok((await page.getByRole('link', { name: 'Link to this operation' }).count()) > 0, `operations on ${slug}`);
+        assert.ok((await page.getByRole('link', { name: /^Link to this operation: / }).count()) > 0, `operations on ${slug}`);
         await page.getByRole('tablist', { name: 'Response status codes' }).first().waitFor();
     }
     assert.deepEqual(browser.takeErrors(), []);
@@ -329,9 +330,11 @@ test('the sidebar filter narrows the endpoint list by path or by field, and rest
 test('the filter can be driven from the keyboard alone', { timeout: 30000 }, async () => {
     await freshPage();
     await page.goto('/admin/reference');
-    await page.locator('body').click();
+    // nothing focused, as after a click on empty page; a click on the page's centre could land on a control
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.keyboard.press('/');
     const focused = (locator: Locator) => locator.evaluate(el => el === document.activeElement);
+    await page.waitForFunction(el => el === document.activeElement, await filter().elementHandle(), { timeout: 5000 });
     assert.equal(await focused(filter()), true, '"/" focuses the field');
     assert.equal(await filter().inputValue(), '', 'and is not typed into it');
     await page.keyboard.type('blocklist');
@@ -412,8 +415,8 @@ test('copy as curl serializes the filled-in Try it form, with the token placehol
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/admin/reference/message');
     const panel = await openTryIt('getV1AccountAccountMessages');
-    await panel.getByRole('textbox', { name: 'account *' }).fill('conformance-account');
-    await panel.getByRole('textbox', { name: 'path *' }).fill('INBOX');
+    await panel.getByRole('textbox', { name: 'account', exact: true }).fill('conformance-account');
+    await panel.getByRole('textbox', { name: 'path', exact: true }).fill('INBOX');
     await panel.getByRole('button', { name: 'Copy as curl' }).click();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /curl -X GET/);
@@ -499,7 +502,10 @@ test('the missing-token banner shows on every reference page, stays below the to
         await page.goto(url);
         await banner().waitFor();
     }
-    await page.getByRole('link', { name: 'Link to this operation' }).last().scrollIntoViewIfNeeded();
+    await page
+        .getByRole('link', { name: /^Link to this operation: / })
+        .last()
+        .scrollIntoViewIfNeeded();
     assert.ok(await banner().isVisible());
     const inView = async () => {
         const box = (await banner().boundingBox())!;
@@ -509,7 +515,7 @@ test('the missing-token banner shows on every reference page, stays below the to
 
     // a deep link still lands clear of the band
     const ids = await page
-        .getByRole('link', { name: 'Link to this operation' })
+        .getByRole('link', { name: /^Link to this operation: / })
         .evaluateAll(links => links.map(link => (link.getAttribute('href') || '').slice(1)));
     const id = ids[Math.floor(ids.length / 2)];
     await page.goto(`/admin/reference/message#${id}`);
