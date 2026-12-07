@@ -782,12 +782,12 @@
             "phase": 3
         },
         "event:messageBounce": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["mime-parsing: bounce and complaint samples delivered to a connected account announce what the golden records"]
         },
         "event:messageComplaint": {
-            "status": "planned",
-            "phase": 3
+            "status": "covered",
+            "scenarios": ["mime-parsing: bounce and complaint samples delivered to a connected account announce what the golden records"]
         },
         "event:messageDeleted": {
             "status": "covered",

@@ -1,6 +1,7 @@
 // MIME parsing against a corpus (fixtures/mime, see its README): structure, charsets, encoded words, address lists and
 // groups, attachments with RFC 2231 names, related inline images, forwarded messages, a calendar part, format=flowed
-// text, a delivery status report, and messages with broken or missing MIME headers. Every message is delivered to an
+// text, a delivery status report, messages with broken or missing MIME headers, and the bounce, complaint and
+// autoreply samples whose detection the parsed message reports. Every message is delivered to an
 // ImapKit mailbox before the account is added, so the first sync finds them in file order, and each is read back
 // through GET /v1/account/{account}/message/{message}?textType=* and compared with goldens/mime-parsing.json (recorded
 // from a Node build with UPDATE_GOLDENS=1).
@@ -17,17 +18,28 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { listMessages, waitForAccountState, waitUntil } from '../src/fixtures/poll.ts';
+import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
 const ACCOUNT = 'mime-parsing';
 const CORPUS = new URL('../fixtures/mime/', import.meta.url);
 const GOLDEN_URL = new URL('../goldens/mime-parsing.json', import.meta.url);
+const EVENTS_GOLDEN_URL = new URL('../goldens/detection-events.json', import.meta.url);
+// delivered again once the account is connected, so their detection events are announced
+const DETECTION = [
+    'bounce-delayed.eml',
+    'bounce-zoho.eml',
+    'complaint-dmarc.eml',
+    'complaint-optout.eml',
+    'complaint-standard-arf.eml',
+    'mailparser-delivery-status.eml'
+];
 const FILES = readdirSync(CORPUS)
     .filter(name => name.endsWith('.eml'))
     .sort();
 // members that only identify a message to this instance
-const VOLATILE = new Set(['id', 'emailId', 'threadId', 'uid', 'internalDate', 'encodedSize']);
+const VOLATILE = new Set(['id', 'emailId', 'threadId', 'uid', 'internalDate', 'encodedSize', 'bounceMessage', 'complaintMessage']);
 
 // message details, read member by member
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -35,6 +47,7 @@ type Json = any;
 
 let imapkit: ImapKit;
 let instance: Instance;
+let webhooks: WebhookReceiver;
 
 before(async () => {
     if (skip) {
@@ -45,14 +58,18 @@ before(async () => {
         // a fixed arrival time: a message without a Date header is dated by it
         await imapkit.deliver(imapkit.account(1).email, 'INBOX', readFileSync(new URL(name, CORPUS)), [], '01-Dec-2026 09:00:00 +0000');
     }
-    instance = await startInstance({ env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate } });
+    webhooks = await startWebhookReceiver();
+    instance = await startInstance({
+        settings: { webhooksEnabled: true, webhooks: webhooks.url, webhookEvents: ['messageBounce', 'messageComplaint'] },
+        env: { EENGINE_EXTRA_CA_CERTS: imapkit.certificate }
+    });
     const created = await instance.api('POST', '/v1/account', { account: ACCOUNT, name: 'MIME', ...imapkit.account(1) });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     await waitForAccountState(instance, ACCOUNT);
 });
 
 after(async () => {
-    await Promise.allSettled([instance?.stop(), imapkit?.stop()]);
+    await Promise.allSettled([instance?.stop(), imapkit?.stop(), webhooks?.close()]);
 });
 
 function stable(value: Json): Json {
@@ -101,4 +118,31 @@ test('every message of the corpus parses as the golden records', { skip, timeout
         }
     }
     assert.deepEqual(differences, [], `messages that parse differently:\n  ${differences.join('\n  ')}`);
+});
+
+test('bounce and complaint samples delivered to a connected account announce what the golden records', { skip, timeout: 120000 }, async () => {
+    // arriving now: a message that arrived before the account was added is not announced
+    for (const name of DETECTION) {
+        await imapkit.deliver(imapkit.account(1).email, 'INBOX', readFileSync(new URL(name, CORPUS)));
+    }
+    // the samples announce three bounces and three complaints between them; the delayed notice announces nothing
+    await waitUntil(
+        async () => webhooks.received().filter(hook => hook.account === ACCOUNT).length >= 4 && webhooks.received(),
+        'the detection events were announced',
+        60000
+    );
+    // a short quiet period for anything announced late
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    const events = webhooks
+        .received()
+        .filter(hook => hook.account === ACCOUNT)
+        .map(hook => ({ event: hook.event, data: stable(hook.data) }))
+        .sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+
+    if (process.env.UPDATE_GOLDENS === '1') {
+        writeFileSync(EVENTS_GOLDEN_URL, JSON.stringify(events, null, 4) + '\n');
+        return;
+    }
+    assert.ok(existsSync(EVENTS_GOLDEN_URL), 'goldens/detection-events.json exists (record it with UPDATE_GOLDENS=1)');
+    assert.deepEqual(events, JSON.parse(readFileSync(EVENTS_GOLDEN_URL, 'utf8')));
 });

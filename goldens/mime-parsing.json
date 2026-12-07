@@ -76,6 +76,496 @@
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox"
     },
+    "autoreply-rfc3834-01.eml": {
+        "path": "INBOX",
+        "date": "2005-04-29T14:34:45.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 958,
+        "subject": "Away until May 5",
+        "from": {
+            "name": "",
+            "address": "kijitora@example.net"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "kijitora@example.net"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "kijitora@example.net"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "neko@libsisimai.org"
+            }
+        ],
+        "messageId": "<200503142138.j3QNaaaa222222@neko.example.org>",
+        "headers": {
+            "return-path": ["<nyaan@neko.example.org>"],
+            "envelope-to": ["neko@libsisimai.org"],
+            "delivery-date": ["Thu, 29 Apr 2005 23:34:45 +0900"],
+            "received": [
+                "from mta2.relay2.example.org ([192.0.2.222]:22222) by nyaan.example.com with esmtps (TLSv1:DHE-RSA-AES256-SHA:256) (Exim 4.81) (envelope-from <nyaan@neko.example.org>) id 2NEKOS-222222-22 for neko@libsisimai.org; Thu, 29 Apr 2005 23:34:45 +0900",
+                "from neko.example.org (neko.soto.example.org [192.0.2.22]) by mta2.relay2.example.org (8.12.8/8.12.8) with ESMTP id j3QNaaaa222222 for <neko@libsisimai.org>; Thu, 29 Apr 2005 23:34:45 +0900"
+            ],
+            "date": ["Thu, 29 Apr 2005 23:34:45 +0900"],
+            "message-id": ["<200503142138.j3QNaaaa222222@neko.example.org>"],
+            "to": ["neko@libsisimai.org"],
+            "auto-submitted": ["auto-replied"],
+            "from": ["kijitora@example.net"],
+            "subject": ["Away until May 5"]
+        },
+        "text": {
+            "plain": "I am currently away returning to the office on May 5th. I will have limited access to email and will respond to you upon my return.\n\nKijitora, Nyaan.\n\n",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "autoreply-rfc3834-02.eml": {
+        "path": "INBOX",
+        "date": "2013-07-17T23:34:45.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1014,
+        "subject": "Automatic reply: Nyaan",
+        "from": {
+            "name": "Neko, Nyaan",
+            "address": "nekonyaan@example.org"
+        },
+        "replyTo": [
+            {
+                "name": "Neko, Nyaan",
+                "address": "nekonyaan@example.org"
+            }
+        ],
+        "sender": {
+            "name": "Neko, Nyaan",
+            "address": "nekonyaan@example.org"
+        },
+        "to": [
+            {
+                "name": "Kijitora",
+                "address": "kijitora@example.com"
+            }
+        ],
+        "messageId": "<fb1b2d9ea3df46d9839a6dcb99410ebb@neko.nyaan.example.net>",
+        "headers": {
+            "return-path": ["<>"],
+            "envelope-to": ["kijitora@example.com"],
+            "delivery-date": ["Thu, 17 Jul 2013 23:34:45 -0500"],
+            "received": [
+                "from smtpd-02.example.com ([203.0.113.1]:2202) by neko2.example.com with esmtp (Exim 4.80) id 2Aeeee-00002R-AA for kijitora@example.com; Thu, 17 Jul 2013 23:34:45 -0500",
+                "from neko.nyaan.example.net ([fe80::ffff:ffff:ffff:0000%22]) by neko1.nyaan2.example.net ([fe80::0000:0000:0000:ffff%22]) with Microsoft SMTP Server id 14.02.0318.004; Thu, 17 Jul 2013 23:34:45 -0400"
+            ],
+            "from": ["\"Neko, Nyaan\" <nekonyaan@example.org>"],
+            "to": ["Kijitora <kijitora@example.com>"],
+            "subject": ["Automatic reply: Nyaan"],
+            "date": ["Thu, 17 Jul 2013 23:34:45 +0000"],
+            "message-id": ["<fb1b2d9ea3df46d9839a6dcb99410ebb@neko.nyaan.example.net>"],
+            "x-auto-response-suppress": ["All"],
+            "x-ms-exchange-inbox-rules-loop": ["nekonyaan@example.org"],
+            "x-ms-tnef-correlator": [""],
+            "content-type": ["text/plain; charset=\"us-ascii\""],
+            "content-transfer-encoding": ["quoted-printable"],
+            "mime-version": ["1.0"]
+        },
+        "text": {
+            "plain": "I'm out of the office Friday. For pressing news matters, Nyaan.\n\n",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "autoreply-rfc3834-03.eml": {
+        "path": "INBOX",
+        "date": "2019-12-17T02:53:09.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1446,
+        "subject": "Auto reply: Nyaan",
+        "from": {
+            "name": "",
+            "address": "kijitora@apple.example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "kijitora@apple.example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "kijitora@apple.example.com"
+        },
+        "to": [
+            {
+                "name": "Neko, Nyaan",
+                "address": "neko@libsisimai.org"
+            }
+        ],
+        "messageId": "<7e23258d-247f-479e-996d-e01f0f30af85-vac@apple.example.com>",
+        "inReplyTo": "<25203A4E-F90F-4A14-BF51-3E7B9D39BE8E@libsisimai.org>",
+        "headers": {
+            "return-path": ["<kijitora@apple.example.com>"],
+            "received": [
+                "from st43p00im-zteg10073401.me.com (st43p00im-zteg10073401.me.com [17.58.63.181]) by nijo.libsisimai.org (V8/cf) with ESMTP id xBH2rAeR020524 for <neko@libsisimai.org>; Tue, 17 Dec 2019 11:53:10 +0900",
+                "from mailgateway (mr36p30ic-tygg11203501.me.com [17.58.22.158]) by st43p00im-zteg10073401.me.com (Postfix) with SMTP id 823515E041B for <neko@libsisimai.org>; Tue, 17 Dec 2019 02:53:09 +0000 (UTC)",
+                "from mr21p30im-mailnotify004 by mr36p30ic-tygg11203501 (mailgateway 1923B114) with SMTP id 7e23258d-247f-479e-996d-e01f0f30af85  for <kijitora@apple.example.com>; Tue, 17 Dec 2019 02:53:09 GMT",
+                "from 17.111.174.82 by 17.111.174.26 (mailnotify 1916B19:18:08:02:53:08:42); Tue, 17 Dec 2019 02:53:09 GMT"
+            ],
+            "from": ["kijitora@apple.example.com"],
+            "to": ["\"Neko, Nyaan\" <neko@libsisimai.org>"],
+            "subject": ["Auto reply: Nyaan"],
+            "date": ["Tue, 17 Dec 2019 02:53:09 +0000"],
+            "message-id": ["<7e23258d-247f-479e-996d-e01f0f30af85-vac@apple.example.com>"],
+            "in-reply-to": ["<25203A4E-F90F-4A14-BF51-3E7B9D39BE8E@libsisimai.org>"],
+            "references": ["<25203A4E-F90F-4A14-BF51-3E7B9D39BE8E@libsisimai.org>"],
+            "x-apple-criteria": ["{kind=VACATION,startDate=2019-11-30T15:00:00Z,endDate=2020-01-10T14:59:59Z}"],
+            "x-apple-action": ["VACATION"],
+            "x-apple-uuid": ["7e23258d-247f-479e-996d-e01f0f30af85"],
+            "x-apple-server": ["mr36p30ic-tygg11203501 mailgateway 1923B114"],
+            "content-type": ["text/plain; charset=UTF-8"]
+        },
+        "text": {
+            "plain": "I'm only sleeping.\n\n",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "autoreply-rfc3834-04.eml": {
+        "path": "INBOX",
+        "date": "2013-03-16T23:34:45.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1918,
+        "subject": "Automatic reply: Nyaan",
+        "from": {
+            "name": "Kijitora",
+            "address": "kijitora@example.org"
+        },
+        "replyTo": [
+            {
+                "name": "Kijitora",
+                "address": "kijitora@example.org"
+            }
+        ],
+        "sender": {
+            "name": "Kijitora",
+            "address": "kijitora@example.org"
+        },
+        "to": [
+            {
+                "name": "Neko",
+                "address": "nekonyaan@example.com"
+            }
+        ],
+        "messageId": "<8415797d5564f6c279db9815ab2819ca@mailserver1.com.neko.example.com>",
+        "headers": {
+            "return-path": ["<>"],
+            "envelope-to": ["nekonyaan@example.com"],
+            "delivery-date": ["Thu, 17 Jul 2013 23:34:45 -0500"],
+            "received": [
+                "from mail0.bemta0.messagelabs.com ([192.0.2.2]:2400) by neko2.example.com with esmtps (TLSv1:DHE-RSA-AES256-SHA:256) (Exim 4.80) id 2AEEEE-0000xR-2E for nekonyaan@example.com; Thu, 17 Jul 2013 23:34:45 -0500",
+                "from mailerver1.com.neko.example.com ([fe80::0000:0000:0000:0000%22]) by mailserver1.com.neko.example.com ([fe80::ffff:ffff:ffff:ffff%22]) with Microsoft SMTP Server id 14.01.0421.002; Thu, 17 Jul 2013 23:34:45 -0700"
+            ],
+            "x-msg-ref": ["server-0.tower-0.messagelabs.com!120000000!100010101!1"],
+            "x-originating-ip": ["[203.0.113.113]"],
+            "from": ["Kijitora <kijitora@example.org>"],
+            "to": ["Neko <nekonyaan@example.com>"],
+            "subject": ["Automatic reply: Nyaan"],
+            "date": ["Sat, 16 Mar 2013 23:34:45 +0000"],
+            "message-id": ["<8415797d5564f6c279db9815ab2819ca@mailserver1.com.neko.example.com>"],
+            "x-ms-has-attach": [""],
+            "x-auto-response-suppress": ["All"],
+            "x-ms-exchange-inbox-rules-loop": ["kijitora@example.org"],
+            "x-ms-tnef-correlator": [""],
+            "content-type": ["text/plain; charset=\"Windows-1252\""],
+            "content-transfer-encoding": ["quoted-printable"],
+            "mime-version": ["1.0"]
+        },
+        "text": {
+            "plain": "***Please stop and read this message.***\n\nI will be traveling for work on July 10-31.  During that time I will have intermittent access to email and phone, and I will respond to your message as promptly as possible.\n\nPlease contact our Client Service Support Team (information below) if you need immediate assistance on regular account matters, or contact my colleague Neko Nyaan (neko@example.org; +0-000-000-0000) for all other needs.\n\n\nClient Service Support Team\n(Day to Day Needs: Nora-Nyaans Technical Assistance, Account /Transactional Inquiries, Wire Transfers, Stop Payments, Check Orders, etc.)\nPhone: +0.000.000.0000 or +0.111.111.1112\nnora-nyaans@example.org<mailto:nora-nyaans@example.org>\nHours: 5am - 5:30pm Pacific Standard Time\n\n\nNyaan,\n\n",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "autoreply-rfc3834-05.eml": {
+        "path": "INBOX",
+        "date": "2021-09-20T19:29:21.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 552,
+        "subject": "kitununulinitoquekegu",
+        "from": {
+            "name": "",
+            "address": "foo@bar.net"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "foo@bar.net"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "foo@bar.net"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "postmaster@any.com"
+            }
+        ],
+        "messageId": "<dummy@ott.pet>",
+        "inReplyTo": "<foobar@dummy.org>",
+        "headers": {
+            "from mailer-daemon  mon sep 20 19": ["29:27 2021"],
+            "return-path": ["<>"],
+            "x-original-to": ["postmaster@peter.otto.org"],
+            "delivered-to": ["blackhole@localhost"],
+            "from": ["<foo@bar.net>"],
+            "to": ["postmaster@any.com"],
+            "message-id": ["<dummy@ott.pet>"],
+            "date": ["Mon, 20 Sep 2021 21:29:21 +0200 (CEST)"],
+            "x-rzg-class-id": ["mi"],
+            "x-rzg-triggering-smtp-id": ["qcZaAFivUJ"],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=\"UTF-8\""],
+            "content-transfer-encoding": ["quoted-printable"],
+            "subject": ["kitununulinitoquekegu"],
+            "in-reply-to": ["<foobar@dummy.org>"],
+            "auto-submitted": ["auto-replied"]
+        },
+        "text": {
+            "plain": "zukünftig\nkarl@hanz.de\n",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "autoreply-rfc3834-06.eml": {
+        "path": "INBOX",
+        "date": "2025-01-05T22:03:23.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 2578,
+        "subject": "AutoRespons :Nyaan?",
+        "from": {
+            "name": "",
+            "address": "noreply@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "kijitora@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "noreply@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "nekochan@ef.example.org"
+            }
+        ],
+        "messageId": "<000000000-0000000000000@us-mta-000.us.mimecast.lan>",
+        "headers": {
+            "return-path": ["<>"],
+            "x-original-to": ["system@errors.ef.example.org"],
+            "delivered-to": ["system@errors.ef.example.org"],
+            "received": [
+                "from relaying1.ef.example.org (unknown [192.0.2.25]) by feed.ef.example.org (Postfix) with ESMTPS id 4yK3pM26yhzhbLwQ for <system@errors.ef.example.org>; Mon,  6 Jan 2025 07:00:30 +0900 (JST)",
+                "from us-smtp-delivery-000.mimecast.com (ip-192-0-2-250.ap-northeast-1.compute.internal [192.0.2.250]) by relaying1.ef.example.org (Postfix) with ESMTPS id YS7PlVh11Bz0QdTL for <nekochan@ef.example.org>; Mon,  6 Jan 2025 07:00:29 +0900 (JST)",
+                "from us-smtp-inbound-delivery-0.mimecast.com (us-mta-000-route1.us.mimecast.lan [10.20.30.40]) by relay.mimecast.com with ESMTP id us-mta-000-AAAAAAA-00000000000000-0; Sun, 05 Jan 2025 18:03:23 -0400"
+            ],
+            "authentication-results": [
+                "feed.ef.example.org; dkim=pass (1024-bit key, unprotected) header.d=example.com header.i=@example.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cCkHGzXN"
+            ],
+            "dkim-signature": [
+                "v=1; a=rsa-sha256; c=relaxed/relaxed; d=example.com; s=mimecast20190719; t=1779662812; h=from:from:reply-to:reply-to:subject:subject:date:date: message-id:message-id:to:to:cc:mime-version:mime-version: content-type:content-type:in-reply-to:in-reply-to:  references:references; bh=...; b=..."
+            ],
+            "x-mc-unique": ["..."],
+            "x-mimecast-mfc-agg-id": ["..."],
+            "from": ["<noreply@example.com>"],
+            "to": ["<nekochan@ef.example.org>"],
+            "reply-to": ["<kijitora@example.com>"],
+            "message-id": ["<000000000-0000000000000@us-mta-000.us.mimecast.lan>"],
+            "subject": ["=?UTF-8?Q?AutoRespons?= :Nyaan?"],
+            "date": ["Sun, 05 Jan 2025 18:03:23 -0400"],
+            "auto-submitted": ["auto-replied"],
+            "x-auto-response-suppress": ["OOF, AutoReply, DR, NDR, RN, NRN"],
+            "precedence": ["bulk"],
+            "x-mc-system": ["..."],
+            "mime-version": ["1.0"],
+            "x-mimecast-spam-score": ["0"],
+            "x-mimecast-originator": ["example.com"],
+            "content-type": ["multipart/alternative; boundary=\"MCBoundary=_14445917231142800\""]
+        },
+        "text": {
+            "plain": "This email inbox kijitora@example.com is no longer in use. Please contact someone else at Example or visit https://www.example.com/en/contact for assistance.\n",
+            "html": "<html><head></head><body>This email inbox (<a href=\"mailto:kijitora@example.com\">kijitora@example.com</a>) is no longer in use. Please contact someone else at Example or visit https://www.example.com/en/contact for assistance.</body></html>",
+            "hasMore": false
+        },
+        "isAutoReply": true,
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "bounce-delayed.eml": {
+        "path": "INBOX",
+        "date": "2025-01-01T00:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 752,
+        "subject": "Delayed Mail (still being retried)",
+        "from": {
+            "name": "Mail Delivery System",
+            "address": "MAILER-DAEMON@mx.example.com"
+        },
+        "replyTo": [
+            {
+                "name": "Mail Delivery System",
+                "address": "MAILER-DAEMON@mx.example.com"
+            }
+        ],
+        "sender": {
+            "name": "Mail Delivery System",
+            "address": "MAILER-DAEMON@mx.example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/delivery-status",
+                "size": 162,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "text/rfc822-headers",
+                "size": 94,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<dsn1@mx.example.com>",
+        "headers": {
+            "from": ["Mail Delivery System <MAILER-DAEMON@mx.example.com>"],
+            "to": ["sender@example.com"],
+            "subject": ["Delayed Mail (still being retried)"],
+            "message-id": ["<dsn1@mx.example.com>"],
+            "date": ["Wed, 01 Jan 2025 00:00:00 +0000"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/report; report-type=delivery-status; boundary=\"B\""]
+        },
+        "text": {
+            "plain": "This is a warning message only. Delivery is still being retried.",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "bounce-zoho.eml": {
+        "path": "INBOX",
+        "date": "2023-01-31T21:06:14.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 4020,
+        "subject": "Undelivered Mail Returned to Sender",
+        "from": {
+            "name": "",
+            "address": "mailer-daemon@mail.zoho.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "mailer-daemon@mail.zoho.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "mailer-daemon@mail.zoho.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/delivery-status",
+                "size": 474,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "text/rfc822",
+                "size": 477,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<18609a6d859.ecd7eab52042649882.84342979897715207@zohomail.com>",
+        "inReplyTo": "<63d982c2660381675199170@smtppro.zoho.com>",
+        "headers": {
+            "delivered-to": ["sender@example.com"],
+            "arc-seal": [
+                "i=1; a=rsa-sha256; t=1675199174; cv=none;  d=zohomail.com; s=zohoarc;  b=EqK7TFnKoqO05/iIaAxJZusPe/4Fi8s/8APfkY/aTeVZ2Hj2GYiyQ5qZHSiuuO+G9iGt6GDW6Jn0Vw6roHjNrA86DEBAoQnVlAwlVlH18GD+L28IxcWJPJOfzBzApefYgAHvIjOU5cxtOSCjZRm7XpTb6MwwTce9aG8yWfUYoXA="
+            ],
+            "arc-message-signature": [
+                "i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc;  t=1675199174; h=Content-Type:Date:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:To;  bh=tQHFXD90H97lDAcZN9kN++gVh6bXghMWmqBMnGuFG8A=;  b=YKCCKsg86opaQYAX8EFr/ofMeMNJie0uzitzyh+3zV866sHdcidWOoAmkk0S2sR2/DB2TMgpKzJVmaZ+z5W3ngW53H0g4kLCeVah7eHTWbGKgkvTqkNvdXby+LkxJa2gFzdH5AqE1RMFa9Yk5k42C0rYvRSwVHip3ds3jMAK12E="
+            ],
+            "arc-authentication-results": [
+                "i=1; mx.zohomail.com; dkim=pass  header.i=mail.zoho.com; spf=pass; dmarc=pass header.from=<mailer-daemon@mail.zoho.com>"
+            ],
+            "dkim-signature": [
+                "v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1675199174; s=zoho; d=mail.zoho.com; i=mailer-daemon@mail.zoho.com; h=Date:Date:From:From:To:To:Message-Id:Message-Id:In-Reply-To:References:Subject:Subject:MIME-Version:Content-Type:Reply-To:Cc; bh=tQHFXD90H97lDAcZN9kN++gVh6bXghMWmqBMnGuFG8A=; b=nQ01z2mbnmbHvl1qJMGAuwgUQGN/DR21okc+40CcURS+fkmKsfADBAXNzk5hfdxW b38IwvMHgVEbMq0A0EvCv9GUB45tqmDqnIXBuJCEeJKWIJtCXKBnbuONsXJgevVMoGc 2D4uVA6ypeqlU5MuhIjx/PPkssnU7XgsIy3FgQWQ="
+            ],
+            "received": ["from mail.zoho.com by mx.zohomail.com with SMTP id 1675199174746457.6819951970117; Tue, 31 Jan 2023 13:06:14 -0800 (PST)"],
+            "date": ["Tue, 31 Jan 2023 13:06:14 -0800"],
+            "from": ["mailer-daemon@mail.zoho.com"],
+            "to": ["sender@example.com"],
+            "message-id": ["<18609a6d859.ecd7eab52042649882.84342979897715207@zohomail.com>"],
+            "in-reply-to": ["<63d982c2660381675199170@smtppro.zoho.com>"],
+            "references": ["<63d982c2660381675199170@smtppro.zoho.com>"],
+            "subject": ["Undelivered Mail Returned to Sender"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/report; report-type=delivery-status;  boundary=\"----=_Part_20940_776074881.1675199174745\""],
+            "user-agent": ["Zoho Mail"],
+            "x-mailer": ["Zoho Mail"],
+            "x-zohomail-owner": ["<18609a6d859.ecd7eab52042649882.84342979897715207@zohomail.com>+zmo_0_"]
+        },
+        "text": {
+            "plain": "This message was created automatically by mail delivery software.\n A message that you sent could not be delivered to one or more of its recipients. This is a permanent error. \n\nrecipient@example.com, ERROR CODE :550 - 5.2.1 The email account that you tried to reach is disabled. Learn more at\n\t\t\t5.2.1  https://support.google.com/mail/?p=DisabledUser j8-20020a170903024800b001946612570csi19333477plh.316 - gsmtp\n\n\n\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox",
+        "isBounce": true,
+        "relatedMessageId": "<63d982c2660381675199170@smtppro.zoho.com>"
+    },
     "calendar.eml": {
         "path": "INBOX",
         "date": "2026-12-01T09:00:00.000Z",
@@ -124,6 +614,194 @@
         },
         "text": {
             "plain": "You are invited.",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "complaint-dmarc.eml": {
+        "path": "INBOX",
+        "date": "2015-04-29T23:34:45.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 2364,
+        "subject": "DMARC Forensic report for example.net Mail-From:sironeko@example.org IP:192.0.2.222",
+        "from": {
+            "name": "",
+            "address": "dmarc-noreply@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "dmarc-noreply@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "dmarc-noreply@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "dmarc-noreply@example.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/feedback-report",
+                "size": 434,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "message/rfc822",
+                "size": 662,
+                "embedded": false,
+                "inline": true,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<22.220000.0000.00000200@example.org>",
+        "headers": {
+            "received": [
+                "from [127.0.0.1] ([localhost]) by neko.example.org (envelope-from <dmarc-noreply@example.com>) (ecelerity 3.6.5.1 r(Core:3.6.5.0)) with UNKNOWN id 22/22-00000-00000225; Thu, 29 Apr 2015 23:34:45 +0000"
+            ],
+            "date": ["Thu, 29 Apr 2015 23:34:45 +0000"],
+            "message-id": ["<22.220000.0000.00000200@example.org>"],
+            "subject": ["DMARC Forensic report for example.net Mail-From:sironeko@example.org IP:192.0.2.222"],
+            "to": ["dmarc-noreply@example.com"],
+            "from": ["dmarc-noreply@example.com"],
+            "content-type": ["multipart/report; report-type=feedback-report; boundary=\"_----NekoNyaan/222nnn300===_22/00-22002-00000225\""]
+        },
+        "text": {
+            "plain": "This is an email abuse report for an email message received from IP 192.0.2.222 on Thu, 29 Apr 2015 23:34:45 +0000.\nThe message below did not meet the sending domain's dmarc policy.\nFor more information about this format please see http://tools.ietf.org/html/rfc6591 .\n",
+            "rfc822": "Received: from [192.0.2.222] ([192.0.2.222:222] helo=mta-2.example.org)\n\tby example.org (envelope-from <sironeko@example.org>)\n\t(ecelerity 3.6.5.1 r(Core:3.6.5.0)) with ESMTPS (cipher=AES256-GCM-SHA384\n\tid 22/00-00000-EEEEEEEE; Thu, 29 Apr 2015 23:34:45 +0000\nReceived: from neko (localhost [127.0.0.1])\n\tby mta-2.example.org (Postfix) with ESMTP id EEEEEEEEE22;\n\tThu, 29 Apr 2015 23:34:45 +0000 (UTC)\nDate: Thu, 29 Apr 2015 23:34:45 +0900 (JST)\nFrom: Sironeko <sironeko@example.org>\nTo: kijitora@example.org\nMessage-ID: <000000002.2222222.1500000000022@example.net>\nSubject: Nyaan\nMIME-Version: 1.0\nContent-Type: text/plain\n\nNyaaaaaaaaaaaaaaaan\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "complaint-optout.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1165,
+        "subject": "FW: Nyaaan",
+        "from": {
+            "name": "",
+            "address": "kijitora@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "kijitora@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "kijitora@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "abuse@example.net"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/feedback-report",
+                "size": 102,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "text/rfc822-header",
+                "size": 370,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "headers": {
+            "from": ["<kijitora@example.com>"],
+            "date": ["Thu, 9 Apr 2006 23:34:45 JST"],
+            "subject": ["FW: Nyaaan"],
+            "to": ["<abuse@example.net>"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/report; report-type=feedback-report; boundary=\"bx1111_00.ffffffffffff\""]
+        },
+        "text": {
+            "plain": "This is an opt-out report for an email message received from IP\n192.0.2.89 on Thu, 9 Apr 2006 23:34:45 JST. For more information\nabout this format please see http://www.example.org/arf/.\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "complaint-standard-arf.eml": {
+        "path": "INBOX",
+        "date": "2015-04-29T14:34:45.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 2512,
+        "subject": "Abuse Report",
+        "from": {
+            "name": "",
+            "address": "feedbackloop@feedback.example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "feedbackloop@feedback.example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "feedbackloop@feedback.example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "postmaster@example.jp"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/feedback-report",
+                "size": 534,
+                "embedded": false,
+                "inline": true,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "message/rfc822",
+                "size": 652,
+                "embedded": false,
+                "inline": true,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<20150429233445.0000000000@fbl-02.r.returnpath.example.net>",
+        "headers": {
+            "return-path": ["<fbl@senderscore.example.net>"],
+            "received": [
+                "from fbl-02.r.returnpath.example.net (unknown [192.0.2.222]) by fbl-01.returnpath.example.net (Postfix) with ESMTP id 0000000000 for <fbl@example.com>; Thu, 29 Apr 2015 23:34:45 +0900 (JST)",
+                "by fbl-02.r.returnpath.example.net (Postfix, from userid 106706) id EEEEEEEEEE; Thu, 29 Apr 2015 23:34:45 +0900 (JST)"
+            ],
+            "content-transfer-encoding": ["binary"],
+            "content-type": ["multipart/report; boundary=\"_----------=_20000000000000000222\"; report-type=\"feedback-report\""],
+            "mime-version": ["1.0"],
+            "date": ["Thu, 29 Apr 2015 23:34:45 +0900"],
+            "subject": ["Abuse Report"],
+            "to": ["postmaster@example.jp"],
+            "from": ["feedbackloop@feedback.example.com"],
+            "message-id": ["<20150429233445.0000000000@fbl-02.r.returnpath.example.net>"]
+        },
+        "text": {
+            "plain": "This is a Example email abuse report for an email message received from IP 192.0.2.1 on Thu, 29 Apr 2015 23:34:45 +0000\n\n",
+            "rfc822": "Received: from mta-002.rr.example.com (mta-002.rr.example.com\n  [192.0.2.22]) by mxg.senderscore.example.net (Postfix) with ESMTP id FFFFFFFFFF0\n  for <fbl@senderscore.example.net>; Thu, 29 Apr 2015 23:34:45 +0900 (JST)\nReceived: from mail.example.net ([192.0.1.3]) (authenticated bits=0)\n  by mail.example.net (8.13.1/8.13.1) with ESMTP id t3P00000000000\n  (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO); Thu, 29\n  Apr 2015 23:34:45 GMT\nSubject: Nyaan\nFrom: Neko <neko@example.jp>\nMessage-Id: <ffffffffffffffffffffffff0000000@example.jp>\nDate: Sun, 29 Apr 2015 23:34:45 +0000\nContent-Transfer-Encoding: 7bit\n\nNyaan\n\n",
             "hasMore": false
         },
         "specialUse": "\\Inbox",

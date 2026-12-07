@@ -36,9 +36,9 @@ export interface ListedMessage {
     messageId: string;
 }
 
-/** Lists a folder of an account */
+/** Lists a folder of an account, up to 100 messages */
 export async function listMessages(instance: Instance, account: string, path: string): Promise<ListedMessage[]> {
-    const res = await instance.api('GET', `/v1/account/${encodeURIComponent(account)}/messages?path=${encodeURIComponent(path)}`);
+    const res = await instance.api('GET', `/v1/account/${encodeURIComponent(account)}/messages?path=${encodeURIComponent(path)}&pageSize=100`);
     return ((res.body as { messages?: ListedMessage[] }).messages || []) as ListedMessage[];
 }
 

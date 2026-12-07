@@ -1,0 +1,115 @@
+[
+    {
+        "event": "messageBounce",
+        "data": {
+            "recipient": "recipient@example.com",
+            "action": "failed",
+            "response": {
+                "message": "5.2.1 The email account that you tried to reach is disabled. Learn more at 5.2.1  https://support.google.com/mail/?p=DisabledUser j8-20020a170903024800b001946612570csi19333477plh.316 - gsmtp",
+                "status": "550",
+                "category": "mailbox_disabled",
+                "recommendedAction": "remove"
+            },
+            "mta": "mx.zohomail.com",
+            "messageId": "<63d982c2660381675199170@smtppro.zoho.com>",
+            "messageHeaders": {
+                "received": [
+                    "from app.postaga.com (106.109.197.104.bc.googleusercontent.com [104.197.109.106]) by mx.zohomail.com with SMTPS id 16751991711571017.8204286637366; Tue, 31 Jan 2023 13:06:11 -0800 (PST)"
+                ],
+                "message-id": ["<63d982c2660381675199170@smtppro.zoho.com>"],
+                "date": ["Tue, 31 Jan 2023 21:06:10 +0000"],
+                "from": ["Sender Name <sender@example.com>"],
+                "to": ["recipient@example.com"],
+                "subject": ["Example"],
+                "content-type": ["multipart/alternative;"],
+                "": [""]
+            }
+        }
+    },
+    {
+        "event": "messageBounce",
+        "data": {
+            "recipient": "xxxx@xxxx.com",
+            "action": "failed",
+            "response": {
+                "message": "Amazon SES did not send the message to this address because it is on the suppression list for your account. For more information about removing addresses from the suppression list, see the Amazon SES Developer Guide at https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-email-suppression-list.html",
+                "status": "5.1.1",
+                "category": "unknown",
+                "recommendedAction": "review"
+            },
+            "mta": "amazonses.com",
+            "messageId": "<xxxxx@email.amazonses.com>",
+            "messageHeaders": {
+                "received": [
+                    "from xxxx.xxxx (ec2-34-198-5-89.compute-1.amazonaws.com [x.x.x.x])\r\n        by email-smtp.amazonaws.com\r\n        with SMTP (SimpleEmailService-d-11MVXUWA9) id aRHDoBiW1yM0CRxRhdPS;\r\n        Tue, 16 Feb 2021 00:57:06 +0000 (UTC)"
+                ],
+                "date": ["Mon, 15 Feb 2021 17:57:06 -0700"],
+                "to": ["not@found.com"],
+                "from": ["xx xx <xxx@xxx.com>"],
+                "reply-to": ["xx xx <xxx@xxx.com>"],
+                "subject": ["Example Subject"],
+                "message-id": ["<xxxxx@email.amazonses.com>"],
+                "in-reply-to": ["<xxxxxx@email.amazonses.com>"],
+                "mime-version": ["1.0"],
+                "content-type": ["multipart/alternative;\r\n\tboundary=\"b1_UEK9lmOmk2jPQRWgM3Xiqjs7mPRVso71mRP17DZ3qGM\""],
+                "content-transfer-encoding": ["8bit"]
+            }
+        }
+    },
+    {
+        "event": "messageComplaint",
+        "data": {
+            "arf": {
+                "feedbackType": "auth-failure",
+                "userAgent": "Lua/1.0",
+                "version": "1.0",
+                "originalMailFrom": "sironeko@example.org",
+                "originalRcptTo": ["kijitora@example.com"],
+                "arrivalDate": "2015-04-29T23:34:45.000Z",
+                "messageId": ["<000000000.2222222.1500000000222@example.net>"],
+                "authenticationResults": ["dmarc=fail (p=none; dis=none) header.from=example.org"],
+                "sourceIp": "192.0.2.222",
+                "deliveryResult": ["delivered"],
+                "authFailure": ["dmarc"],
+                "reportedDomain": ["example.net"]
+            },
+            "headers": {
+                "messageId": "<000000002.2222222.1500000000022@example.net>",
+                "from": "sironeko@example.org",
+                "to": ["kijitora@example.org"],
+                "subject": "Nyaan",
+                "date": "2015-04-29T14:34:45.000Z"
+            }
+        }
+    },
+    {
+        "event": "messageComplaint",
+        "data": {
+            "arf": {
+                "userAgent": "ReturnPathFBL/1.0",
+                "abuseType": "complaint",
+                "arrivalDate": "2015-04-29T23:34:45.000Z",
+                "feedbackType": "abuse",
+                "version": "1",
+                "sourceIp": "192.0.2.1",
+                "originalRcptTo": [
+                    "kijitora@example.com",
+                    "sironeko@example.com",
+                    "mikeneko@example.com",
+                    "sabatora@example.com",
+                    "sirokiji@example.org",
+                    "kuroneko@example.com",
+                    "sabineko@example.com"
+                ],
+                "originalMailFrom": "neko@example.jp",
+                "reportedDomain": ["example.com", "example.org"]
+            },
+            "headers": {
+                "messageId": "<ffffffffffffffffffffffff0000000@example.jp>",
+                "from": "neko@example.jp",
+                "subject": "Nyaan",
+                "date": "2015-04-29T23:34:45.000Z"
+            }
+        }
+    }
+]
