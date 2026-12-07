@@ -4,7 +4,10 @@
 
 import { createServer } from 'node:net';
 
-import { ciLicenseToken, githubMaskCommands, mintCiLicense } from './license.ts';
+import { ciLicenseToken, githubMaskCommands, mintCiLicense, type CiLicense } from './license.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { readSutConfig, type SutConfig } from './sut.ts';
 import { flushDatabase } from './runner/redis.ts';
 import { jsonRequest, listenLoopback, type JsonResponse } from './runner/net.ts';
@@ -48,12 +51,36 @@ export async function freePort(): Promise<number> {
     return port;
 }
 
+/**
+ * Where a minted license is kept for the other scenario files of the run: every file runs in a process of its own and
+ * would otherwise mint one each, while postalsys.com allows a token only so many a day. Mode 0600, in the system
+ * temporary directory, named by the CI run
+ */
+const licenseCachePath = () =>
+    process.env.EE_CI_LICENSE_CACHE || join(tmpdir(), `emailengine-conformance-license-${process.env.GITHUB_RUN_ID || 'local'}.json`);
+
+// a cached license is used while it has this long left, and replaced after
+const LICENSE_REUSE_MARGIN = 10 * 60 * 1000;
+
+function cachedLicense(): CiLicense | null {
+    try {
+        const cached = JSON.parse(readFileSync(licenseCachePath(), 'utf8')) as CiLicense;
+        return cached && typeof cached.file === 'string' && Date.parse(cached.expires) - Date.now() > LICENSE_REUSE_MARGIN ? cached : null;
+    } catch {
+        return null;
+    }
+}
+
 async function mintLicenseFile(): Promise<string | null> {
     const token = ciLicenseToken();
     if (!token) {
         return null;
     }
-    const license = await mintCiLicense({ token, hostname: `conformance-${process.env.GITHUB_RUN_ID || 'local'}`, hours: 1 });
+    let license = cachedLicense();
+    if (!license) {
+        license = await mintCiLicense({ token, hostname: `conformance-${process.env.GITHUB_RUN_ID || 'local'}`, hours: 1 });
+        writeFileSync(licenseCachePath(), JSON.stringify(license), { mode: 0o600 });
+    }
     if (process.env.GITHUB_ACTIONS === 'true') {
         for (const line of githubMaskCommands(license.file)) {
             process.stdout.write(`${line}\n`);
