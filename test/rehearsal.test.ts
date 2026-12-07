@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { caught, failedFiles, plant, type Bug } from '../scripts/rehearsal.ts';
+import { caught, failedTests, plant, repeatedFailures, type Bug } from '../scripts/rehearsal.ts';
 
 const bug: Bug = { id: 'x', file: 'f.js', find: "digest('base64url')", replace: "digest('hex')", description: 'd' };
 
@@ -13,22 +13,32 @@ test('a bug is planted where its text occurs once, and refused otherwise', () =>
     assert.throws(() => plant("digest('base64url') digest('base64url')", bug), /occurs 2 times/);
 });
 
-test('failed scenario files are read off the spec output, on any platform', () => {
+test('failed tests are read off the spec output as file and name, on any platform', () => {
     const output = [
         '✔ scenarios/smoke.test.ts (1ms)',
         'test at scenarios/ui-tls.test.ts:12:1',
-        'test at scenarios\\metrics.test.ts:3:1',
-        '✖ scenarios/templates.test.ts (2ms)'
+        '✖ the page loads (12.5ms)',
+        'test at scenarios\\metrics.test.ts:3:1\r',
+        '✖ HELP text is stable (3s)\r',
+        '✖ scenarios/templates.test.ts'
     ].join('\n');
-    assert.deepEqual(failedFiles(output), ['scenarios/metrics.test.ts', 'scenarios/templates.test.ts', 'scenarios/ui-tls.test.ts']);
+    assert.deepEqual(failedTests(output), ['metrics.test.ts: HELP text is stable', 'templates.test.ts', 'ui-tls.test.ts: the page loads']);
 });
 
 test('a bug counts as caught only by failures the unmodified copy did not have', () => {
-    const baseline = { id: 'baseline', description: '', failed: ['scenarios/flaky.test.ts'] };
-    assert.deepEqual(caught({ id: 'x', description: '', failed: ['scenarios/flaky.test.ts', 'scenarios/metrics.test.ts'] }, baseline), [
-        'scenarios/metrics.test.ts'
-    ]);
-    assert.deepEqual(caught({ id: 'y', description: '', failed: ['scenarios/flaky.test.ts'] }, baseline), []);
+    const baseline = { id: 'baseline', description: '', failed: ['flaky.test.ts: a'] };
+    assert.deepEqual(caught({ id: 'x', description: '', failed: ['flaky.test.ts: a', 'metrics.test.ts: b'] }, baseline), ['metrics.test.ts: b']);
+    assert.deepEqual(caught({ id: 'y', description: '', failed: ['flaky.test.ts: a'] }, baseline), []);
+});
+
+test('a test failing under several bugs is reported as repeated', () => {
+    const baseline = { id: 'baseline', description: '', failed: [] };
+    const outcomes = [
+        { id: 'x', description: '', failed: ['export.test.ts: e', 'metrics.test.ts: b'] },
+        { id: 'y', description: '', failed: ['export.test.ts: e'] },
+        { id: 'z', description: '', failed: ['tracking.test.ts: c'] }
+    ];
+    assert.deepEqual([...repeatedFailures(outcomes, baseline)], [['export.test.ts: e', 2]]);
 });
 
 test('every listed bug plants into the source it names', { skip: process.env.EE_SOURCE ? false : 'needs EE_SOURCE' }, () => {

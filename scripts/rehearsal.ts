@@ -27,7 +27,7 @@ export interface Bug {
 export interface Outcome {
     id: string;
     description: string;
-    /** scenario files that failed */
+    /** tests that failed, as `file: test name` */
     failed: string[];
     /** the run itself could not complete (a timeout, the copy not starting) */
     error?: string | undefined;
@@ -42,21 +42,36 @@ export function plant(source: string, bug: Bug): string {
     return source.replace(bug.find, bug.replace);
 }
 
-/** Which scenario files a run reported failing, from node --test's spec output */
-export function failedFiles(output: string): string[] {
-    const files = new Set<string>();
-    for (const match of output.matchAll(/test at (scenarios[\\/][\w.-]+\.test\.ts)/g)) {
-        files.add(match[1].replace(/\\/g, '/'));
+/**
+ * The tests a run reported failing, from node --test's spec output, as `file: test name`. Counted per test, not per
+ * file: a file holds unrelated tests, and one of them failing for its own reasons would credit every bug with a catch.
+ */
+export function failedTests(output: string): string[] {
+    const tests = new Set<string>();
+    for (const match of output.matchAll(/test at scenarios[\\/]([\w.-]+\.test\.ts):\d+:\d+\r?\n✖ (.+?)(?: \([\d.]+m?s\))?\r?$/gm)) {
+        tests.add(`${match[1]}: ${match[2]}`);
     }
-    for (const match of output.matchAll(/✖ (scenarios[\\/][\w.-]+\.test\.ts)/g)) {
-        files.add(match[1].replace(/\\/g, '/'));
+    // a file that failed outside any test (a hook, a crash) is listed under its own name
+    for (const match of output.matchAll(/^✖ scenarios[\\/]([\w.-]+\.test\.ts)/gm)) {
+        tests.add(match[1]);
     }
-    return [...files].sort();
+    return [...tests].sort();
 }
 
-/** Bugs caught: some scenario failed that the unmodified copy passed */
+/** Bugs caught: some test failed that the unmodified copy passed */
 export function caught(outcome: Outcome, baseline: Outcome): string[] {
-    return outcome.failed.filter(file => !baseline.failed.includes(file));
+    return outcome.failed.filter(test => !baseline.failed.includes(test));
+}
+
+/** Tests that failed under more than one bug: suspect, since an unrelated failure that repeats is more likely noise */
+export function repeatedFailures(outcomes: Outcome[], baseline: Outcome): Map<string, number> {
+    const counts = new Map<string, number>();
+    for (const outcome of outcomes) {
+        for (const test of caught(outcome, baseline)) {
+            counts.set(test, (counts.get(test) || 0) + 1);
+        }
+    }
+    return new Map([...counts].filter(([, count]) => count > 1));
 }
 
 function copyOf(source: string, bug: Bug | null): string {
@@ -135,7 +150,7 @@ async function main(): Promise<void> {
         console.log(`${new Date().toISOString()} ${id} started on database ${db}`);
         const { output, error } = await run(copy, db, id);
         writeFileSync(join(ROOT, 'rehearsal', `${id}.log`), output);
-        results.set(id, { id, description: bug ? bug.description : 'no bug planted', failed: failedFiles(output), error });
+        results.set(id, { id, description: bug ? bug.description : 'no bug planted', failed: failedTests(output), error });
     };
     const jobs = bugs.map((bug, i) => ({ bug, db: i + 2 }));
     let next = 0;
@@ -170,15 +185,24 @@ async function main(): Promise<void> {
         '| Bug | Caught by |',
         '| --- | --- |'
     ];
+    const repeated = repeatedFailures(
+        bugs.map(bug => results.get(bug.id)!),
+        baseline
+    );
     let missed = 0;
     for (const bug of bugs) {
         const outcome = results.get(bug.id)!;
         const by = caught(outcome, baseline);
-        if (!by.length) {
+        // a catch counts only through a test that failed under this bug alone
+        const own = by.filter(test => !repeated.has(test));
+        if (!own.length) {
             missed++;
         }
+        const listed = by.map(test =>
+            repeated.has(test) ? `\`${test}\` (also failed under ${repeated.get(test)! - 1} other bugs, not counted)` : `\`${test}\``
+        );
         lines.push(
-            `| ${bug.description} (\`${bug.id}\`) | ${by.length ? by.map(file => `\`${file.replace('scenarios/', '')}\``).join(', ') : `**missed**${outcome.error ? ` (${outcome.error})` : ''}`} |`
+            `| ${bug.description} (\`${bug.id}\`) | ${own.length ? '' : `**missed**${outcome.error ? ` (${outcome.error})` : ''}${listed.length ? '; ' : ''}`}${listed.join('<br>')} |`
         );
     }
     lines.push('', `${bugs.length - missed} of ${bugs.length} caught.`, '');
