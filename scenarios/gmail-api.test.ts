@@ -55,13 +55,13 @@ let webhooks: WebhookReceiver;
 let instance: Instance;
 
 /** The authorization code flow of a confidential client, the way EmailEngine's own consent redirect would run it */
-async function refreshTokenFor(user: string): Promise<string> {
+async function refreshTokenFor(user: string, scope = `openid email offline_access ${GMAIL_SCOPE}`): Promise<string> {
     const authorize = new URL('/o/oauth2/v2/auth', imapkit.oauthUrl!);
     authorize.search = new URLSearchParams({
         response_type: 'code',
         client_id: CLIENT_ID,
         redirect_uri: REDIRECT,
-        scope: `openid email offline_access ${GMAIL_SCOPE}`,
+        scope,
         access_type: 'offline',
         login_hint: user
     }).toString();
@@ -83,7 +83,7 @@ before(async () => {
         return;
     }
     imapkit = await startImapKit({
-        users: 2,
+        users: 3,
         userPattern: 'user{n}@example.com',
         options: {
             storage: GMAIL_STORAGE,
@@ -155,6 +155,52 @@ test('a message one Gmail account sends is found by the other through the histor
     const found = await webhooks.waitFor('messageNew', 'gmail-api', hook => hook.data?.subject?.trim() === 'Polling proof', 60000);
     assert.ok(sent.data.messageId);
     assert.equal(found.data.subject.trim(), 'Polling proof');
+});
+
+test('an account whose app only asks to send is send-only, and its submissions go out', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's sendonly integration test: gmail.send instead of gmail.modify
+    const app = await instance.api('POST', '/v1/oauth2', {
+        provider: 'gmail',
+        name: 'Gmail send-only',
+        baseScopes: 'api',
+        clientId: CLIENT_ID,
+        clientSecret: CLIENT_SECRET,
+        extraScopes: ['gmail.send'],
+        skipScopes: ['gmail.modify'],
+        redirectUrl: REDIRECT
+    });
+    assert.equal(app.status, 200, JSON.stringify(app.body));
+    const { user } = imapkit.user(3);
+    const refreshToken = await refreshTokenFor(user, 'openid email offline_access https://www.googleapis.com/auth/gmail.send');
+    const added = await instance.api('POST', '/v1/account', {
+        account: 'gmail-sendonly',
+        name: 'Send only',
+        email: user,
+        oauth2: { provider: (app.body as { id: string }).id, auth: { user }, refreshToken }
+    });
+    assert.equal(added.status, 200, JSON.stringify(added.body));
+    assert.equal((added.body as { state: string }).state, 'new');
+
+    const deadline = Date.now() + 90000;
+    let data: { state: string; sendOnly?: boolean } = { state: 'new' };
+    while (data.state !== 'connected') {
+        assert.ok(!['authenticationError', 'connectError'].includes(data.state), `the account reached ${data.state}`);
+        assert.ok(Date.now() < deadline, 'the send-only account connects');
+        await new Promise(resolve => setTimeout(resolve, 500));
+        data = (await instance.api('GET', '/v1/account/gmail-sendonly')).body as typeof data;
+    }
+    assert.equal(data.sendOnly, true, 'detected as send-only');
+
+    const messageId = `<sendonly-${Date.now()}@example.com>`;
+    const queued = await instance.api('POST', '/v1/account/gmail-sendonly/submit', {
+        to: [{ name: 'Recipient', address: imapkit.user(1).user }],
+        subject: 'Send-only proof',
+        text: 'Sent from a send-only account',
+        messageId
+    });
+    assert.equal(queued.status, 200, JSON.stringify(queued.body));
+    assert.ok((queued.body as { messageId: string }).messageId);
+    await webhooks.waitFor('messageSent', 'gmail-sendonly', hook => hook.data?.originalMessageId === messageId, 60000);
 });
 
 test('nothing left the machine', { skip }, () => {
