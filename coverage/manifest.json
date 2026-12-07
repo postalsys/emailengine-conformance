@@ -1465,7 +1465,10 @@
         },
         "route:GET /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
             "status": "covered",
-            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
+            "scenarios": [
+                "webhook-route-conditions: every route delivers exactly the messages its filter selects",
+                "webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"
+            ]
         },
         "route:GET /v1/webhooks/failed": {
             "status": "planned",
@@ -2016,7 +2019,10 @@
         },
         "route:POST /v1/webhookRoutes": {
             "status": "covered",
-            "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
+            "scenarios": [
+                "webhook-route-conditions: every route delivers exactly the messages its filter selects",
+                "webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"
+            ]
         },
         "route:POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
             "status": "planned",
@@ -2296,8 +2302,8 @@
             "phase": 5
         },
         "setting:notifyHeaders": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-route-conditions: every route delivers exactly the messages its filter selects"]
         },
         "setting:notifyText": {
             "status": "planned",
@@ -2522,7 +2528,10 @@
         },
         "setting:webhooksEnabled": {
             "status": "covered",
-            "scenarios": ["imap-sync: a message delivered on the server is announced and can be read"]
+            "scenarios": [
+                "imap-sync: a message delivered on the server is announced and can be read",
+                "webhook-route-conditions: every route delivers exactly the messages its filter selects"
+            ]
         },
         "setting:webhooksRetryDelay": {
             "status": "planned",
