@@ -153,14 +153,14 @@ test('a scheduled message is listed under Delayed, sent now, offered for retry a
     const listed = bodyRows(page).filter({ hasText: subject });
     assert.match((await listed.textContent()) || '', /Unreachable/);
     const rowMenu = await openMenu(listed, 'Entry actions');
-    await rowMenu.getByRole('button', { name: 'Retry' }).waitFor();
+    await rowMenu.getByRole('menuitem', { name: 'Retry' }).waitFor();
     // Open is an item of the same menu
-    await rowMenu.getByRole('link', { name: 'Open', exact: true }).click();
+    await rowMenu.getByRole('menuitem', { name: 'Open', exact: true }).click();
     await page.waitForURL(new RegExp(`/admin/queues/submit/jobs/${queueId}$`));
     await page.getByRole('button', { name: 'Retry' }).waitFor();
 
     const entryMenu = await openMenu(page, 'More entry actions');
-    await entryMenu.getByRole('button', { name: 'Remove from queue' }).click();
+    await entryMenu.getByRole('menuitem', { name: 'Remove from queue' }).click();
     const dialog = page.getByRole('dialog').filter({ hasText: subject });
     await dialog.waitFor();
     await dialog.getByRole('button', { name: 'Remove' }).click();
@@ -185,7 +185,7 @@ test('a waiting entry in a paused queue offers only its removal', { skip: licens
         await page.goto('/admin/queues/submit');
         const listed = bodyRows(page).filter({ hasText: subject });
         const rowMenu = await openMenu(listed, 'Entry actions');
-        await rowMenu.getByRole('button', { name: 'Remove' }).click();
+        await rowMenu.getByRole('menuitem', { name: 'Remove' }).click();
         const dialog = page.getByRole('dialog').filter({ hasText: subject });
         await dialog.waitFor();
         await dialog.getByRole('button', { name: 'Remove' }).click();
