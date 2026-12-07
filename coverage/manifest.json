@@ -901,8 +901,8 @@
             "phase": 2
         },
         "route:GET /.well-known/acme-challenge/{token}": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["http-endpoints: the ACME challenge route answers the CA without authentication"]
         },
         "route:GET /.well-known/oauth-authorization-server": {
             "status": "planned",
@@ -1021,8 +1021,8 @@
             "phase": 5
         },
         "route:GET /admin/config/oauth": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["http-endpoints: the OAuth2 apps page lists an app with its client id"]
         },
         "route:GET /admin/config/oauth/app/{app}": {
             "status": "planned",
@@ -1097,8 +1097,8 @@
             "phase": 5
         },
         "route:GET /admin/login": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["http-endpoints: admin forms need the crumb of the page they came from"]
         },
         "route:GET /admin/login/oidc": {
             "status": "planned",
@@ -1245,12 +1245,12 @@
             "phase": 4
         },
         "route:GET /open.gif": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
         },
         "route:GET /redirect": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
         },
         "route:GET /robots.txt": {
             "status": "planned",
@@ -1735,8 +1735,8 @@
             "phase": 5
         },
         "route:POST /admin/login": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["http-endpoints: admin forms need the crumb of the page they came from"]
         },
         "route:POST /admin/login/oidc": {
             "status": "planned",
@@ -1879,8 +1879,8 @@
             "phase": 4
         },
         "route:POST /unsubscribe": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
         },
         "route:POST /unsubscribe/address": {
             "status": "planned",
@@ -1955,8 +1955,8 @@
             "phase": 5
         },
         "route:POST /v1/oauth2": {
-            "status": "planned",
-            "phase": 4
+            "status": "covered",
+            "scenarios": ["http-endpoints: the OAuth2 apps page lists an app with its client id"]
         },
         "route:POST /v1/oauth2/{app}/verify": {
             "status": "planned",
@@ -2385,8 +2385,8 @@
             "phase": 5
         },
         "setting:serviceSecret": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["http-endpoints: tracking and unsubscribe links verify their signature"]
         },
         "setting:serviceUrl": {
             "status": "planned",
