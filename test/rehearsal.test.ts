@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { caught, failedTests, plant, repeatedFailures, type Bug } from '../scripts/rehearsal.ts';
+import { NOISE_AT, caught, failedTests, plant, repeatedFailures, type Bug } from '../scripts/rehearsal.ts';
 
 const bug: Bug = { id: 'x', file: 'f.js', find: "digest('base64url')", replace: "digest('hex')", description: 'd' };
 
@@ -31,14 +31,15 @@ test('a bug counts as caught only by failures the unmodified copy did not have',
     assert.deepEqual(caught({ id: 'y', description: '', failed: ['flaky.test.ts: a'] }, baseline), []);
 });
 
-test('a test failing under several bugs is reported as repeated', () => {
+test('a test failing under NOISE_AT bugs is noise, and one failing under two is not', () => {
     const baseline = { id: 'baseline', description: '', failed: [] };
     const outcomes = [
-        { id: 'x', description: '', failed: ['export.test.ts: e', 'metrics.test.ts: b'] },
-        { id: 'y', description: '', failed: ['export.test.ts: e'] },
-        { id: 'z', description: '', failed: ['tracking.test.ts: c'] }
+        { id: 'x', description: '', failed: ['export.test.ts: e', 'ui.test.ts: passkey'] },
+        { id: 'y', description: '', failed: ['export.test.ts: e', 'ui.test.ts: passkey'] },
+        { id: 'z', description: '', failed: ['export.test.ts: e'] }
     ];
-    assert.deepEqual([...repeatedFailures(outcomes, baseline)], [['export.test.ts: e', 2]]);
+    assert.equal(NOISE_AT, 3);
+    assert.deepEqual([...repeatedFailures(outcomes, baseline)], [['export.test.ts: e', 3]]);
 });
 
 test('every listed bug plants into the source it names', { skip: process.env.EE_SOURCE ? false : 'needs EE_SOURCE' }, () => {

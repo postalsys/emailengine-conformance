@@ -4,6 +4,7 @@
 //
 //   EE_SOURCE=/path/to/emailengine EE_SUT_REDIS=redis://127.0.0.1:6379 EE_CI_LICENSE_TOKEN=... \
 //   node scripts/rehearsal.ts [--parallel 3] [--only id,id]
+//   EE_SOURCE=/path/to/emailengine node scripts/rehearsal.ts --report   (the report again, from the last run's logs)
 //
 // EE_SOURCE is a clone of its own with node_modules installed, not a checkout someone is working in: every copy is a
 // worktree of it, at its HEAD.
@@ -66,7 +67,14 @@ export function caught(outcome: Outcome, baseline: Outcome): string[] {
     return outcome.failed.filter(test => !baseline.failed.includes(test));
 }
 
-/** Tests that failed under more than one bug: suspect, since an unrelated failure that repeats is more likely noise */
+/**
+ * Tests that failed under at least this many bugs are noise rather than catches: a test that fails whatever is planted
+ * (the export download every build deleted from under another) once failed under 5 of 12. Two is not enough to call
+ * it noise, because one bug that breaks rendering everywhere fails a test beside the bug the test exists for.
+ */
+export const NOISE_AT = 3;
+
+/** Tests that failed under NOISE_AT bugs or more, with how many */
 export function repeatedFailures(outcomes: Outcome[], baseline: Outcome): Map<string, number> {
     const counts = new Map<string, number>();
     for (const outcome of outcomes) {
@@ -74,7 +82,7 @@ export function repeatedFailures(outcomes: Outcome[], baseline: Outcome): Map<st
             counts.set(test, (counts.get(test) || 0) + 1);
         }
     }
-    return new Map([...counts].filter(([, count]) => count > 1));
+    return new Map([...counts].filter(([, count]) => count >= NOISE_AT));
 }
 
 function copyOf(source: string, bug: Bug | null): string {
@@ -136,15 +144,26 @@ function run(copy: string, db: number, label: string): Promise<{ output: string;
 
 async function main(): Promise<void> {
     const source = process.env.EE_SOURCE;
-    if (!source || !process.env.EE_SUT_REDIS) {
+    const args = process.argv.slice(2);
+    // a report from stored logs needs the checkout only, for the commit it names
+    if (!source || (!process.env.EE_SUT_REDIS && !args.includes('--report'))) {
         throw new Error('Set EE_SOURCE (an EmailEngine checkout with node_modules) and EE_SUT_REDIS (a Redis server)');
     }
-    const args = process.argv.slice(2);
     const parallel = Number(args[args.indexOf('--parallel') + 1]) || 3;
     const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
     const bugs = (JSON.parse(readFileSync(join(ROOT, 'rehearsal/bugs.json'), 'utf8')) as Bug[]).filter(bug => !only || only.includes(bug.id));
 
+    const sha = execFileSync('git', ['-C', source, 'rev-parse', '--short', 'HEAD']).toString().trim();
     const results = new Map<string, Outcome>();
+    // --report rebuilds the report from the logs of the last run, without running anything
+    if (args.includes('--report')) {
+        for (const id of ['baseline', ...bugs.map(bug => bug.id)]) {
+            const output = readFileSync(join(ROOT, 'rehearsal', `${id}.log`), 'utf8');
+            results.set(id, { id, description: '', failed: failedTests(output) });
+        }
+        writeReport(bugs, results, sha);
+        return;
+    }
     const copies: string[] = [];
     const runJob = async (bug: Bug | null, db: number) => {
         const id = bug ? bug.id : 'baseline';
@@ -167,7 +186,7 @@ async function main(): Promise<void> {
         // the baseline runs alone and first: a setup that cannot even pass the smoke tier would make every bug look caught
         await runJob(null, 1);
         const baseline = results.get('baseline')!;
-        if (baseline.error || baseline.failed.includes('scenarios/smoke.test.ts')) {
+        if (baseline.error || baseline.failed.some(test => test.startsWith('smoke.test.ts'))) {
             throw new Error(`The unmodified copy did not pass the smoke tier (${baseline.error || baseline.failed.join(', ')}); see rehearsal/baseline.log`);
         }
         await Promise.all(Array.from({ length: Math.min(parallel, jobs.length) }, worker));
@@ -177,11 +196,16 @@ async function main(): Promise<void> {
         }
     }
 
+    writeReport(bugs, results, sha);
+}
+
+/** Writes rehearsal/report.md: every bug with the tests that caught it */
+function writeReport(bugs: Bug[], results: Map<string, Outcome>, sha: string): void {
     const baseline = results.get('baseline')!;
     const lines = [
         '# Rehearsal report',
         '',
-        `Recorded ${new Date().toISOString()} against EmailEngine ${execFileSync('git', ['-C', source, 'rev-parse', '--short', 'HEAD']).toString().trim()}.`,
+        `Recorded ${new Date().toISOString()} against EmailEngine ${sha}.`,
         '',
         `Baseline (no bug planted): ${baseline.failed.length ? `failed ${baseline.failed.join(', ')}` : 'every scenario passed'}${baseline.error ? ` (${baseline.error})` : ''}.`,
         '',
@@ -196,14 +220,12 @@ async function main(): Promise<void> {
     for (const bug of bugs) {
         const outcome = results.get(bug.id)!;
         const by = caught(outcome, baseline);
-        // a catch counts only through a test that failed under this bug alone
+        // a catch counts only through a test that is not noise
         const own = by.filter(test => !repeated.has(test));
         if (!own.length) {
             missed++;
         }
-        const listed = by.map(test =>
-            repeated.has(test) ? `\`${test}\` (also failed under ${repeated.get(test)! - 1} other bugs, not counted)` : `\`${test}\``
-        );
+        const listed = by.map(test => (repeated.has(test) ? `\`${test}\` (failed under ${repeated.get(test)} bugs, noise, not counted)` : `\`${test}\``));
         lines.push(
             `| ${bug.description} (\`${bug.id}\`) | ${own.length ? '' : `**missed**${outcome.error ? ` (${outcome.error})` : ''}${listed.length ? '; ' : ''}`}${listed.join('<br>')} |`
         );
