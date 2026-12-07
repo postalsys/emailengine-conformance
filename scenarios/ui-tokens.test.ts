@@ -142,7 +142,13 @@ test('the permission editor stays out of the way until it is switched on', { ski
         assert.equal(await box(action).isChecked(), true, `${action} starts ticked`);
     }
     const reach = await sections();
-    assert.equal(reach.filter(section => section.checked).length, 20, 'every section starts ticked');
+    // the count grows with EmailEngine's sections (calendar and contacts added two), so the rule is checked, not a number
+    assert.ok(reach.length >= 20, `the sections are listed: ${reach.length}`);
+    assert.deepEqual(
+        reach.filter(section => !section.checked).map(section => section.name),
+        [],
+        'every section starts ticked'
+    );
     // the admin group is shown as refused rather than left out
     await page.getByText('never available to a restricted token').waitFor();
     await restrict().uncheck();

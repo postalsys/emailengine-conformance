@@ -25,9 +25,7 @@ const MAX_REPORTED = 40;
 let instance: Instance;
 
 before(async () => {
-    // EmailEngine records its golden with the calendar and contacts routes registered, which a build serves only with
-    // the switch on (off by default); a build that does not know the variable ignores it
-    instance = await startInstance({ env: { EENGINE_CALENDAR_CONTACTS_ENABLED: 'true' } });
+    instance = await startInstance();
 });
 
 after(async () => {
