@@ -1,0 +1,43 @@
+# The provider contract against the real Gmail API and Microsoft Graph: the same read-only checks the emulators pass on
+# every run (scenarios/provider-contract.test.ts), so a change on Google's or Microsoft's side shows up here before the
+# emulators drift from it. Weekly and on demand; never on a pull request, so the credentials are only ever available to
+# code already on the default branch.
+name: Live provider contract
+
+on:
+    schedule:
+        - cron: '17 6 * * 1'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: live-provider-contract
+    cancel-in-progress: false
+
+jobs:
+    contract:
+        name: Provider contract (live)
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - name: Use Node.js 24
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - name: Run the contract against the real APIs
+              run: node --test --disable-warning=ExperimentalWarning scenarios/provider-contract.test.ts
+              env:
+                  CONTRACT_TARGET: live
+                  GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+                  GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+                  GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+                  GMAIL_ACCOUNT_EMAIL: ${{ secrets.GMAIL_ACCOUNT_EMAIL }}
+                  OUTLOOK_CLIENT_ID: ${{ secrets.OUTLOOK_CLIENT_ID }}
+                  OUTLOOK_CLIENT_SECRET: ${{ secrets.OUTLOOK_CLIENT_SECRET }}
+                  OUTLOOK_TENANT_ID: ${{ secrets.OUTLOOK_TENANT_ID }}
+                  OUTLOOK_ACCOUNT_EMAIL: ${{ secrets.OUTLOOK_ACCOUNT_EMAIL }}

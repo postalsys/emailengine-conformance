@@ -1,0 +1,248 @@
+// The provider contract: read-only checks of the Gmail API and Microsoft Graph mail responses EmailEngine depends on,
+// run against ImapKit's emulators on every run and against the real APIs in the scheduled live workflow
+// (.github/workflows/live.yml, CONTRACT_TARGET=live). The same assertions on both sides are what keep the emulators
+// honest: when Google or Microsoft change a shape EmailEngine reads, the live run fails while the emulated scenarios still
+// pass, and the emulator is fixed to match.
+//
+// Live needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and GMAIL_ACCOUNT_EMAIL (a user account with
+// at least one message), and OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET, OUTLOOK_TENANT_ID and OUTLOOK_ACCOUNT_EMAIL (an
+// app with Mail.Read application permission). Nothing is changed in either mailbox. No EmailEngine build is needed.
+
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
+
+const LIVE = process.env.CONTRACT_TARGET === 'live';
+const LIVE_GMAIL = ['GMAIL_CLIENT_ID', 'GMAIL_CLIENT_SECRET', 'GMAIL_REFRESH_TOKEN', 'GMAIL_ACCOUNT_EMAIL'];
+const LIVE_OUTLOOK = ['OUTLOOK_CLIENT_ID', 'OUTLOOK_CLIENT_SECRET', 'OUTLOOK_TENANT_ID', 'OUTLOOK_ACCOUNT_EMAIL'];
+const missing = (names: string[]) => names.filter(name => !process.env[name]);
+const skipGmail = LIVE && missing(LIVE_GMAIL).length ? `live Gmail needs ${missing(LIVE_GMAIL).join(', ')}` : false;
+const skipOutlook = LIVE && missing(LIVE_OUTLOOK).length ? `live Graph needs ${missing(LIVE_OUTLOOK).join(', ')}` : false;
+
+const CLIENT_ID = 'emailengine-conformance';
+const CLIENT_SECRET = 'conformance-secret';
+const REDIRECT = 'http://127.0.0.1:3000/oauth';
+const USER = 'user1@example.com';
+
+// response bodies, read member by member
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Json = any;
+
+interface Target {
+    gmailBase: string;
+    gmailToken: string;
+    graphBase: string;
+    graphToken: string;
+    graphUser: string;
+}
+
+let imapkit: ImapKit | undefined;
+let target: Target;
+
+async function form(url: string | URL, fields: Record<string, string>): Promise<Json> {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields) });
+    const body = await res.json();
+    assert.equal(res.status, 200, JSON.stringify(body));
+    return body;
+}
+
+/** An access token through the emulator's authorization code flow */
+async function emulatorToken(authorizePath: string, tokenPath: string, scope: string): Promise<string> {
+    const authorize = new URL(authorizePath, imapkit!.oauthUrl!);
+    authorize.search = new URLSearchParams({ response_type: 'code', client_id: CLIENT_ID, redirect_uri: REDIRECT, scope, login_hint: USER }).toString();
+    const consent = await fetch(authorize, { redirect: 'manual' });
+    const code = new URL(consent.headers.get('location') || 'http://invalid/').searchParams.get('code') || '';
+    assert.ok(code, `no authorization code: ${consent.status}`);
+    return (
+        await form(new URL(tokenPath, imapkit!.oauthUrl!), {
+            grant_type: 'authorization_code',
+            code,
+            redirect_uri: REDIRECT,
+            client_id: CLIENT_ID,
+            client_secret: CLIENT_SECRET
+        })
+    ).access_token;
+}
+
+before(async () => {
+    if (LIVE) {
+        target = {
+            gmailBase: 'https://gmail.googleapis.com/gmail/v1/users/me/',
+            gmailToken: skipGmail
+                ? ''
+                : (
+                      await form('https://oauth2.googleapis.com/token', {
+                          grant_type: 'refresh_token',
+                          refresh_token: process.env.GMAIL_REFRESH_TOKEN!,
+                          client_id: process.env.GMAIL_CLIENT_ID!,
+                          client_secret: process.env.GMAIL_CLIENT_SECRET!
+                      })
+                  ).access_token,
+            graphBase: 'https://graph.microsoft.com/v1.0/',
+            graphToken: skipOutlook
+                ? ''
+                : (
+                      await form(`https://login.microsoftonline.com/${process.env.OUTLOOK_TENANT_ID}/oauth2/v2.0/token`, {
+                          grant_type: 'client_credentials',
+                          client_id: process.env.OUTLOOK_CLIENT_ID!,
+                          client_secret: process.env.OUTLOOK_CLIENT_SECRET!,
+                          scope: 'https://graph.microsoft.com/.default'
+                      })
+                  ).access_token,
+            graphUser: process.env.OUTLOOK_ACCOUNT_EMAIL || ''
+        };
+        return;
+    }
+    imapkit = await startImapKit({
+        users: 1,
+        userPattern: 'user{n}@example.com',
+        options: {
+            storage: {
+                INBOX: {},
+                '': {
+                    folders: {
+                        '[Gmail]': {
+                            flags: ['\\Noselect'],
+                            folders: {
+                                'All Mail': { 'special-use': '\\All' },
+                                Sent: { 'special-use': '\\Sent' },
+                                Drafts: { 'special-use': '\\Drafts' },
+                                Trash: { 'special-use': '\\Trash' },
+                                Spam: { 'special-use': '\\Junk' }
+                            }
+                        }
+                    }
+                }
+            },
+            oauth: { google: true, microsoft: true, consent: 'approve', clients: { [CLIENT_ID]: { secret: CLIENT_SECRET, redirectUris: [REDIRECT] } } }
+        }
+    });
+    await imapkit.deliver(
+        USER,
+        'INBOX',
+        `From: sender@example.com\r\nTo: ${USER}\r\nSubject: Contract\r\nDate: Mon, 7 Dec 2026 09:00:00 +0000\r\n\r\nHello\r\n`
+    );
+    target = {
+        gmailBase: new URL('/gmail/v1/users/me/', imapkit.oauthUrl!).toString(),
+        gmailToken: await emulatorToken('/o/oauth2/v2/auth', '/token', 'openid email https://www.googleapis.com/auth/gmail.readonly'),
+        graphBase: new URL('/v1.0/', imapkit.oauthUrl!).toString(),
+        graphToken: await emulatorToken('/common/oauth2/v2.0/authorize', '/common/oauth2/v2.0/token', 'openid https://graph.microsoft.com/Mail.Read'),
+        graphUser: USER
+    };
+});
+
+after(async () => {
+    await imapkit?.stop();
+});
+
+async function get(base: string, token: string, path: string): Promise<{ status: number; body: Json }> {
+    const res = await fetch(new URL(path, base), { headers: { Authorization: `Bearer ${token}` } });
+    const text = await res.text();
+    return { status: res.status, body: text ? JSON.parse(text) : null };
+}
+const gmail = (path: string) => get(target.gmailBase, target.gmailToken, path);
+const graph = (path: string) => get(target.graphBase, target.graphToken, `users/${encodeURIComponent(target.graphUser)}/${path}`);
+
+test('Gmail: the profile carries the address, the counters and a history id', { skip: skipGmail }, async () => {
+    const { status, body } = await gmail('profile');
+    assert.equal(status, 200);
+    assert.match(body.emailAddress, /@/);
+    assert.equal(typeof body.messagesTotal, 'number');
+    assert.equal(typeof body.threadsTotal, 'number');
+    assert.match(body.historyId, /^\d+$/, 'historyId is a string of digits');
+});
+
+test('Gmail: labels list the system labels EmailEngine maps to folders', { skip: skipGmail }, async () => {
+    const { status, body } = await gmail('labels');
+    assert.equal(status, 200);
+    const system = new Map((body.labels as Json[]).filter(label => label.type === 'system').map(label => [label.id, label]));
+    for (const id of ['INBOX', 'SENT', 'DRAFT', 'TRASH', 'SPAM', 'UNREAD', 'STARRED']) {
+        assert.ok(system.has(id), `system label ${id}`);
+    }
+    assert.equal(system.get('INBOX').name, 'INBOX');
+});
+
+test('Gmail: a message list and a message in metadata format have the members EmailEngine reads', { skip: skipGmail }, async () => {
+    const listed = await gmail('messages?maxResults=1');
+    assert.equal(listed.status, 200);
+    assert.equal(typeof listed.body.resultSizeEstimate, 'number');
+    assert.ok(Array.isArray(listed.body.messages) && listed.body.messages.length === 1, 'the account has a message');
+    const { id, threadId } = listed.body.messages[0];
+    assert.ok(id && threadId);
+
+    const message = await gmail(`messages/${id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From`);
+    assert.equal(message.status, 200);
+    assert.equal(message.body.id, id);
+    assert.equal(message.body.threadId, threadId);
+    assert.ok(Array.isArray(message.body.labelIds));
+    assert.match(message.body.internalDate, /^\d+$/, 'internalDate is milliseconds as a string');
+    assert.match(message.body.historyId, /^\d+$/);
+    assert.equal(typeof message.body.sizeEstimate, 'number');
+    assert.ok(Array.isArray(message.body.payload.headers));
+    for (const header of message.body.payload.headers) {
+        assert.equal(typeof header.name, 'string');
+        assert.equal(typeof header.value, 'string');
+    }
+});
+
+test('Gmail: history from the current id is empty but carries the id, and an unknown message is a 404 error object', { skip: skipGmail }, async () => {
+    const historyId = (await gmail('profile')).body.historyId;
+    const history = await gmail(`history?startHistoryId=${historyId}`);
+    assert.equal(history.status, 200);
+    assert.match(history.body.historyId, /^\d+$/);
+    assert.ok(!history.body.history || Array.isArray(history.body.history));
+
+    const missingMessage = await gmail('messages/0000000000000000');
+    assert.ok([400, 404].includes(missingMessage.status), `status ${missingMessage.status}`);
+    assert.equal(missingMessage.body.error.code, missingMessage.status);
+    assert.equal(typeof missingMessage.body.error.message, 'string');
+});
+
+test('Graph: mail folders carry ids, names and counts, and the well-known inbox resolves', { skip: skipOutlook }, async () => {
+    const folders = await graph('mailFolders?$top=50');
+    assert.equal(folders.status, 200, JSON.stringify(folders.body));
+    assert.ok(Array.isArray(folders.body.value) && folders.body.value.length > 0);
+    for (const folder of folders.body.value) {
+        assert.equal(typeof folder.id, 'string');
+        assert.equal(typeof folder.displayName, 'string');
+        assert.equal(typeof folder.totalItemCount, 'number');
+        assert.equal(typeof folder.unreadItemCount, 'number');
+    }
+    const inbox = await graph('mailFolders/inbox');
+    assert.equal(inbox.status, 200);
+    assert.ok(
+        folders.body.value.some((folder: Json) => folder.id === inbox.body.id),
+        'the inbox is among the folders'
+    );
+});
+
+test('Graph: messages honour $select, $top and a receivedDateTime filter', { skip: skipOutlook }, async () => {
+    const since = new Date(Date.now() - 10 * 365 * 24 * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
+    const listed = await graph(
+        `mailFolders/inbox/messages?$top=1&$select=id,subject,receivedDateTime,isRead,parentFolderId&$filter=${encodeURIComponent(`receivedDateTime ge ${since}`)}`
+    );
+    assert.equal(listed.status, 200, JSON.stringify(listed.body));
+    assert.ok(Array.isArray(listed.body.value) && listed.body.value.length === 1, 'the inbox has a message');
+    const message = listed.body.value[0];
+    assert.deepEqual(
+        Object.keys(message)
+            .filter(key => !key.startsWith('@odata'))
+            .sort(),
+        ['id', 'isRead', 'parentFolderId', 'receivedDateTime', 'subject']
+    );
+    assert.match(message.receivedDateTime, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, 'whole seconds, UTC');
+});
+
+test('Graph: the folder hierarchy delta EmailEngine follows answers a link, and an unknown message is an error object', { skip: skipOutlook }, async () => {
+    // the folder tracking of EmailEngine's Graph client (outlookMailFoldersDeltaUrl)
+    const delta = await graph('mailFolders/delta');
+    assert.equal(delta.status, 200, JSON.stringify(delta.body));
+    assert.ok(Array.isArray(delta.body.value));
+    assert.ok(delta.body['@odata.deltaLink'] || delta.body['@odata.nextLink'], 'a delta or next link');
+
+    const missingMessage = await graph('messages/AAMkAGI2THVSAAA%3D');
+    assert.ok(missingMessage.status >= 400 && missingMessage.status < 500, `status ${missingMessage.status}`);
+    assert.equal(typeof missingMessage.body.error.code, 'string');
+    assert.equal(typeof missingMessage.body.error.message, 'string');
+});
