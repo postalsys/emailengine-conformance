@@ -1,0 +1,548 @@
+{
+    "POST /v1/account": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "account", "name"]
+    },
+    "DELETE /v1/account/{account}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/attachment/{attachment}": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/export": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "endDate", "startDate"]
+    },
+    "DELETE /v1/account/{account}/export/{exportId}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["exportId"]
+    },
+    "GET /v1/account/{account}/export/{exportId}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["exportId"]
+    },
+    "GET /v1/account/{account}/export/{exportId}/download": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["exportId"]
+    },
+    "GET /v1/account/{account}/exports": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}/flush": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/account/{account}/mailbox": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "path"]
+    },
+    "POST /v1/account/{account}/mailbox": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "path"]
+    },
+    "PUT /v1/account/{account}/mailbox": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["", "__conformance_unknown__", "path"]
+    },
+    "GET /v1/account/{account}/mailboxes": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/account/{account}/message": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "path"]
+    },
+    "DELETE /v1/account/{account}/message/{message}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/message/{message}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}/message/{message}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}/message/{message}/move": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "path"]
+    },
+    "GET /v1/account/{account}/message/{message}/source": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/message/{message}/submit": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/messages": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "path"]
+    },
+    "PUT /v1/account/{account}/messages": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["path"]
+    },
+    "PUT /v1/account/{account}/messages/delete": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["path"]
+    },
+    "PUT /v1/account/{account}/messages/move": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["path"]
+    },
+    "GET /v1/account/{account}/oauth-token": {
+        "status": 403
+    },
+    "GET /v1/account/{account}/outbox": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/account/{account}/outbox/{queueId}": {
+        "status": 200
+    },
+    "GET /v1/account/{account}/outbox/{queueId}": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/outbox/{queueId}/promote": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/outbox/{queueId}/retry": {
+        "status": 404
+    },
+    "PUT /v1/account/{account}/reconnect": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}/resume": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/search": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["path"]
+    },
+    "GET /v1/account/{account}/server-signatures": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/account/{account}/submit": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/account/{account}/sync": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/text/{text}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/thread/{thread}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/account/{account}/webhooks/failed": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/account/{account}/webhooks/failed/{delivery}": {
+        "status": 404
+    },
+    "POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
+        "status": 404
+    },
+    "GET /v1/accounts": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/authentication/form": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "redirectUrl"]
+    },
+    "GET /v1/autoconfig": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "email"]
+    },
+    "POST /v1/autoconfig": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "email"]
+    },
+    "DELETE /v1/blocklist/{listId}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "recipient"]
+    },
+    "GET /v1/blocklist/{listId}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/blocklist/{listId}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "account", "recipient"]
+    },
+    "GET /v1/blocklists": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/blocklists/{listId}": {
+        "status": 404
+    },
+    "GET /v1/changes": {
+        "status": 200
+    },
+    "POST /v1/delivery-test/account/{account}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/delivery-test/check/{deliveryTest}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["deliveryTest"]
+    },
+    "POST /v1/gateway": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "gateway", "host", "name", "port"]
+    },
+    "DELETE /v1/gateway/{gateway}": {
+        "status": 404
+    },
+    "GET /v1/gateway/{gateway}": {
+        "status": 404
+    },
+    "POST /v1/gateway/{gateway}/verify": {
+        "status": 404
+    },
+    "PUT /v1/gateway/edit/{gateway}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/gateways": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/license": {
+        "status": 200
+    },
+    "POST /v1/license": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "license"]
+    },
+    "DELETE /v1/logs/{account}": {
+        "status": 404
+    },
+    "GET /v1/logs/{account}": {
+        "status": 404
+    },
+    "GET /v1/oauth2": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/oauth2": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "name", "provider"]
+    },
+    "DELETE /v1/oauth2/{app}": {
+        "status": 200
+    },
+    "GET /v1/oauth2/{app}": {
+        "status": 404
+    },
+    "PUT /v1/oauth2/{app}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/oauth2/{app}/verify": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/outbox": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/outbox/{queueId}": {
+        "status": 200
+    },
+    "GET /v1/outbox/{queueId}": {
+        "status": 404
+    },
+    "POST /v1/outbox/{queueId}/promote": {
+        "status": 404
+    },
+    "POST /v1/outbox/{queueId}/retry": {
+        "status": 404
+    },
+    "GET /v1/pubsub/status": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/settings": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/settings": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/settings/queue/{queue}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["queue"]
+    },
+    "PUT /v1/settings/queue/{queue}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["queue"]
+    },
+    "GET /v1/stats": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/templates": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/templates/account/{account}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/templates/template": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "account", "content", "name"]
+    },
+    "DELETE /v1/templates/template/{template}": {
+        "status": 404
+    },
+    "GET /v1/templates/template/{template}": {
+        "status": 404
+    },
+    "PUT /v1/templates/template/{template}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/token": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "description", "permissions", "scopes"]
+    },
+    "DELETE /v1/token/{token}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["token"]
+    },
+    "GET /v1/tokens": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/tokens": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "description", "permissions", "scopes"]
+    },
+    "DELETE /v1/tokens/{token}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["token"]
+    },
+    "GET /v1/tokens/{token}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["token"]
+    },
+    "GET /v1/tokens/{token}/log": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["token"]
+    },
+    "GET /v1/tokens/account/{account}": {
+        "status": 200
+    },
+    "POST /v1/verifyAccount": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "GET /v1/webhookRoutes": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/webhookRoutes": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["", "__conformance_unknown__", "name", "targetUrl"]
+    },
+    "DELETE /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+        "status": 404
+    },
+    "GET /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+        "status": 404
+    },
+    "PUT /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
+        "status": 404
+    },
+    "GET /v1/webhooks/failed": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "DELETE /v1/webhooks/failed/{delivery}": {
+        "status": 404
+    },
+    "POST /v1/webhooks/failed/{delivery}/retry": {
+        "status": 404
+    },
+    "POST /v1/webhooks/test": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    }
+}

@@ -104,7 +104,7 @@
         "area:openapi-and-validation": {
             "status": "planned",
             "phase": 5,
-            "note": "/swagger.json matches EmailEngine's golden (scenarios/openapi.test.ts); still open: the error body of every route on invalid input"
+            "note": "/swagger.json matches EmailEngine's golden (scenarios/openapi.test.ts) and every /v1 route answers an unknown member as goldens/validation-errors.json records (scenarios/validation-errors.test.ts, DELETE /v1/license not probed); still open: per-field validation of the real payloads"
         },
         "area:operations": {
             "status": "planned",
