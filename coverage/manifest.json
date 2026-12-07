@@ -723,7 +723,10 @@
         },
         "event:authenticationSuccess": {
             "status": "covered",
-            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
+            "scenarios": [
+                "imap-errors: a login that can not sync announces itself once, not once per reconnect",
+                "imap-sync: the account connects and lists the mailboxes of the server"
+            ]
         },
         "event:connectError": {
             "status": "covered",
@@ -1271,7 +1274,10 @@
         },
         "route:GET /v1/account/{account}": {
             "status": "covered",
-            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
+            "scenarios": [
+                "imap-errors: a rejected LIST leaves connectError with the server text as the response",
+                "imap-sync: the account connects and lists the mailboxes of the server"
+            ]
         },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
             "status": "planned",
@@ -1291,7 +1297,10 @@
         },
         "route:GET /v1/account/{account}/mailboxes": {
             "status": "covered",
-            "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
+            "scenarios": [
+                "imap-errors: a phantom folder that refuses SELECT is skipped, the rest syncs, and nothing loops",
+                "imap-sync: the account connects and lists the mailboxes of the server"
+            ]
         },
         "route:GET /v1/account/{account}/message/{message}": {
             "status": "covered",
