@@ -33,6 +33,17 @@ export async function dialogOpened(dialog: Locator, timeout = 10000): Promise<vo
     await dialog.page().waitForFunction(el => !el.classList.contains('overlay') || el.classList.contains('opened'), await dialog.elementHandle(), { timeout });
 }
 
+/** Waits until an element's attribute holds a value: the admin scripts update state attributes a frame after what drives them */
+export async function attributeBecomes(locator: Locator, name: string, value: string, timeout = 5000): Promise<void> {
+    await locator
+        .page()
+        .waitForFunction(
+            ([el, attr, want]) => (el as { getAttribute(name: string): string | null }).getAttribute(attr as string) === want,
+            [await locator.elementHandle({ timeout }), name, value] as const,
+            { timeout }
+        );
+}
+
 export async function adminLogin(page: Page, password: string): Promise<void> {
     await page.goto('/admin/login');
     await page.getByRole('textbox', { name: 'Username' }).fill('admin');

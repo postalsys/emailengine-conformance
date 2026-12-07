@@ -15,7 +15,7 @@ import type { Locator, Page } from 'playwright';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
-import { adminLogin, dialogOpened, openAdminBrowser, type AdminBrowser } from '../src/fixtures/browser.ts';
+import { adminLogin, attributeBecomes, dialogOpened, openAdminBrowser, type AdminBrowser } from '../src/fixtures/browser.ts';
 import { waitUntil } from '../src/fixtures/poll.ts';
 
 const licensed = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN): a Try it request has to succeed';
@@ -182,8 +182,9 @@ test('on a phone the group navigation is a disclosure that never strands the wid
     await toggle.waitFor({ state: 'hidden' });
     await opsOf('message').waitFor();
     assert.equal(await opsOf('account').isVisible(), false);
-    assert.equal(await groupRow('Message').getAttribute('aria-expanded'), 'true');
-    assert.equal(await groupRow('Account').getAttribute('aria-expanded'), 'false');
+    // the rows' state follows the resize a frame later than the column, so wait for it rather than read it once
+    await attributeBecomes(groupRow('Message'), 'aria-expanded', 'true');
+    await attributeBecomes(groupRow('Account'), 'aria-expanded', 'false');
     // where the column is always shown a group row is a plain link again
     await groupRow('Account').click();
     await page.waitForURL(/\/admin\/reference\/account$/);
