@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
+import { waitUntil } from '../src/fixtures/poll.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
 
@@ -155,6 +156,13 @@ test('a Gmail API account with a Pub/Sub app announces a delivered message from 
     });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     await webhooks.waitFor('accountInitialized', 'gmail-pubsub', undefined, 90000);
+    // the account can be initialized before its Gmail watch is set up, and a message delivered before then publishes no
+    // notification (polling would find it ten minutes later), so the delivery waits for the watch to be armed
+    await waitUntil(
+        async () => ((await instance.api('GET', '/v1/account/gmail-pubsub')).body as { gmailWatch?: { state?: string } }).gmailWatch?.state === 'active',
+        'the Gmail watch is armed',
+        60000
+    );
 
     await imapkit.deliver(user, 'INBOX', 'From: sender@example.com\r\nTo: user1@example.com\r\nSubject: Through the Gmail API\r\n\r\nHello over REST\r\n');
     // the Pub/Sub path: polling would take ten minutes
