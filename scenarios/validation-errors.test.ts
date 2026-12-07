@@ -52,9 +52,11 @@ after(async () => {
 
 async function probe(route: Route): Promise<Answer> {
     const path = route.path.replace(/\{[^}]+\}/g, STAND_IN);
-    const withBody = ['POST', 'PUT', 'PATCH'].includes(route.method);
+    // a route that takes any method (the unknown-path catch-all) is probed with GET
+    const method = route.method === '*' ? 'GET' : route.method;
+    const withBody = ['POST', 'PUT', 'PATCH'].includes(method);
     const res = await fetch(`${instance.baseUrl}${path}${withBody ? '' : `?${UNKNOWN}=1`}`, {
-        method: route.method,
+        method,
         headers: { Authorization: `Bearer ${instance.token}`, ...(withBody ? { 'Content-Type': 'application/json' } : {}) },
         ...(withBody ? { body: JSON.stringify({ [UNKNOWN]: 1 }) } : {}),
         signal: AbortSignal.timeout(10000)

@@ -838,6 +838,10 @@
             "status": "covered",
             "scenarios": ["tracking: an opened and clicked tracked message fires trackOpen and trackClick"]
         },
+        "route:* /v1/{any*}": {
+            "status": "covered",
+            "scenarios": ["security-headers: every profile sends the security headers the golden records"]
+        },
         "route:* /{any*}": {
             "status": "planned",
             "phase": 2

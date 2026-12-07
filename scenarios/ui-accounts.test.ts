@@ -40,7 +40,7 @@ after(async () => {
 });
 
 // the body rows of the accounts table
-const rows = (page: Page) => page.getByRole('table').getByRole('rowgroup').nth(1).getByRole('row');
+const rows = (page: Page) => page.getByRole('main').getByRole('table').getByRole('rowgroup').nth(1).getByRole('row');
 
 async function waitForUrl(page: Page, pattern: RegExp) {
     await page.waitForURL(pattern, { timeout: 10000 });
@@ -103,7 +103,7 @@ test('pause skips what it does not apply to, and delete needs the word typed', a
 
     // pause: a light confirmation naming the accounts, then the outcome
     await bar.getByRole('button', { name: 'Pause' }).click();
-    const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: /Pause 3 accounts/ }) });
+    const dialog = page.getByRole('dialog', { name: 'Pause 3 accounts' });
     await dialog.waitFor({ state: 'visible' });
     assert.equal(await dialog.getByRole('listitem').count(), 3);
     await dialog.getByRole('button', { name: /^Pause 3 accounts$/ }).click();

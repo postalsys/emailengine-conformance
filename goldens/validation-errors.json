@@ -1,4 +1,7 @@
 {
+    "* /v1/{any*}": {
+        "status": 404
+    },
     "POST /v1/account": {
         "status": 400,
         "error": "Bad Request",
