@@ -47,7 +47,12 @@ test('bytes that are not utf8 are kept as they are', () => {
 test('a key pattern names what a build generates and keeps what it chose', () => {
     assert.equal(keyPattern('bull:submit:1a250c47ea01f67cc05'), 'bull:submit:<id>');
     assert.equal(keyPattern('stats:apiCall:success:20261207'), 'stats:apiCall:success:<date>');
+    assert.equal(keyPattern('exp:upgrade-acct:exp_481c5cd4b66212a0a8bc7667'), 'exp:upgrade-acct:<id>');
+    assert.equal(keyPattern('webauthn:cred:Q_-jNhu2qT2LncEpMjwzoGd7Ac63XMYHqfmbD8YkYPM'), 'webauthn:cred:<id>');
+    // a name the suite chose stays a name, however long
+    assert.equal(keyPattern('account:upgrade-second-account:mailboxes'), 'account:upgrade-second-account:mailboxes');
+    assert.equal(keyPattern('webauthn:creds:admin'), 'webauthn:creds:admin');
     assert.equal(keyPattern('rl:60:14166109:login:ip:127.0.0.1'), 'rl:<n>:<n>:login:ip:127.0.0.1');
-    assert.equal(keyPattern('iam:upgrade-acct:h:pp8vqhpyh90buw26yo4hutu54qvmb1o'), 'iam:upgrade-acct:h:<hash>');
+    assert.equal(keyPattern('iam:upgrade-acct:h:pp8vqhpyh90buw26yo4hutu54qvmb1o'), 'iam:upgrade-acct:h:<id>');
     assert.equal(keyPattern('tpl::c'), 'tpl::c');
 });

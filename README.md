@@ -12,28 +12,30 @@ Requires Node.js 22.19 or newer and a Redis server.
 
 ```
 npm ci
-EE_SUT_CMD="node /path/to/emailengine/server.js" \
+EE_SUT_CMD="node /path/to/emailengine/bin/emailengine.js" \
 EE_SUT_REDIS="redis://127.0.0.1:6379/14" \
-npm test
+npm run scenarios
 ```
 
-- `EE_SUT_CMD`: the command that starts the build under test, a `node` command or a binary.
+`npm test` runs the suite's own unit tests, which need no build.
+
+- `EE_SUT_CMD`: the command that runs the build under test, a `node` command or a binary. Scenarios also run its CLI commands through it (`tokens issue`, `password`), so point it at `bin/emailengine.js`, not `server.js`, which starts the server whatever it is given.
 - `EE_SUT_REDIS`: a Redis URL with a database number. The suite flushes that database, so never point it at data you want to keep.
 - `EE_CI_LICENSE_TOKEN`: optional. Postal Systems CI only. Without it, the scenarios that need a licensed instance (running workers) are skipped and the summary says how many.
 
 ## Upgrade tier
 
-`scenarios/upgrade-snapshot.test.ts` starts the build under test on Redis data an earlier build wrote, from every snapshot in `snapshots/`, and checks that it carries on: the account syncs without repeating known messages, everything reads back unchanged, queued work goes out, the stored admin password and session work. `goldens/key-schema.json` is the key schema every snapshot must have.
+`scenarios/upgrade-snapshot.test.ts` starts the build under test on Redis data an earlier build wrote, from every snapshot in `snapshots/`, and checks that it carries on: the account syncs without repeating known messages, everything reads back unchanged, queued work goes out (a delayed message, a failed one retried, waiting entries of paused queues, and a delivery the recording build was cut off in the middle of), completed queue entries are kept, a finished export is served decrypted with the messages it held, and the stored admin password with its TOTP seed, the stored passkey and the stored session work. A snapshot recorded before one of these parts existed has no expectation for it, and its replay skips that part. `goldens/key-schema.json` is the key schema every snapshot must have.
 
 To add a snapshot, record one against the build that should write it:
 
 ```
-UPDATE_SNAPSHOT=1 SNAPSHOT_NAME=2.92.0 EE_SUT_CMD="node /path/to/that/build/server.js" \
+UPDATE_SNAPSHOT=1 SNAPSHOT_NAME=2.92.0 EE_SUT_CMD="node /path/to/that/build/bin/emailengine.js" \
 EE_SUT_REDIS="redis://127.0.0.1:6379/14" EE_CI_LICENSE_TOKEN=... \
 node --test scenarios/upgrade-snapshot.test.ts
 ```
 
-`SNAPSHOT_NAME` defaults to the version the build reports. A snapshot is committed, so the recording leaves out the license and stack traces; check a new one for anything of the machine that recorded it.
+`SNAPSHOT_NAME` defaults to the version the build reports. Record every snapshot again when the recording script gains a step, so the key schema stays comparable. A snapshot is committed, so the recording leaves out the license, stack traces and job locks, and stores the export directory as a placeholder; check a new one for anything of the machine that recorded it. Its TOTP seed and passkey are test credentials of a throwaway instance.
 
 ## License
 

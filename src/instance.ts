@@ -26,8 +26,11 @@ export interface InstanceOptions {
     readyTimeoutMs?: number;
     /** Start without a license even when the run has a CI token: a fresh instance, as an operator first sees it */
     unlicensed?: boolean;
-    /** Runs on the emptied database before the build starts, to put data there (the upgrade tier restores a snapshot) */
-    beforeStart?: (redisUrl: string) => Promise<void>;
+    /**
+     * Runs on the emptied database before the build starts, to put data there (the upgrade tier restores a snapshot),
+     * with the export directory the build will use, which starts empty
+     */
+    beforeStart?: (redisUrl: string, context: { exportDir: string }) => Promise<void>;
     /** The port to serve on, when the caller has to know the base URL before the build starts; a free one otherwise */
     port?: number;
 }
@@ -43,6 +46,8 @@ export interface Instance {
     readonly build: BuildProcess;
     readonly licenseServer: RecordingServer;
     readonly egress: EgressGuard;
+    /** Where the build writes its export files, a directory of this instance alone */
+    readonly exportDir: string;
     /** Calls the API with the instance token */
     api(method: string, path: string, body?: unknown): Promise<ApiResponse>;
     /** Runs a command of the build's CLI with the environment of the instance */
@@ -102,19 +107,25 @@ export async function mintLicenseFile(): Promise<string | null> {
 /** Starts the build from EE_SUT_CMD against EE_SUT_REDIS, with its fixtures */
 export async function startInstance(options: InstanceOptions = {}, config: SutConfig = readSutConfig()): Promise<Instance> {
     await flushDatabase(config.redisUrl);
-    await options.beforeStart?.(config.redisUrl);
-
-    // minted before the guard exists: the one request a hermetic run makes to the internet
-    const licenseFile = options.unlicensed ? null : await mintLicenseFile();
+    // exports of their own: the default is the shared temporary directory, and every build deletes the export files its
+    // own database does not know, so builds on other databases would delete each other's
+    const exportDir = await mkdtemp(join(tmpdir(), 'ee-conformance-exports-'));
+    let licenseFile: string | null;
+    try {
+        await options.beforeStart?.(config.redisUrl, { exportDir });
+        // minted before the guard exists: the one request a hermetic run makes to the internet
+        licenseFile = options.unlicensed ? null : await mintLicenseFile();
+    } catch (err) {
+        // the servers below are not started yet, so the directory is all there is to remove
+        await rm(exportDir, { recursive: true, force: true });
+        throw err;
+    }
 
     const licenseServer = await startLicenseServer();
     const egress = await startEgressGuard();
     let build: BuildProcess | null = null;
     // the environment of the build, for cli()
     let buildEnv: Record<string, string> = {};
-    // exports of their own: the default is the shared temporary directory, and every build deletes the export files its
-    // own database does not know, so builds on other databases would delete each other's
-    const exportDir = await mkdtemp(join(tmpdir(), 'ee-conformance-exports-'));
     const stop = async () => {
         await build?.stop();
         await Promise.all([licenseServer.close(), egress.close(), rm(exportDir, { recursive: true, force: true })]);
@@ -171,6 +182,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
         build: running,
         licenseServer,
         egress,
+        exportDir,
         api: (method, path, body) => jsonRequest(baseUrl, method, path, body, { Authorization: `Bearer ${token}` }),
         cli: args => runCli(config.command, args, buildEnv),
         stop

@@ -179,11 +179,10 @@ export function keyPattern(key: string): string {
             if (/^20\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(part)) {
                 return '<date>';
             }
-            if (/^[0-9a-f]{16,}$/.test(part)) {
+            // anything the build generated: a queue entry id (hex), an export id (exp_ and hex), a hash (base36), a
+            // WebAuthn credential id (base64url). Long, and holding a digit, which no name the suite chooses does
+            if (/^([a-z]+_)?[A-Za-z0-9_-]{16,}$/.test(part) && /\d/.test(part)) {
                 return '<id>';
-            }
-            if (/^[a-z0-9]{24,}$/.test(part)) {
-                return '<hash>';
             }
             if (/^\d+$/.test(part)) {
                 return '<n>';

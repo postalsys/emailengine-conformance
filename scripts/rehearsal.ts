@@ -5,6 +5,9 @@
 //   EE_SOURCE=/path/to/emailengine EE_SUT_REDIS=redis://127.0.0.1:6379 EE_CI_LICENSE_TOKEN=... \
 //   node scripts/rehearsal.ts [--parallel 3] [--only id,id]
 //
+// EE_SOURCE is a clone of its own with node_modules installed, not a checkout someone is working in: every copy is a
+// worktree of it, at its HEAD.
+//
 // Each copy gets a database of its own (1, 2, ...) on the Redis server EE_SUT_REDIS names. The upgrade tier is left
 // out: its webhook receiver listens on a fixed port that parallel runs cannot share. Writes rehearsal/report.md.
 
