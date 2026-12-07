@@ -71,6 +71,17 @@ function copyOf(source: string, bug: Bug | null): string {
     return dir;
 }
 
+function stopGroup(pid: number | undefined): void {
+    if (!pid) {
+        return;
+    }
+    try {
+        process.kill(process.platform === 'win32' ? pid : -pid, 'SIGTERM');
+    } catch {
+        // already gone
+    }
+}
+
 function run(copy: string, db: number, label: string): Promise<{ output: string; error?: string | undefined }> {
     const scenarios = readdirSync(join(ROOT, 'scenarios'))
         .filter(name => name.endsWith('.test.ts') && name !== 'upgrade-snapshot.test.ts')
@@ -80,6 +91,9 @@ function run(copy: string, db: number, label: string): Promise<{ output: string;
     return new Promise(resolve => {
         const child = spawn(process.execPath, ['--test', '--test-concurrency=1', '--test-force-exit', '--disable-warning=ExperimentalWarning', ...scenarios], {
             cwd: ROOT,
+            // a group of its own, so a timeout takes the builds and servers down with the runner instead of orphaning
+            // them on the database the next run uses
+            detached: process.platform !== 'win32',
             env: { ...process.env, EE_SUT_CMD: `node ${join(copy, 'bin', 'emailengine.js')}`, EE_SUT_REDIS: redis.toString() }
         });
         let output = '';
@@ -90,7 +104,7 @@ function run(copy: string, db: number, label: string): Promise<{ output: string;
         const timer = setTimeout(
             () => {
                 timedOut = true;
-                child.kill('SIGTERM');
+                stopGroup(child.pid);
             },
             2 * 60 * 60 * 1000
         );
