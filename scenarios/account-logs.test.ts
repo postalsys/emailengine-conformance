@@ -92,7 +92,18 @@ test('stored entries enable both, even with logging switched off, and the downlo
     assert.ok(!noteShown(html), 'the note is hidden');
 });
 
-test('clearing the logs makes both entries inert again', { skip }, async () => {
+test('clearing the logs makes both entries inert again', { skip, timeout: 30000 }, async () => {
+    // switching logging off reaches the IMAP worker asynchronously, so the reconnect session can still store a line
+    // or two after the setting was saved: clear only once the stored log has stopped growing
+    let previous = await download();
+    for (;;) {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        const current = await download();
+        if (current === previous) {
+            break;
+        }
+        previous = current;
+    }
     const { crumb, cookie } = await page();
     const flushed = await fetch(`${instance.baseUrl}/admin/accounts/${ACCOUNT}/logs-flush`, {
         method: 'POST',
