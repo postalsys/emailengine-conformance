@@ -1,0 +1,237 @@
+{
+    "ai_requests": {
+        "type": "counter",
+        "help": "AI summary requests",
+        "labels": []
+    },
+    "ai_tokens": {
+        "type": "counter",
+        "help": "Tokens billed for AI summary requests",
+        "labels": []
+    },
+    "api_call": {
+        "type": "counter",
+        "help": "Number of API calls",
+        "labels": []
+    },
+    "api_call_duration_seconds": {
+        "type": "histogram",
+        "help": "Duration of API calls, from receiving the request to sending the response",
+        "labels": []
+    },
+    "emailengine_config": {
+        "type": "gauge",
+        "help": "Configuration values",
+        "labels": ["config", "version"]
+    },
+    "events": {
+        "type": "counter",
+        "help": "Events fired",
+        "labels": []
+    },
+    "imap_bytes_received": {
+        "type": "counter",
+        "help": "IMAP bytes received",
+        "labels": []
+    },
+    "imap_bytes_sent": {
+        "type": "counter",
+        "help": "IMAP bytes sent",
+        "labels": []
+    },
+    "imap_connections": {
+        "type": "gauge",
+        "help": "Current IMAP connection state",
+        "labels": []
+    },
+    "imap_responses": {
+        "type": "counter",
+        "help": "IMAP responses",
+        "labels": []
+    },
+    "license_days_remaining": {
+        "type": "gauge",
+        "help": "Days until license expires (-1 for lifetime, 0 for no license)",
+        "labels": []
+    },
+    "oauth2_api_request": {
+        "type": "counter",
+        "help": "OAuth2 API requests (MS Graph, Gmail API)",
+        "labels": []
+    },
+    "oauth2_token_refresh": {
+        "type": "counter",
+        "help": "OAuth2 access token refresh attempts",
+        "labels": []
+    },
+    "outlook_missed_recovered_messages": {
+        "type": "counter",
+        "help": "New messages announced by MS Graph missed-notification recovery instead of by a change notification",
+        "labels": []
+    },
+    "outlook_missed_recovery": {
+        "type": "counter",
+        "help": "MS Graph missed-notification recovery passes, by what asked for them and whether they found unannounced messages",
+        "labels": []
+    },
+    "outlook_subscriptions": {
+        "type": "gauge",
+        "help": "MS Graph webhook subscription states",
+        "labels": []
+    },
+    "queue_failed_jobs": {
+        "type": "gauge",
+        "help": "Failed jobs a queue still retains (deliveries that were given up on)",
+        "labels": ["queue"]
+    },
+    "queue_size": {
+        "type": "gauge",
+        "help": "Queue size",
+        "labels": ["queue", "state"]
+    },
+    "queues_processed": {
+        "type": "counter",
+        "help": "Processed job count",
+        "labels": []
+    },
+    "redis_command_runs": {
+        "type": "gauge",
+        "help": "Redis command counts",
+        "labels": ["command"]
+    },
+    "redis_command_runs_fail": {
+        "type": "gauge",
+        "help": "Redis command counts",
+        "labels": []
+    },
+    "redis_commands_duration_seconds_total": {
+        "type": "gauge",
+        "help": "How many seconds spend on processing Redis commands",
+        "labels": []
+    },
+    "redis_commands_processed_total": {
+        "type": "gauge",
+        "help": "How many commands processed by Redis",
+        "labels": []
+    },
+    "redis_config_maxclients": {
+        "type": "gauge",
+        "help": "Maximum client number for Redis",
+        "labels": []
+    },
+    "redis_connected_clients": {
+        "type": "gauge",
+        "help": "Number of client connections for Redis",
+        "labels": []
+    },
+    "redis_evicted_keys_total": {
+        "type": "gauge",
+        "help": "Number of evicted keys due to maxmemory limit in Redis",
+        "labels": []
+    },
+    "redis_instantaneous_ops_per_sec": {
+        "type": "gauge",
+        "help": "Throughput operations per second",
+        "labels": []
+    },
+    "redis_key_count": {
+        "type": "gauge",
+        "help": "Redis key counts",
+        "labels": ["db"]
+    },
+    "redis_keyspace_hits_total": {
+        "type": "gauge",
+        "help": "Number of successful lookup of keys in Redis",
+        "labels": []
+    },
+    "redis_keyspace_misses_total": {
+        "type": "gauge",
+        "help": "Number of failed lookup of keys in Redis",
+        "labels": []
+    },
+    "redis_last_save_time": {
+        "type": "gauge",
+        "help": "Unix timestamp of the last RDB save time",
+        "labels": []
+    },
+    "redis_latency": {
+        "type": "gauge",
+        "help": "Redis latency in nanoseconds",
+        "labels": []
+    },
+    "redis_mem_fragmentation_ratio": {
+        "type": "gauge",
+        "help": "Ratio between used_memory_rss and used_memory in Redis",
+        "labels": []
+    },
+    "redis_memory_max_bytes": {
+        "type": "gauge",
+        "help": "The value of the Redis maxmemory configuration directive",
+        "labels": []
+    },
+    "redis_memory_used_bytes": {
+        "type": "gauge",
+        "help": "Total number of bytes allocated by Redis using its allocator",
+        "labels": []
+    },
+    "redis_rejected_connections_total": {
+        "type": "gauge",
+        "help": "Number of connections rejected by Redis",
+        "labels": []
+    },
+    "redis_slowlog_length": {
+        "type": "gauge",
+        "help": "Number of of entries in the Redis slow log",
+        "labels": []
+    },
+    "redis_uptime_in_seconds": {
+        "type": "gauge",
+        "help": "Redis uptime in seconds",
+        "labels": []
+    },
+    "redis_version": {
+        "type": "gauge",
+        "help": "Redis version",
+        "labels": ["version"]
+    },
+    "thread_event_loop_delay_max_seconds": {
+        "type": "gauge",
+        "help": "Longest event loop delay of a thread over the last collection window (15s)",
+        "labels": ["thread", "type"]
+    },
+    "thread_event_loop_delay_p99_seconds": {
+        "type": "gauge",
+        "help": "99th percentile event loop delay of a thread over the last collection window (15s)",
+        "labels": ["thread", "type"]
+    },
+    "thread_heap_total_bytes": {
+        "type": "gauge",
+        "help": "V8 heap allocated by a thread, as of the last collection (15s)",
+        "labels": ["thread", "type"]
+    },
+    "thread_heap_used_bytes": {
+        "type": "gauge",
+        "help": "V8 heap in use by a thread, as of the last collection (15s)",
+        "labels": ["thread", "type"]
+    },
+    "threads": {
+        "type": "gauge",
+        "help": "Worker Threads",
+        "labels": ["recent", "type"]
+    },
+    "unresponsive_workers": {
+        "type": "gauge",
+        "help": "Number of unresponsive worker threads",
+        "labels": []
+    },
+    "webhook_req": {
+        "type": "histogram",
+        "help": "Duration of webhook requests",
+        "labels": []
+    },
+    "webhooks": {
+        "type": "counter",
+        "help": "Webhooks sent",
+        "labels": []
+    }
+}

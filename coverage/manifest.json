@@ -1274,7 +1274,10 @@
         },
         "route:GET /metrics": {
             "status": "covered",
-            "scenarios": ["token-scope: the metrics endpoint needs the metrics scope, and the wildcard reaches everything"]
+            "scenarios": [
+                "metrics: every EmailEngine metric family is exposed as the golden records",
+                "token-scope: the metrics endpoint needs the metrics scope, and the wildcard reaches everything"
+            ]
         },
         "route:GET /oauth": {
             "status": "planned",
