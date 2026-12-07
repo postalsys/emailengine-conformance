@@ -180,7 +180,7 @@ test(
 
         await page.locator('#editor-html').click();
         await page.keyboard.type('<p>conformance copy</p>');
-        await page.getByRole('button', { name: 'Copy content to clipboard' }).first().click();
+        await page.getByRole('button', { name: 'Copy HTML content to clipboard' }).click();
         assert.match(await clipboard(), /conformance copy/);
 
         const tab = (name: string) => page.getByRole('tab', { name, exact: true });
