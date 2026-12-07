@@ -23,6 +23,8 @@ export interface InstanceOptions {
     env?: Record<string, string>;
     /** How long to wait for readiness */
     readyTimeoutMs?: number;
+    /** Start without a license even when the run has a CI token: a fresh instance, as an operator first sees it */
+    unlicensed?: boolean;
 }
 
 export type ApiResponse = JsonResponse;
@@ -96,7 +98,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
     await flushDatabase(config.redisUrl);
 
     // minted before the guard exists: the one request a hermetic run makes to the internet
-    const licenseFile = await mintLicenseFile();
+    const licenseFile = options.unlicensed ? null : await mintLicenseFile();
 
     const licenseServer = await startLicenseServer();
     const egress = await startEgressGuard();
