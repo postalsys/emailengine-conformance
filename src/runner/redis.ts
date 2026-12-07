@@ -95,9 +95,9 @@ export async function flushDatabase(redisUrl: string): Promise<void> {
         };
         const ownId = (await send(commands)).at(-1)!.replace(/^:/, '');
 
-        // a build stopped a moment ago may still be closing its connections
+        // a build stopped a moment ago may still be closing its connections, slowly on a loaded machine
         let others: string[] = [];
-        for (let attempt = 0; attempt < 10; attempt++) {
+        for (let attempt = 0; attempt < 30; attempt++) {
             others = foreignClients((await send([['CLIENT', 'LIST']]))[0], db, ownId);
             if (!others.length) {
                 break;

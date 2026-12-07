@@ -59,7 +59,7 @@ test('redis: a flush authenticates, selects the database of the URL, checks it i
     );
 });
 
-test('redis: a database another client is still using is not flushed', { timeout: 15000 }, async t => {
+test('redis: a database another client is still using is not flushed', { timeout: 30000 }, async t => {
     const redis = await fakeRedis(OWN_CLIENT + 'id=9 addr=127.0.0.1:50002 name=ee age=300 db=14 cmd=brpoplpush\n');
     t.after(() => redis.close());
 

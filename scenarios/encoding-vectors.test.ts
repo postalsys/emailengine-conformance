@@ -131,9 +131,11 @@ test('unsubscribe links Node signed open the page of their recipient, and a tamp
 });
 
 test('a webhook carries the signature receivers verify', { skip: licensed, timeout: 90000 }, async () => {
+    // both inside the try: a server left open keeps the file from ending
     const receiver = await startWebhookReceiver();
-    const instance = await start(vectors.encrypted.wd02);
+    let instance: Instance | undefined;
     try {
+        instance = await start(vectors.encrypted.wd02);
         assert.equal(
             (await instance.api('POST', '/v1/settings', { webhooksEnabled: true, webhooks: receiver.url, webhookEvents: ['accountAdded'] })).status,
             200
@@ -145,7 +147,7 @@ test('a webhook carries the signature receivers verify', { skip: licensed, timeo
         const expected = createHmac('sha256', vectors.serviceSecret).update(delivery.body).digest('base64url');
         assert.equal(delivery.headers['x-ee-wh-signature'], expected);
     } finally {
-        await Promise.allSettled([instance.stop(), receiver.close()]);
+        await Promise.allSettled([instance?.stop(), receiver.close()]);
     }
 });
 

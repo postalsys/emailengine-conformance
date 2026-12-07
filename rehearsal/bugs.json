@@ -1,0 +1,86 @@
+[
+    {
+        "id": "webhook-signature-hex",
+        "file": "lib/webhook-request.js",
+        "find": ".update(body).digest('base64url')",
+        "replace": ".update(body).digest('hex')",
+        "description": "Webhook signatures encoded as hex instead of base64url"
+    },
+    {
+        "id": "admin-framing",
+        "file": "lib/security-headers.js",
+        "find": "frameAncestors: \"'none'\"",
+        "replace": "frameAncestors: \"'self'\"",
+        "description": "The admin pages may be framed by their own origin"
+    },
+    {
+        "id": "equals-helper-inverted",
+        "file": "lib/handlebars-helpers.js",
+        "find": "        if (baseVal === compareVal) {\n            return options.fn(this);",
+        "replace": "        if (baseVal !== compareVal) {\n            return options.fn(this);",
+        "description": "The template equals helper renders the wrong branch"
+    },
+    {
+        "id": "metric-help-text",
+        "file": "lib/metrics.js",
+        "find": "help: 'Number of API calls',",
+        "replace": "help: 'Count of API calls',",
+        "description": "A metric's HELP text changes"
+    },
+    {
+        "id": "click-redirect",
+        "file": "lib/core-routes.js",
+        "find": "return h.redirect(data.url);",
+        "replace": "return h.redirect('/');",
+        "description": "A tracked click redirects to the instance instead of the link target"
+    },
+    {
+        "id": "outbox-retry-noop",
+        "file": "lib/outbox.js",
+        "find": "await retryFailedJob(job, 'message');",
+        "replace": "await Promise.resolve(job);",
+        "description": "Retrying a failed message reports success and sends nothing"
+    },
+    {
+        "id": "message-new-subject",
+        "file": "lib/email-client/imap/mailbox.js",
+        "find": "            subject: envelope.subject || undefined,",
+        "replace": "            subject: undefined,",
+        "description": "IMAP message details and messageNew lose the subject"
+    },
+    {
+        "id": "suppression-ignored",
+        "file": "lib/email-client/base-client.js",
+        "find": "        if (blockData) {",
+        "replace": "        if (false && blockData) {",
+        "description": "A list message goes to a recipient who unsubscribed"
+    },
+    {
+        "id": "unknown-api-path-500",
+        "file": "lib/core-routes.js",
+        "find": "throw Boom.notFound('Requested API endpoint not found'); // 404",
+        "replace": "throw new Error('Requested API endpoint not found');",
+        "description": "An unknown /v1 path answers 500 instead of a JSON 404"
+    },
+    {
+        "id": "session-token-unbounded",
+        "file": "lib/api-token-auth.js",
+        "find": "if (!sessionTokenAdmits(routeGrant(request.route), { account: request.params.account })) {",
+        "replace": "if (false) {",
+        "description": "The browse page's session token reaches every route"
+    },
+    {
+        "id": "passkey-transports-dropped",
+        "file": "lib/ui-routes/auth-routes.js",
+        "find": "        transports: Joi.array().items(Joi.string().max(32)).max(10)\n",
+        "replace": "",
+        "description": "A passkey's transports are stripped at registration again"
+    },
+    {
+        "id": "hosted-form-link-500",
+        "file": "lib/api-routes/account-routes.js",
+        "find": "                    err.code = 'MissingServiceURLSetup';\n                    err.statusCode = 409;",
+        "replace": "                    err.code = 'MissingServiceURLSetup';",
+        "description": "A hosted form link without a Service URL answers 500 again"
+    }
+]
