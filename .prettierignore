@@ -1,3 +1,9 @@
 node_modules
 package-lock.json
 dist
+# written by the recorders (upgrade-snapshot.test.ts, scripts/generate-vectors.mjs), rewritten on every recording
+snapshots
+fixtures/vectors.json
+goldens/key-schema.json
+# the rehearsal's run logs and report
+rehearsal/*.log
