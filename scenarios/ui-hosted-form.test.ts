@@ -74,5 +74,5 @@ test('an IMAP account is added through the hosted form and connects', { skip, ti
     // the account is created and the browser forwarded to the redirect URL with its id
     await page.waitForURL(url => url.searchParams.get('account') === ACCOUNT, { timeout: 30000 });
     await waitForAccountState(instance, ACCOUNT);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });

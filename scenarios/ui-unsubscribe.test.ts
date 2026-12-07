@@ -82,5 +82,5 @@ test('a list message is unsubscribed from and subscribed to again through the ho
     await dialog.getByRole('button', { name: /subscribe/i }).click();
     await page.getByText('Subscription resumed').waitFor({ timeout: 15000 });
     assert.equal(await suppressed(), false, 'the recipient is off the suppression list');
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });

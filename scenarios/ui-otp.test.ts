@@ -105,7 +105,7 @@ test('a submitted otp comes back on the message and the message browser offers i
     await verified.getByText('login.example.com').waitFor();
     assert.doesNotMatch((await verified.textContent()) || '', /could not be verified/);
     await page.unrouteAll();
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 
     // last, since the refused request logs to the console by design: a link naming no message says so and still lists
     // the inbox

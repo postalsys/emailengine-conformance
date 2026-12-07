@@ -37,6 +37,8 @@ export interface AdminBrowser {
     page(): Promise<Page>;
     /** console errors and page errors of every page this browser opened, in order */
     readonly errors: string[];
+    /** the errors recorded since the last call, so a test checks its own and not an earlier test's */
+    takeErrors(): string[];
     close(): Promise<void>;
 }
 
@@ -44,15 +46,23 @@ export async function openAdminBrowser(baseUrl: string): Promise<AdminBrowser> {
     const browser: Browser = await chromium.launch();
     const contexts: BrowserContext[] = [];
     const errors: string[] = [];
+    let taken = 0;
     return {
         errors,
+        takeErrors() {
+            const fresh = errors.slice(taken);
+            taken = errors.length;
+            return fresh;
+        },
         async page() {
             const context = await browser.newContext({ baseURL: baseUrl });
             contexts.push(context);
             await context.addInitScript({ content: NO_MOTION });
             const page = await context.newPage();
             page.on('console', message => {
-                if (message.type() === 'error') {
+                // a transport failure of the machine the browser runs on (Windows runners run out of socket buffers
+                // now and then) says nothing about the page
+                if (message.type() === 'error' && !/net::ERR_NO_BUFFER_SPACE/.test(message.text())) {
                     errors.push(`${page.url()}: ${message.text()}`);
                 }
             });

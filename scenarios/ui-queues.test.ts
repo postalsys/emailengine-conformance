@@ -81,7 +81,7 @@ test('the overview lists every queue with its counts and links into them', async
     for (const name of QUEUES) {
         assert.equal(await page.locator(`a[href="/admin/queues/${name}?state=failed"]`).count(), 1, `${name} links to its failed entries`);
     }
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the counts endpoint the pages poll answers JSON for every queue', async () => {
@@ -112,7 +112,7 @@ test('every queue page renders each state tab, and an unknown queue or state goe
     await page.waitForURL(/\/admin\/queues$/);
     await page.goto('/admin/queues/submit?state=nope');
     await page.waitForURL(/\/admin\/queues$/);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the retired bull-board URLs redirect to the matching queue page', async () => {
@@ -167,7 +167,7 @@ test('a scheduled message is listed under Delayed, sent now, offered for retry a
     await page.waitForURL(/\/admin\/queues\/submit\?state=failed$/);
     await page.getByText('Removed the message from the queue').waitFor();
     assert.equal((await instance.api('GET', `/v1/outbox/${queueId}`)).status, 404);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a waiting entry in a paused queue offers only its removal', { skip: licensed, timeout: 60000 }, async () => {
@@ -192,7 +192,7 @@ test('a waiting entry in a paused queue offers only its removal', { skip: licens
         await page.waitForURL(/\/admin\/queues\/submit$/);
         await page.getByText('Removed the message from the queue').waitFor();
         assert.equal((await instance.api('GET', `/v1/outbox/${queueId}`)).status, 404);
-        assert.deepEqual(browser.errors, []);
+        assert.deepEqual(browser.takeErrors(), []);
     } finally {
         await instance.api('PUT', '/v1/settings/queue/submit', { paused: false });
     }

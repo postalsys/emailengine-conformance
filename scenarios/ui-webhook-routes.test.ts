@@ -124,7 +124,7 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     assert.equal(await conditions(page).getByRole('combobox', { name: 'Field' }).count(), 2);
     assert.equal(await row(page, 1).field.inputValue(), 'data.subject');
     assert.equal(await page.getByRole('radio', { name: 'A custom JSON body' }).isChecked(), true);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a choice made before the page script starts still shows its section', async () => {
@@ -144,7 +144,7 @@ test('a choice made before the page script starts still shows its section', asyn
     await page.getByRole('textbox', { name: 'Payload fields' }).waitFor();
     assert.equal(await page.getByRole('textbox', { name: 'JSON body' }).isVisible(), false);
     await page.unroute('**/static/js/ace/ace.js');
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a choice the browser restores on Back shows its section', async () => {
@@ -156,7 +156,7 @@ test('a choice the browser restores on Back shows its section', async () => {
     assert.equal(await page.getByRole('radio', { name: 'A custom JSON body' }).isChecked(), true);
     await page.getByRole('textbox', { name: 'JSON body' }).waitFor();
     assert.equal(await page.getByRole('textbox', { name: 'Payload fields' }).isVisible(), false);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a broken condition and a broken template are both reported, and the values are kept', async () => {
@@ -172,7 +172,7 @@ test('a broken condition and a broken template are both reported, and the values
     await page.getByText('"data subject" is not a field path').waitFor();
     await page.getByText('This is not valid JSON').waitFor();
     assert.equal(await row(page, 0).field.inputValue(), 'data subject');
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a route with scripts is marked deprecated on the list, on its page and in its form', async () => {
@@ -203,5 +203,5 @@ test('a route with scripts is marked deprecated on the list, on its page and in 
     await page.getByRole('radio', { name: 'Event filter' }).check({ force: true });
     await page.getByRole('group', { name: 'Events' }).waitFor();
     assert.equal(await page.getByText('Scripts are deprecated and stop running after').isVisible(), false);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });

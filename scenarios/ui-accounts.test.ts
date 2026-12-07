@@ -60,7 +60,7 @@ test('the domain pill lists the domain and its subdomains only', async () => {
     assert.ok(await page.getByRole('button', { name: `Domain: ${DOMAIN}, change filter` }).isVisible());
     // the heading counts the matches out of the whole
     assert.match((await page.getByRole('heading', { level: 1 }).textContent()) || '', /Accounts\s*3 of 4/);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('a pill applies when its menu closes, and Escape throws the change away', async () => {
@@ -89,7 +89,7 @@ test('a pill applies when its menu closes, and Escape throws the change away', a
     await page.getByRole('link', { name: 'Remove the Type filter' }).click();
     await waitForUrl(page, new RegExp(`\\?domain=${DOMAIN.replace(/\./g, '\\.')}$`));
     assert.equal(await rows(page).count(), 3);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('pause skips what it does not apply to, and delete needs the word typed', async () => {
@@ -130,5 +130,5 @@ test('pause skips what it does not apply to, and delete needs the word typed', a
     await page.getByRole('button', { name: 'Done' }).click();
     await page.waitForLoadState('load');
     await page.getByText('No accounts match the current filter.').waitFor({ state: 'visible' });
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });

@@ -73,7 +73,7 @@ test('an admin form: the submit button goes busy and a repeat submit is dropped'
     await page.reload();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await waitUntil(async () => posts.length === 2, 'the reloaded form posted', 5000);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('MCP consent: Approve goes busy and still posts its decision', async () => {
@@ -118,7 +118,7 @@ test('MCP consent: Approve goes busy and still posts its decision', async () => 
     await page.getByRole('button', { name: /^Approve/ }).click();
     await page.waitForURL(/[?&]code=/, { timeout: 15000 });
     assert.equal(new URL(page.url()).searchParams.get('state'), 'ui-busy-state');
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the hosted setup form: Continue goes busy while the server looks the mail server up', async () => {
@@ -140,7 +140,7 @@ test('the hosted setup form: Continue goes busy while the server looks the mail 
     await page.getByRole('textbox', { name: 'Password' }).press('Enter');
     await settle();
     assert.equal(posts.length, 1, 'the repeat submit was dropped');
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the gateway connection test keeps its button busy for the round trip', async () => {
@@ -164,5 +164,5 @@ test('the gateway connection test keeps its button busy for the round trip', asy
     await page.getByText('Connection successful').waitFor();
     assert.equal(await testButton.isEnabled(), true, 'enabled again once answered');
     assert.equal(calls, 1);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });

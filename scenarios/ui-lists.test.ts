@@ -52,7 +52,7 @@ test('the status pill narrows the gateways list', async () => {
     await page.waitForURL(/state=unused/);
     assert.match(page.url(), /query=Lists/, 'the search is kept');
     await page.getByText('Lists gateway').waitFor();
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('selected tokens are deleted in bulk after typing the word', async () => {
@@ -82,7 +82,7 @@ test('selected tokens are deleted in bulk after typing the word', async () => {
             .count(),
         0
     );
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the scope pill narrows the tokens list and keeps the search', async () => {
@@ -96,7 +96,7 @@ test('the scope pill narrows the tokens list and keeps the search', async () => 
     await page.getByRole('link', { name: 'Remove the Scope filter' }).click();
     await page.waitForURL(url => !/scope=/.test(url.search));
     assert.equal(await bodyRows(page).count(), 1);
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
 
 test('the reason pill narrows a suppression list', async () => {
@@ -124,5 +124,5 @@ test('the reason pill narrows a suppression list', async () => {
     assert.equal(await bodyRows(page).count(), 1);
     await page.getByText('one@example.com').waitFor();
     await page.getByText('1 suppressed address matches the filters').waitFor();
-    assert.deepEqual(browser.errors, []);
+    assert.deepEqual(browser.takeErrors(), []);
 });
