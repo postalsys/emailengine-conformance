@@ -199,8 +199,8 @@
             "phase": 2
         },
         "cli:password": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["mcp-oauth: an approval redeems into a token that works at /mcp with the read tools only"]
         },
         "cli:scan": {
             "status": "planned",
@@ -905,8 +905,8 @@
             "scenarios": ["http-endpoints: the ACME challenge route answers the CA without authentication"]
         },
         "route:GET /.well-known/oauth-authorization-server": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["mcp-oauth: discovery, registration and redemption are closed until enabled, then strict"]
         },
         "route:GET /.well-known/oauth-protected-resource/{suffix?}": {
             "status": "planned",
@@ -1123,7 +1123,10 @@
         },
         "route:GET /admin/mcp/authorize": {
             "status": "covered",
-            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
+            "scenarios": [
+                "mcp-oauth: the consent page redirects nowhere before a person decides, and Deny answers the client",
+                "ui-pages: every parameterless admin page is registered and does not crash"
+            ]
         },
         "route:GET /admin/queues": {
             "status": "covered",
@@ -1762,8 +1765,8 @@
             "phase": 5
         },
         "route:POST /admin/mcp/authorize": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["mcp-oauth: an approval redeems into a token that works at /mcp with the read tools only"]
         },
         "route:POST /admin/passkey/auth/options": {
             "status": "planned",
@@ -1878,12 +1881,12 @@
             "scenarios": ["webhook-routes: over MCP, Administer creates a route with the filter and Operate does not see the tool"]
         },
         "route:POST /mcp/oauth/register": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["mcp-oauth: discovery, registration and redemption are closed until enabled, then strict"]
         },
         "route:POST /mcp/oauth/token": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["mcp-oauth: an approval redeems into a token that works at /mcp with the read tools only"]
         },
         "route:POST /oauth/msg/lifecycle": {
             "status": "planned",
@@ -2270,8 +2273,8 @@
             "scenarios": ["webhook-routes: over MCP, Administer creates a route with the filter and Operate does not see the tool"]
         },
         "setting:mcpOAuthEnabled": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["mcp-oauth: discovery, registration and redemption are closed until enabled, then strict"]
         },
         "setting:notificationBaseUrl": {
             "status": "planned",
