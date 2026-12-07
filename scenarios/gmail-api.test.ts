@@ -203,6 +203,49 @@ test('an account whose app only asks to send is send-only, and its submissions g
     await webhooks.waitFor('messageSent', 'gmail-sendonly', hook => hook.data?.originalMessageId === messageId, 60000);
 });
 
+test('an uploaded Gmail draft is submitted by its id and moves from Drafts to Sent', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's draft-submit-api integration test (the uploaded-draft path; a draft made with
+    // drafts.create waits for that route in the emulator)
+    const { user } = imapkit.user(1);
+    const messageId = `<draft-gmail-${Date.now()}@example.com>`;
+    const subject = `Gmail draft submit ${Date.now()}`;
+    const uploaded = await instance.api('POST', '/v1/account/gmail-api/message', {
+        path: '\\Drafts',
+        flags: ['\\Draft'],
+        from: { name: 'Draft Submit', address: user },
+        to: [{ name: 'Draft Submit', address: user }],
+        subject,
+        text: 'Draft submit body',
+        html: '<p>Draft submit body</p>',
+        messageId
+    });
+    assert.equal(uploaded.status, 200, JSON.stringify(uploaded.body));
+    const submitted = await instance.api('POST', `/v1/account/gmail-api/message/${(uploaded.body as { id: string }).id}/submit`, {});
+    assert.equal(submitted.status, 200, JSON.stringify(submitted.body));
+    const answer = submitted.body as { response: string; messageId: string; queueId: string };
+    assert.equal(answer.response, 'Queued for delivery');
+    assert.equal(answer.messageId, messageId, 'the draft keeps its Message-ID');
+    await webhooks.waitFor('messageSent', 'gmail-api', hook => hook.data?.queueId === answer.queueId, 60000);
+
+    const listing = async (path: string) =>
+        (
+            (await instance.api('GET', `/v1/account/gmail-api/messages?path=${encodeURIComponent(path)}`)).body as {
+                messages?: { id: string; subject: string; messageId: string }[];
+            }
+        ).messages || [];
+    const deadline = Date.now() + 60000;
+    while (!(await listing('\\Sent')).some(message => message.subject === subject)) {
+        assert.ok(Date.now() < deadline, 'the sent draft appears in Sent');
+        await new Promise(resolve => setTimeout(resolve, 500));
+    }
+    assert.ok(!(await listing('\\Drafts')).some(message => message.messageId === messageId), 'the draft left Drafts');
+
+    const sentCopy = (await listing('\\Sent')).find(message => message.subject === subject) as { id: string };
+    const notDraft = await instance.api('POST', `/v1/account/gmail-api/message/${sentCopy.id}/submit`, {});
+    assert.equal(notDraft.status, 400);
+    assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');
+});
+
 test('nothing left the machine', { skip }, () => {
     assert.deepEqual(instance.egress.refused, []);
 });

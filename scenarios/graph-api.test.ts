@@ -175,6 +175,47 @@ test('a message submitted for the Graph account is sent through sendMail and rea
     );
 });
 
+test('an uploaded Outlook draft is submitted by its id, arrives, and leaves Drafts', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's draft-submit-api integration test (the MS Graph half)
+    const { user } = imapkit.user(1);
+    const subject = `Outlook draft submit ${Date.now()}`;
+    const uploaded = await instance.api('POST', '/v1/account/graph-api/message', {
+        path: '\\Drafts',
+        flags: ['\\Draft'],
+        from: { name: 'Draft Submit', address: user },
+        to: [{ name: 'Draft Submit', address: user }],
+        subject,
+        text: 'Outlook draft body',
+        html: '<p>Outlook draft body</p>'
+    });
+    assert.equal(uploaded.status, 200, JSON.stringify(uploaded.body));
+    const draft = uploaded.body as { id: string; messageId: string };
+    assert.ok(draft.messageId, 'the upload returns the Message-ID of the draft');
+    const submitted = await instance.api('POST', `/v1/account/graph-api/message/${draft.id}/submit`, {});
+    assert.equal(submitted.status, 200, JSON.stringify(submitted.body));
+    const answer = submitted.body as { response: string; queueId: string };
+    assert.equal(answer.response, 'Queued for delivery');
+    await webhooks.waitFor('messageSent', 'graph-api', hook => hook.data?.queueId === answer.queueId, 60000);
+
+    const listing = async (path: string) =>
+        (
+            (await instance.api('GET', `/v1/account/graph-api/messages?path=${encodeURIComponent(path)}`)).body as {
+                messages?: { id: string; subject: string; messageId: string }[];
+            }
+        ).messages || [];
+    const deadline = Date.now() + 60000;
+    while (!(await listing('INBOX')).some(message => message.subject === subject)) {
+        assert.ok(Date.now() < deadline, 'the sent draft arrives in INBOX');
+        await new Promise(resolve => setTimeout(resolve, 500));
+    }
+    assert.ok(!(await listing('\\Drafts')).some(message => message.messageId === draft.messageId), 'the draft left Drafts');
+
+    const inboxMessage = (await listing('INBOX'))[0];
+    const notDraft = await instance.api('POST', `/v1/account/graph-api/message/${inboxMessage.id}/submit`, {});
+    assert.equal(notDraft.status, 400);
+    assert.equal((notDraft.body as { code: string }).code, 'MessageNotDraft');
+});
+
 test('nothing left the machine', { skip }, () => {
     assert.deepEqual(instance.egress.refused, []);
 });
