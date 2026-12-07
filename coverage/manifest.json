@@ -207,8 +207,8 @@
             "phase": 2
         },
         "cli:tokens": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-scope: an account-bound token reaches its own account only"]
         },
         "cli:tokens export": {
             "status": "planned",
@@ -1041,8 +1041,8 @@
             "phase": 5
         },
         "route:GET /admin/config/security": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["token-scope: a caller without a credential can not mint a token, even with tokens disabled"]
         },
         "route:GET /admin/config/service": {
             "status": "planned",
@@ -1237,8 +1237,8 @@
             "phase": 2
         },
         "route:GET /metrics": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-scope: the metrics endpoint needs the metrics scope, and the wildcard reaches everything"]
         },
         "route:GET /oauth": {
             "status": "planned",
@@ -1406,16 +1406,16 @@
             "phase": 5
         },
         "route:GET /v1/settings": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["token-scope: the api scope reaches the API, an smtp-only token does not"]
         },
         "route:GET /v1/settings/queue/{queue}": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /v1/stats": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["token-scope: the api scope reaches the API, an smtp-only token does not"]
         },
         "route:GET /v1/templates": {
             "status": "planned",
@@ -1650,8 +1650,8 @@
             "phase": 5
         },
         "route:POST /admin/config/security": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["token-scope: a caller without a credential can not mint a token, even with tokens disabled"]
         },
         "route:POST /admin/config/service": {
             "status": "planned",
@@ -1989,8 +1989,8 @@
             "phase": 2
         },
         "route:POST /v1/tokens": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["token-scope: address and referrer restrictions refuse what they do not list"]
         },
         "route:POST /v1/verifyAccount": {
             "status": "planned",

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { readSutConfig, type SutConfig } from './sut.ts';
 import { flushDatabase } from './runner/redis.ts';
 import { jsonRequest, listenLoopback, type JsonResponse } from './runner/net.ts';
-import { runCli, startBuild, waitForReady, type BuildProcess } from './runner/process.ts';
+import { runCli, startBuild, waitForReady, type BuildProcess, type CliResult } from './runner/process.ts';
 import { RELEASE_PATH, startLicenseServer } from './fixtures/license-server.ts';
 import { startEgressGuard, type EgressGuard } from './fixtures/egress-guard.ts';
 import type { RecordingServer } from './fixtures/recording-server.ts';
@@ -38,6 +38,8 @@ export interface Instance {
     readonly egress: EgressGuard;
     /** Calls the API with the instance token */
     api(method: string, path: string, body?: unknown): Promise<ApiResponse>;
+    /** Runs a command of the build's CLI with the environment of the instance */
+    cli(args: string[]): Promise<CliResult>;
     stop(): Promise<void>;
 }
 
@@ -99,6 +101,8 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
     const licenseServer = await startLicenseServer();
     const egress = await startEgressGuard();
     let build: BuildProcess | null = null;
+    // the environment of the build, for cli()
+    let buildEnv: Record<string, string> = {};
     const stop = async () => {
         await build?.stop();
         await Promise.all([licenseServer.close(), egress.close()]);
@@ -125,6 +129,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
             options.env || {}
         );
 
+        buildEnv = env;
         const issued = await runCli(config.command, ['tokens', 'issue', '--scope', '*', '--description', 'conformance suite'], env);
         token = issued.stdout.trim();
         if (issued.status !== 0 || !/^[0-9a-f]{64}$/.test(token)) {
@@ -154,6 +159,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
         licenseServer,
         egress,
         api: (method, path, body) => jsonRequest(baseUrl, method, path, body, { Authorization: `Bearer ${token}` }),
+        cli: args => runCli(config.command, args, buildEnv),
         stop
     };
 }
