@@ -54,7 +54,8 @@ async function refreshTokenFor(user: string): Promise<string> {
         response_type: 'code',
         client_id: CLIENT_ID,
         redirect_uri: REDIRECT,
-        scope: `openid offline_access ${GRAPH_SCOPE}`,
+        // what EmailEngine's consent page asks for an api app: reading and changing mail, and sending it
+        scope: `openid offline_access ${GRAPH_SCOPE} https://graph.microsoft.com/Mail.Send`,
         login_hint: user
     }).toString();
     const consent = await fetch(authorize, { redirect: 'manual' });
@@ -122,6 +123,25 @@ test('a Graph account syncs from the emulator and announces a delivered message'
     const message = await instance.api('GET', `/v1/account/graph-api/message/${encodeURIComponent(arrived.data.id)}?textType=*`);
     assert.equal(message.status, 200, JSON.stringify(message.body));
     assert.match(JSON.stringify(message.body), /Hello over REST/);
+});
+
+test('a message submitted for the Graph account is sent through sendMail and reaches its recipient', { skip, timeout: 120000 }, async () => {
+    const { user: recipient } = imapkit.user(2);
+    const queued = await instance.api('POST', '/v1/account/graph-api/submit', {
+        from: { address: imapkit.user(1).user },
+        to: [{ address: recipient }],
+        subject: 'Sent through Graph',
+        text: 'Hello from EmailEngine'
+    });
+    assert.equal(queued.status, 200, JSON.stringify(queued.body));
+    await webhooks.waitFor('messageSent', 'graph-api', undefined, 60000);
+
+    const messages = (await imapkit.rest('GET', `/v1/accounts/${encodeURIComponent(recipient)}/mailboxes/INBOX/messages?raw=true`)) as { raw: string }[];
+    const sources = messages.map(message => Buffer.from(message.raw, 'base64').toString());
+    assert.ok(
+        sources.some(source => /Subject: Sent through Graph/.test(source)),
+        sources.join(' | ').slice(0, 600)
+    );
 });
 
 test('nothing left the machine', { skip }, () => {
