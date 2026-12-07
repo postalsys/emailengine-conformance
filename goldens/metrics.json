@@ -42,7 +42,7 @@
     "imap_connections": {
         "type": "gauge",
         "help": "Current IMAP connection state",
-        "labels": []
+        "labels": ["status"]
     },
     "imap_responses": {
         "type": "counter",
@@ -77,7 +77,7 @@
     "outlook_subscriptions": {
         "type": "gauge",
         "help": "MS Graph webhook subscription states",
-        "labels": []
+        "labels": ["status"]
     },
     "queue_failed_jobs": {
         "type": "gauge",

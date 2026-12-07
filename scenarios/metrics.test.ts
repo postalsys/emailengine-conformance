@@ -5,8 +5,8 @@
 // Comparison rule: family names, types, HELP text and the label names of the samples. Values are never compared, nor
 // which label values occur. The Node runtime's default families (nodejs_*, process_*) and the thread start and stop
 // counters are left out: they describe the runtime, not EmailEngine, and a build on another runtime has none of them.
-// The event loop delay gauges get their first samples after a measuring interval, so the exposition is read once they
-// have them. Runs without a license.
+// Several gauges (the event loop delays, the IMAP connection and Graph subscription counts) get their first samples
+// after an interval, so the exposition is read once each has them. Runs without a license.
 
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,6 +21,8 @@ interface Family {
     labels: string[];
 }
 
+// gauges that report on an interval: the exposition is settled once each has its first samples
+const SETTLED = ['thread_event_loop_delay_p99_seconds', 'thread_event_loop_delay_max_seconds', 'imap_connections', 'outlook_subscriptions'];
 const GOLDEN_URL = new URL('../goldens/metrics.json', import.meta.url);
 // the manifest's runtime:node-metrics item: the runtime's defaults and the thread start and stop counters
 const RUNTIME = /^(nodejs_|process_|thread_starts$|thread_stops$)/;
@@ -74,9 +76,9 @@ test('every EmailEngine metric family is exposed as the golden records', { timeo
     const text = await waitUntil(
         async () => {
             const current = await read();
-            return /^thread_event_loop_delay_p99_seconds\{/m.test(current) && current;
+            return SETTLED.every(name => new RegExp(`^${name}\\{`, 'm').test(current)) && current;
         },
-        'the event loop delay gauges have samples',
+        `${SETTLED.join(', ')} have samples`,
         30000
     );
     const served = parseExposition(text);
