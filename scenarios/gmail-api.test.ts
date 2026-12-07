@@ -49,6 +49,8 @@ const GMAIL_STORAGE = {
 };
 
 let imapkit: ImapKit;
+// the OAuth app the accounts use, created by the first test
+let appId: string;
 let webhooks: WebhookReceiver;
 let instance: Instance;
 
@@ -109,7 +111,7 @@ test('a Gmail API account syncs from the emulator and announces a delivered mess
         redirectUrl: REDIRECT
     });
     assert.equal(app.status, 200, JSON.stringify(app.body));
-    const appId = (app.body as { id: string }).id;
+    appId = (app.body as { id: string }).id;
 
     const { user } = imapkit.user(1);
     const created = await instance.api('POST', '/v1/account', {
@@ -127,6 +129,32 @@ test('a Gmail API account syncs from the emulator and announces a delivered mess
     const message = await instance.api('GET', `/v1/account/gmail-api/message/${encodeURIComponent(arrived.data.id)}?textType=*`);
     assert.equal(message.status, 200, JSON.stringify(message.body));
     assert.match(JSON.stringify(message.body), /Hello over REST/);
+});
+
+test('a message one Gmail account sends is found by the other through the history poll', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's gmail-polling integration test: the app has no Pub/Sub app, so only the poll can find it
+    const { user: sender } = imapkit.user(2);
+    const added = await instance.api('POST', '/v1/account', {
+        account: 'gmail-sender',
+        name: 'Gmail sender',
+        email: sender,
+        oauth2: { provider: appId, auth: { user: sender }, refreshToken: await refreshTokenFor(sender) }
+    });
+    assert.equal(added.status, 200, JSON.stringify(added.body));
+    await webhooks.waitFor('accountInitialized', 'gmail-sender', undefined, 90000);
+
+    const originalMessageId = `<poll-${Date.now()}@example.com>`;
+    const queued = await instance.api('POST', '/v1/account/gmail-sender/submit', {
+        to: [{ name: 'Poll Account 1', address: imapkit.user(1).user }],
+        subject: 'Polling proof',
+        text: 'This message must be detected by the first account through the poll.',
+        messageId: originalMessageId
+    });
+    assert.equal(queued.status, 200, JSON.stringify(queued.body));
+    const sent = await webhooks.waitFor('messageSent', 'gmail-sender', hook => hook.data?.originalMessageId === originalMessageId, 60000);
+    const found = await webhooks.waitFor('messageNew', 'gmail-api', hook => hook.data?.subject?.trim() === 'Polling proof', 60000);
+    assert.ok(sent.data.messageId);
+    assert.equal(found.data.subject.trim(), 'Polling proof');
 });
 
 test('nothing left the machine', { skip }, () => {

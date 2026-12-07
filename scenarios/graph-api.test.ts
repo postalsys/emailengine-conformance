@@ -125,6 +125,37 @@ test('a Graph account syncs from the emulator and announces a delivered message'
     assert.match(JSON.stringify(message.body), /Hello over REST/);
 });
 
+test('later passes do not announce the message again, and Run sync takes a start within 30 days only', { skip, timeout: 120000 }, async () => {
+    // ported from EmailEngine's outlook-polling integration test: two more 10 s passes find it again and must not
+    // announce it twice
+    await new Promise(resolve => setTimeout(resolve, 25000));
+    const announced = webhooks
+        .received()
+        .filter(hook => hook.account === 'graph-api' && hook.event === 'messageNew' && hook.data?.subject === 'Through Microsoft Graph');
+    assert.equal(announced.length, 1, 'announced once');
+
+    const manualPasses = async () => {
+        const res = await fetch(`${instance.baseUrl}/metrics`, { headers: { Authorization: `Bearer ${instance.token}` } });
+        const line = (await res.text()).split('\n').find(entry => entry.startsWith('outlook_missed_recovery{') && entry.includes('reason="manual"'));
+        return line ? Number(line.split(' ').pop()) : 0;
+    };
+    const before = await manualPasses();
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const recent = await instance.api('PUT', '/v1/account/graph-api/sync', { sync: true, since: hourAgo });
+    assert.equal(recent.status, 200, JSON.stringify(recent.body));
+    assert.equal((recent.body as { sync: boolean }).sync, true);
+    const deadline = Date.now() + 20000;
+    while ((await manualPasses()) <= before) {
+        assert.ok(Date.now() < deadline, 'the manual pass ran');
+        await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    assert.equal(
+        (await instance.api('PUT', '/v1/account/graph-api/sync', { sync: true, since: new Date(Date.now() - 40 * 86400000).toISOString() })).status,
+        400
+    );
+    assert.equal((await instance.api('PUT', '/v1/account/graph-api/sync', { sync: true, since: new Date(Date.now() + 3600000).toISOString() })).status, 400);
+});
+
 test('a message submitted for the Graph account is sent through sendMail and reaches its recipient', { skip, timeout: 120000 }, async () => {
     const { user: recipient } = imapkit.user(2);
     const queued = await instance.api('POST', '/v1/account/graph-api/submit', {
