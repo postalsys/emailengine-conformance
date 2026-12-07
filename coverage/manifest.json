@@ -109,7 +109,7 @@
         "area:operations": {
             "status": "planned",
             "phase": 5,
-            "note": "Health, metrics, stats, logs API, log line schema, security headers, CSP"
+            "note": "Health, metrics, stats, logs API, log line schema, security headers, CSP. Covered so far: the metric families (scenarios/metrics.test.ts) and the security headers of every profile with the CSP nonce (scenarios/security-headers.test.ts)"
         },
         "area:packaging": {
             "status": "planned",
