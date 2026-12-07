@@ -25,17 +25,18 @@ after(async () => {
     await instance?.stop();
 });
 
-// the condition rows are not grouped per row, so a row's controls are told apart by position
+// every condition row is a group named "Condition n" by its position
 const conditions = (page: Page) => page.getByRole('group', { name: 'Conditions' });
-const row = (page: Page, n: number) => ({
-    field: conditions(page).getByRole('combobox', { name: 'Field' }).nth(n),
-    test: conditions(page).getByRole('combobox', { name: 'Test' }).nth(n),
-    values: conditions(page)
-        .getByRole('textbox', { name: /^Values/ })
-        .nth(n),
-    letterCase: conditions(page).getByRole('combobox', { name: 'Letter case' }).nth(n),
-    remove: conditions(page).getByRole('button', { name: 'Remove condition' }).nth(n)
-});
+const row = (page: Page, n: number) => {
+    const group = page.getByRole('group', { name: `Condition ${n + 1}`, exact: true });
+    return {
+        field: group.getByRole('combobox', { name: 'Field' }),
+        test: group.getByRole('combobox', { name: 'Test' }),
+        values: group.getByRole('textbox', { name: /^Values/ }),
+        letterCase: group.getByRole('combobox', { name: 'Letter case' }),
+        remove: group.getByRole('button', { name: 'Remove condition' })
+    };
+};
 
 async function runFilterTest(page: Page, payload?: unknown): Promise<string> {
     if (payload !== undefined) {

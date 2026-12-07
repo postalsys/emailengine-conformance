@@ -104,8 +104,8 @@ test('every queue page renders each state tab, and an unknown queue or state goe
         for (const state of STATES) {
             const response = await page.goto(`/admin/queues/${name}?state=${state}`);
             assert.equal(response?.status(), 200, `${name}/${state}`);
-            // the current tab is marked only by its styling (no aria-current), so the section heading it shows is checked
-            await page.getByRole('heading', { name: new RegExp(`^${state}$`, 'i') }).waitFor();
+            const current = page.getByRole('navigation', { name: 'Entries by state' }).locator('[aria-current="page"]');
+            assert.match((await current.textContent()) || '', new RegExp(state, 'i'), `${name}: the ${state} tab is the current one`);
         }
     }
     await page.goto('/admin/queues/nope');

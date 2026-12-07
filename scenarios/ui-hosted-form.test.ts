@@ -55,17 +55,18 @@ test('an IMAP account is added through the hosted form and connects', { skip, ti
     await page.getByRole('textbox', { name: 'Password' }).fill(imapkit.user(1).password);
     await page.getByRole('button', { name: 'Continue' }).click();
 
-    // the server settings step: example.com publishes nothing autodiscovery can use, so the user enters them. The IMAP
-    // and SMTP sections are not grouped, so their fields are told apart by order (IMAP first)
+    // the server settings step: example.com publishes nothing autodiscovery can use, so the user enters them, in the
+    // IMAP and SMTP groups
     await page.getByText('Server settings could not be detected automatically').waitFor();
-    for (const [n, server] of [
-        [0, imap],
-        [1, smtp]
+    for (const [name, server] of [
+        ['IMAP', imap],
+        ['SMTP', smtp]
     ] as const) {
-        await page.getByRole('textbox', { name: 'Hostname' }).nth(n).fill(server.host);
-        await page.getByRole('spinbutton', { name: 'Port' }).nth(n).fill(String(server.port));
-        await page.getByRole('checkbox', { name: 'Use TLS' }).nth(n).setChecked(server.secure);
-        assert.equal(await page.getByRole('textbox', { name: 'Username' }).nth(n).inputValue(), email);
+        const section = page.getByRole('group', { name });
+        await section.getByRole('textbox', { name: 'Hostname' }).fill(server.host);
+        await section.getByRole('spinbutton', { name: 'Port' }).fill(String(server.port));
+        await section.getByRole('checkbox', { name: 'Use TLS' }).setChecked(server.secure);
+        assert.equal(await section.getByRole('textbox', { name: 'Username' }).inputValue(), email);
     }
     // the main button tests the connection first, as a user would submit it
     await page.getByRole('button', { name: 'Save and continue' }).click();

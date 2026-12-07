@@ -77,6 +77,17 @@ async function browser() {
 
 const accountIdOf = (html: string) => /account=([^&"'<>\s]+)/.exec(decode(html))?.[1] || null;
 
+test('a form link needs a Service URL, and asking without one is a conflict, not a server fault', async () => {
+    const res = await instance.api('POST', '/v1/authentication/form', {
+        account: 'no-url',
+        name: 'No URL',
+        email: 'no-url@example.com',
+        redirectUrl: 'https://app.example.com/done'
+    });
+    assert.equal(res.status, 409, JSON.stringify(res.body));
+    assert.equal((res.body as { code: string }).code, 'MissingServiceURLSetup');
+});
+
 test('the connection test needs a signed blob with a nonce', async () => {
     const { crumb, post } = await browser();
     assert.equal((await post('/accounts/new/imap/test', { crumb, ...closedPorts }, true)).status, 400, 'no blob');
