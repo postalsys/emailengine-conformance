@@ -16,20 +16,55 @@ test('redis: commands are encoded in the Redis protocol', () => {
     assert.equal(encodeCommand(['AUTH', 'pä']), '*2\r\n$4\r\nAUTH\r\n$3\r\npä\r\n');
 });
 
-test('redis: a flush authenticates, selects the database of the URL and flushes it', async t => {
+/** A Redis stand-in that answers CLIENT ID and CLIENT LIST, and OK to everything else */
+async function fakeRedis(clientList: string): Promise<{ port: number; received: string[]; close(): void }> {
     const received: string[] = [];
     const server = createServer((socket: Socket) => {
         socket.on('data', chunk => {
             received.push(chunk.toString());
-            const commands = chunk.toString().split('*').filter(Boolean).length;
-            socket.write('+OK\r\n'.repeat(commands));
+            const replies = chunk
+                .toString()
+                .split('*')
+                .filter(Boolean)
+                .map(command => {
+                    if (command.includes('\r\nCLIENT\r\n$2\r\nID\r\n')) {
+                        return ':7\r\n';
+                    }
+                    if (command.includes('\r\nCLIENT\r\n$4\r\nLIST\r\n')) {
+                        return `$${Buffer.byteLength(clientList)}\r\n${clientList}\r\n`;
+                    }
+                    return '+OK\r\n';
+                });
+            socket.write(replies.join(''));
         });
     });
     const port = await listen(server);
-    t.after(() => server.close());
+    return { port, received, close: () => server.close() };
+}
 
-    await flushDatabase(`redis://user:p%40ss@127.0.0.1:${port}/14`);
-    assert.equal(received.join(''), encodeCommand(['AUTH', 'user', 'p@ss']) + encodeCommand(['SELECT', '14']) + encodeCommand(['FLUSHDB']));
+const OWN_CLIENT = 'id=7 addr=127.0.0.1:50001 name= age=0 db=14 cmd=client|list\n';
+
+test('redis: a flush authenticates, selects the database of the URL, checks it is unused and flushes it', async t => {
+    const redis = await fakeRedis(OWN_CLIENT);
+    t.after(() => redis.close());
+
+    await flushDatabase(`redis://user:p%40ss@127.0.0.1:${redis.port}/14`);
+    assert.equal(
+        redis.received.join(''),
+        encodeCommand(['AUTH', 'user', 'p@ss']) +
+            encodeCommand(['SELECT', '14']) +
+            encodeCommand(['CLIENT', 'ID']) +
+            encodeCommand(['CLIENT', 'LIST']) +
+            encodeCommand(['FLUSHDB'])
+    );
+});
+
+test('redis: a database another client is still using is not flushed', { timeout: 15000 }, async t => {
+    const redis = await fakeRedis(OWN_CLIENT + 'id=9 addr=127.0.0.1:50002 name=ee age=300 db=14 cmd=brpoplpush\n');
+    t.after(() => redis.close());
+
+    await assert.rejects(flushDatabase(`redis://127.0.0.1:${redis.port}/14`), /Another client is using Redis database 14.*127\.0\.0\.1:50002/);
+    assert.ok(!redis.received.join('').includes('FLUSHDB'), 'nothing was flushed');
 });
 
 test('redis: a refusal is an error', async t => {
