@@ -26,8 +26,9 @@ export interface WebhookReceiver {
 
 const asWebhook = (request: RecordedRequest) => (request.json || {}) as Webhook;
 
-export async function startWebhookReceiver(): Promise<WebhookReceiver> {
-    const server = await startRecordingServer({ 'POST /webhook': () => ({ status: 200, body: { ok: true } }) });
+/** Starts a receiver; `port` fixes its address, for a URL a build stores encrypted (the upgrade tier) */
+export async function startWebhookReceiver(port = 0): Promise<WebhookReceiver> {
+    const server = await startRecordingServer({ 'POST /webhook': () => ({ status: 200, body: { ok: true } }) }, undefined, port);
     const received = () => server.requests.map(asWebhook);
     return {
         url: `${server.url}/webhook`,

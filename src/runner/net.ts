@@ -10,10 +10,10 @@ interface Listenable {
 }
 
 /** Listens on a free port of the loopback interface and resolves with the port */
-export function listenLoopback(server: Listenable): Promise<number> {
+export function listenLoopback(server: Listenable, port = 0): Promise<number> {
     return new Promise((resolve, reject) => {
         server.once('error', reject);
-        server.listen(0, '127.0.0.1', () => {
+        server.listen(port, '127.0.0.1', () => {
             server.off('error', reject);
             resolve((server.address() as AddressInfo).port);
         });

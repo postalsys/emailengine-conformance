@@ -34,7 +34,9 @@ export interface RecordingServer {
 
 export async function startRecordingServer(
     routes: Record<string, Responder> = {},
-    fallback: Responder = () => ({ status: 404, body: { error: 'Not found' } })
+    fallback: Responder = () => ({ status: 404, body: { error: 'Not found' } }),
+    /** a fixed port, for an address a build stores encrypted and so must find again; a free one otherwise */
+    listenPort = 0
 ): Promise<RecordingServer> {
     const table = new Map(Object.entries(routes));
     const requests: RecordedRequest[] = [];
@@ -71,7 +73,7 @@ export async function startRecordingServer(
         });
     });
 
-    const port = await listenLoopback(server);
+    const port = await listenLoopback(server, listenPort);
 
     return {
         url: `http://127.0.0.1:${port}`,

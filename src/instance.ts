@@ -25,6 +25,10 @@ export interface InstanceOptions {
     readyTimeoutMs?: number;
     /** Start without a license even when the run has a CI token: a fresh instance, as an operator first sees it */
     unlicensed?: boolean;
+    /** Runs on the emptied database before the build starts, to put data there (the upgrade tier restores a snapshot) */
+    beforeStart?: (redisUrl: string) => Promise<void>;
+    /** The port to serve on, when the caller has to know the base URL before the build starts; a free one otherwise */
+    port?: number;
 }
 
 export type ApiResponse = JsonResponse;
@@ -96,6 +100,7 @@ async function mintLicenseFile(): Promise<string | null> {
 /** Starts the build from EE_SUT_CMD against EE_SUT_REDIS, with its fixtures */
 export async function startInstance(options: InstanceOptions = {}, config: SutConfig = readSutConfig()): Promise<Instance> {
     await flushDatabase(config.redisUrl);
+    await options.beforeStart?.(config.redisUrl);
 
     // minted before the guard exists: the one request a hermetic run makes to the internet
     const licenseFile = options.unlicensed ? null : await mintLicenseFile();
@@ -113,7 +118,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
     let token: string;
     let baseUrl: string;
     try {
-        const port = await freePort();
+        const port = options.port ?? (await freePort());
         baseUrl = `http://127.0.0.1:${port}`;
         const env: Record<string, string> = Object.assign(
             {
