@@ -1335,7 +1335,7 @@
         },
         "route:GET /v1/accounts": {
             "status": "covered",
-            "scenarios": ["smoke: the API takes the token the CLI minted, and refuses a request without one"]
+            "scenarios": ["scale: no account ended in an error state"]
         },
         "route:GET /v1/autoconfig": {
             "status": "planned",
