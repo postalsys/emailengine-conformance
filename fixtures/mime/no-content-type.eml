@@ -1,0 +1,6 @@
+From: sender@example.com
+To: rcpt@example.com
+Subject: No content type
+Message-ID: <no-content-type@example.com>
+
+A bare body with no MIME headers at all.

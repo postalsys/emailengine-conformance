@@ -70,8 +70,11 @@ export interface ImapKit {
     account(n: number): ImapKitAccount;
     /** calls the REST control API, throwing on an error answer */
     rest(method: string, path: string, body?: unknown): Promise<unknown>;
-    /** adds a message to a mailbox of an account, as a delivery from outside */
-    deliver(user: string, mailbox: string, raw: string, flags?: string[]): Promise<{ uid: number }>;
+    /**
+     * adds a message to a mailbox of an account, as a delivery from outside; a Buffer keeps its bytes as they are, and
+     * internaldate (IMAP form, "01-Dec-2026 09:00:00 +0000") fixes the arrival time
+     */
+    deliver(user: string, mailbox: string, raw: string | Buffer, flags?: string[], internaldate?: string): Promise<{ uid: number }>;
     stop(): Promise<void>;
 }
 
@@ -137,9 +140,14 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
             return { email: name, imap: server(ports.imap), smtp: server(ports.smtp) };
         },
         rest,
-        async deliver(user, mailbox, raw, flags = []) {
+        async deliver(user, mailbox, raw, flags = [], internaldate) {
             const path = `/v1/accounts/${encodeURIComponent(user)}/mailboxes/${encodeURIComponent(mailbox)}/messages`;
-            return (await rest('POST', path, { raw, flags })) as { uid: number };
+            const body = {
+                ...(Buffer.isBuffer(raw) ? { raw: raw.toString('base64'), encoding: 'base64' } : { raw }),
+                flags,
+                ...(internaldate ? { internaldate } : {})
+            };
+            return (await rest('POST', path, body)) as { uid: number };
         },
         stop: () => child.stop()
     };

@@ -1,0 +1,536 @@
+{
+    "attachments-rfc2231.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1029,
+        "subject": "Attachments with RFC 2231 names",
+        "from": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "image/gif",
+                "size": 36,
+                "embedded": true,
+                "inline": true,
+                "encodedInMessage": false,
+                "contentId": "<logo@example.com>"
+            },
+            {
+                "contentType": "application/pdf",
+                "size": 9,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false,
+                "filename": "Résumé final.pdf"
+            },
+            {
+                "contentType": "text/plain",
+                "size": 10,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false,
+                "filename": "a-very-long-file-name-that-is-split-over-two-parts.txt"
+            },
+            {
+                "contentType": "message/rfc822",
+                "size": 71,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<attachments@example.com>",
+        "headers": {
+            "from": ["sender@example.com"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Attachments with RFC 2231 names"],
+            "message-id": ["<attachments@example.com>"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/mixed; boundary=\"outer\""]
+        },
+        "text": {
+            "rfc822": "From: inner@example.com\nSubject: Forwarded inner message\n\nInner body",
+            "html": "<p>See <img src=\"cid:logo@example.com\"></p>",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "calendar.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 614,
+        "subject": "Meeting invitation",
+        "from": {
+            "name": "",
+            "address": "organizer@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "organizer@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "organizer@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "attendee@example.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "text/calendar",
+                "size": 272,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false,
+                "method": "REQUEST"
+            }
+        ],
+        "messageId": "<calendar@example.com>",
+        "headers": {
+            "from": ["organizer@example.com"],
+            "to": ["attendee@example.com"],
+            "subject": ["Meeting invitation"],
+            "message-id": ["<calendar@example.com>"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/alternative; boundary=\"alt\""]
+        },
+        "text": {
+            "plain": "You are invited.",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "encoded-words.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T08:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 498,
+        "subject": "Café ☕ and にほんご mixed",
+        "from": {
+            "name": "Örök",
+            "address": "orok@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "Örök",
+                "address": "orok@example.com"
+            }
+        ],
+        "sender": {
+            "name": "Örök",
+            "address": "orok@example.com"
+        },
+        "to": [
+            {
+                "name": "Doe, Jane",
+                "address": "jane@example.com"
+            },
+            {
+                "name": "Jörg Müller",
+                "address": "jorg@example.com"
+            }
+        ],
+        "cc": [
+            {
+                "name": "Undisclosed recipients",
+                "address": ""
+            },
+            {
+                "name": "team",
+                "address": ""
+            },
+            {
+                "name": "",
+                "address": "a@example.com"
+            },
+            {
+                "name": "",
+                "address": "b@example.com"
+            }
+        ],
+        "messageId": "<encoded-words@example.com>",
+        "headers": {
+            "from": ["=?UTF-8?B?w5Zyw7Zr?= <orok@example.com>"],
+            "to": ["\"Doe, Jane\" <jane@example.com>, =?ISO-8859-1?Q?J=F6rg_M=FCller?= <jorg@example.com>"],
+            "cc": ["Undisclosed recipients:;, team: a@example.com, b@example.com;"],
+            "subject": ["=?UTF-8?Q?Caf=C3=A9_=E2=98=95?= and =?ISO-2022-JP?B?GyRCJEskWyRzJDQbKEI=?= mixed"],
+            "date": ["Tue, 1 Dec 2026 10:00:00 +0200"],
+            "message-id": ["<encoded-words@example.com>"],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=utf-8"],
+            "content-transfer-encoding": ["8bit"]
+        },
+        "text": {
+            "plain": "Plain UTF-8 body: äöü €\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "format-flowed.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 347,
+        "subject": "Flowed text",
+        "from": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<flowed@example.com>",
+        "headers": {
+            "from": ["sender@example.com"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Flowed text"],
+            "message-id": ["<flowed@example.com>"],
+            "mime-version": ["1.0"],
+            "content-type": ["text/plain; charset=utf-8; format=flowed; delsp=yes"]
+        },
+        "text": {
+            "plain": "This is a long line that was wrapped by the sender and joins back together.\n> Quoted text that is alsoflowed.\n\nSignature follows.\n-- \nSender",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "legacy-charsets.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 605,
+        "subject": "Legacy charsets",
+        "from": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<charsets@example.com>",
+        "headers": {
+            "from": ["sender@example.com"],
+            "to": ["rcpt@example.com"],
+            "subject": ["Legacy charsets"],
+            "message-id": ["<charsets@example.com>"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/mixed; boundary=\"b\""]
+        },
+        "text": {
+            "plain": "Latin-1: äöü ß\nWindows-1252: € “quoted”\nKOI8-R: Привет\nUnknown charset falls back",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "mailparser-base64encodedroot.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 759,
+        "from": {
+            "name": "",
+            "address": "test@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "test@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "test@example.com"
+        },
+        "attachments": [
+            {
+                "contentType": "image/png",
+                "size": 429,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false,
+                "filename": "screenshot.png"
+            }
+        ],
+        "headers": {
+            "from": ["test@example.com"],
+            "content-type": ["image/png; name=\"screenshot.png\""],
+            "content-transfer-encoding": ["base64"],
+            "content-disposition": ["attachment; filename=\"screenshot.png\""]
+        },
+        "text": {},
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "mailparser-decoderended.eml": {
+        "path": "INBOX",
+        "date": "2004-09-09T08:15:52.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 966,
+        "subject": "Fwd: fotos",
+        "from": {
+            "name": "wwuaof",
+            "address": "booewq@uuui.com"
+        },
+        "replyTo": [
+            {
+                "name": "wwuaof",
+                "address": "booewq@uuui.com"
+            }
+        ],
+        "sender": {
+            "name": "wwuaof",
+            "address": "booewq@uuui.com"
+        },
+        "to": [
+            {
+                "name": "dabadabadu",
+                "address": "wwer@iiieww.net"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/rfc822",
+                "size": 0,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "headers": {
+            "date": ["Sun, 9 Sep 2004 03:15:52 -0500"],
+            "from": ["wwuaof <booewq@uuui.com>"],
+            "subject": ["Fwd: fotos"],
+            "to": ["dabadabadu <wwer@iiieww.net>"],
+            "content-type": ["multipart/mixed; boundary=\"0-328740690-1189354317=:31362\""],
+            "content-transfer-encoding": ["8bit"],
+            "mime-version": ["1.0"]
+        },
+        "text": {
+            "plain": "\n\nNote: forwarded message attached.\n       \n---------------------------------\nBe a better something.\nCheck it out.",
+            "rfc822": "",
+            "html": "<span>html sectionÜ</span>",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "mailparser-delivery-status.eml": {
+        "path": "INBOX",
+        "date": "2021-02-16T00:57:06.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 2615,
+        "subject": "Delivery Status Notification (Failure)",
+        "from": {
+            "name": "",
+            "address": "MAILER-DAEMON@amazonses.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "MAILER-DAEMON@amazonses.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "MAILER-DAEMON@amazonses.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "xxxxx@gmail.com"
+            }
+        ],
+        "attachments": [
+            {
+                "contentType": "message/delivery-status",
+                "size": 469,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            },
+            {
+                "contentType": "message/rfc822",
+                "size": 1060,
+                "embedded": false,
+                "inline": false,
+                "encodedInMessage": false
+            }
+        ],
+        "messageId": "<xxxxxxxxxxx@email.amazonses.com>",
+        "headers": {
+            "delivered-to": ["xxxxx@gmail.com"],
+            "date": ["Tue, 16 Feb 2021 00:57:06 +0000"],
+            "from": ["MAILER-DAEMON@amazonses.com"],
+            "to": ["xxxxx@gmail.com"],
+            "message-id": ["<xxxxxxxxxxx@email.amazonses.com>"],
+            "subject": ["Delivery Status Notification (Failure)"],
+            "mime-version": ["1.0"],
+            "content-type": ["multipart/report;  boundary=\"----=_Part_3532716_1471051372.1613437026471\";  report-type=delivery-status"],
+            "x-ses-outgoing": ["2021.02.16-0.0.0.0"],
+            "feedback-id": ["1.us-east-1.D1mWDvwUtiZJdKFArGKkGBe9wfRCdAX2ofq5lyeEo20=:AmazonSES"]
+        },
+        "text": {
+            "plain": "An error occurred while trying to deliver the mail to the following recipients:\nxxxx@xxxx.com\nHi,\n\nMessage\n",
+            "html": "<div>Hi, <div>&nbsp;</div><div>test email</div></div>",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox",
+        "isBounce": true,
+        "relatedMessageId": "<xxxxx@email.amazonses.com>"
+    },
+    "mailparser-mixed.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 904,
+        "headers": {
+            "content-type": ["multipart/mixed; boundary=\"--=b73b47c7-75f9-4775-93eb-475a43310901\""]
+        },
+        "text": {
+            "plain": "\nThis e-mail message has been scanned for Viruses and Content and cleared\n\nGood Morning;\n\n",
+            "html": "<HTML><HEAD></HEAD><BODY><HR> This e-mail message has been scanned for Viruses and Content and cleared <HR></BODY></HTML>",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "mailparser-nested.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 1425,
+        "from": {
+            "name": "",
+            "address": "u@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "u@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "u@example.com"
+        },
+        "headers": {
+            "from": ["u@example.com"],
+            "content-type": ["multipart/mixed; boundary=\"----=_NextPart_000_0D48_01CE140D.19527DD0\""]
+        },
+        "text": {
+            "plain": "\nDear Sir,\n\nGood evening.\n\n\n\n\n\n\n\nThe footer\n",
+            "html": "<p>Dear Sir</p><p>Good evening.</p><p></p><p>The footer</p>",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    },
+    "no-content-type.eml": {
+        "path": "INBOX",
+        "date": "2026-12-01T09:00:00.000Z",
+        "flags": [],
+        "unseen": true,
+        "size": 161,
+        "subject": "No content type",
+        "from": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "replyTo": [
+            {
+                "name": "",
+                "address": "sender@example.com"
+            }
+        ],
+        "sender": {
+            "name": "",
+            "address": "sender@example.com"
+        },
+        "to": [
+            {
+                "name": "",
+                "address": "rcpt@example.com"
+            }
+        ],
+        "messageId": "<no-content-type@example.com>",
+        "headers": {
+            "from": ["sender@example.com"],
+            "to": ["rcpt@example.com"],
+            "subject": ["No content type"],
+            "message-id": ["<no-content-type@example.com>"]
+        },
+        "text": {
+            "plain": "A bare body with no MIME headers at all.\n",
+            "hasMore": false
+        },
+        "specialUse": "\\Inbox",
+        "messageSpecialUse": "\\Inbox"
+    }
+}

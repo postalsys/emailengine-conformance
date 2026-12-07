@@ -1,0 +1,27 @@
+From: sender@example.com
+To: rcpt@example.com
+Subject: Legacy charsets
+Message-ID: <charsets@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b"
+
+--b
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Latin-1: =E4=F6=FC =DF
+--b
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 8bit
+
+Windows-1252: € “quoted”
+--b
+Content-Type: text/plain; charset=koi8-r
+Content-Transfer-Encoding: 8bit
+
+KOI8-R: ðÒÉ×ÅÔ
+--b
+Content-Type: text/plain; charset=x-no-such-charset
+
+Unknown charset falls back
+--b--

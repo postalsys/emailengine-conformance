@@ -1,0 +1,15 @@
+From: sender@example.com
+To: rcpt@example.com
+Subject: Flowed text
+Message-ID: <flowed@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed; delsp=yes
+
+This is a long line that was wrapped by the sen 
+der and joins back together.
+> Quoted text that is also 
+> flowed.
+
+Signature follows.
+-- 
+Sender

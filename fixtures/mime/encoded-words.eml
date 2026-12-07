@@ -1,0 +1,11 @@
+From: =?UTF-8?B?w5Zyw7Zr?= <orok@example.com>
+To: "Doe, Jane" <jane@example.com>, =?ISO-8859-1?Q?J=F6rg_M=FCller?= <jorg@example.com>
+Cc: Undisclosed recipients:;, team: a@example.com, b@example.com;
+Subject: =?UTF-8?Q?Caf=C3=A9_=E2=98=95?= and =?ISO-2022-JP?B?GyRCJEskWyRzJDQbKEI=?= mixed
+Date: Tue, 1 Dec 2026 10:00:00 +0200
+Message-ID: <encoded-words@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+Plain UTF-8 body: äöü €
