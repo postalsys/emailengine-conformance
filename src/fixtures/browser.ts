@@ -10,7 +10,7 @@
 // meets a backdrop left behind. The rule goes in as an adopted stylesheet, which the nonce CSP does not govern, so the
 // policy stays enforced. Only the fade is lost, which no scenario asserts.
 
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type Locator, type Page } from 'playwright';
 
 // runs in the page before its own scripts, as source text: the harness compiles for Node, without DOM types
 const NO_MOTION = `{
@@ -24,6 +24,15 @@ const NO_MOTION = `{
  * asks for one). The first admin request after the password was set through the CLI may answer with a redirect to
  * itself, which the browser follows.
  */
+/**
+ * Waits until an admin dialog has finished opening. FlyonUI's overlay shows the dialog first and completes its open on a
+ * timer; a click on one of its buttons before then is undone when the open completes, and the dialog stays.
+ */
+export async function dialogOpened(dialog: Locator, timeout = 10000): Promise<void> {
+    await dialog.waitFor({ timeout });
+    await dialog.page().waitForFunction(el => !el.classList.contains('overlay') || el.classList.contains('opened'), await dialog.elementHandle(), { timeout });
+}
+
 export async function adminLogin(page: Page, password: string): Promise<void> {
     await page.goto('/admin/login');
     await page.getByRole('textbox', { name: 'Username' }).fill('admin');
