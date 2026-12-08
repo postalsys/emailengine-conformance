@@ -42,3 +42,21 @@ export function readSutConfig(env: NodeJS.ProcessEnv = process.env): SutConfig {
 
     return { command, redisUrl };
 }
+
+/**
+ * A second database for a scenario that runs two builds side by side (two installs on one host): EE_SUT_REDIS_SECOND
+ * when set, otherwise the database after EE_SUT_REDIS on the same server. It is flushed like the first
+ */
+export function readSecondRedisUrl(env: NodeJS.ProcessEnv = process.env): string {
+    const given = (env.EE_SUT_REDIS_SECOND || '').trim();
+    if (given) {
+        return readSutConfig({ ...env, EE_SUT_REDIS: given }).redisUrl;
+    }
+    const first = new URL(readSutConfig(env).redisUrl);
+    const db = Number(first.pathname.slice(1)) + 1;
+    if (db > 15) {
+        throw new SutConfigError('EE_SUT_REDIS names database 15, so there is no next one: set EE_SUT_REDIS_SECOND');
+    }
+    first.pathname = `/${db}`;
+    return first.toString();
+}

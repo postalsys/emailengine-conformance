@@ -21,6 +21,7 @@ npm run scenarios
 
 - `EE_SUT_CMD`: the command that runs the build under test, a `node` command or a binary. Scenarios also run its CLI commands through it (`tokens issue`, `password`), so point it at `bin/emailengine.js`, not `server.js`, which starts the server whatever it is given.
 - `EE_SUT_REDIS`: a Redis URL with a database number. The suite flushes that database, so never point it at data you want to keep.
+- `EE_SUT_REDIS_SECOND`: optional. The database for a second build, in scenarios that run two installs side by side; by default the one after `EE_SUT_REDIS` on the same server. Flushed the same way.
 - `EE_CI_LICENSE_TOKEN`: optional. Postal Systems CI only. Without it, the scenarios that need a licensed instance (running workers) are skipped and the summary says how many.
 
 ## Upgrade tier

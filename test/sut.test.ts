@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { readSutConfig, SutConfigError } from '../src/sut.ts';
+import { readSecondRedisUrl, readSutConfig, SutConfigError } from '../src/sut.ts';
 
 const REDIS = 'redis://127.0.0.1:6379/14';
 
@@ -18,4 +18,12 @@ test('requires a Redis URL that names a database, since the suite flushes it', (
         assert.throws(() => readSutConfig({ EE_SUT_CMD: 'x', EE_SUT_REDIS }), SutConfigError, String(EE_SUT_REDIS));
     }
     assert.equal(readSutConfig({ EE_SUT_CMD: 'x', EE_SUT_REDIS: 'rediss://h:6380/3' }).redisUrl, 'rediss://h:6380/3');
+});
+
+test('a second database is the next one on the same server, or the one given', () => {
+    const env = { EE_SUT_CMD: 'node server.js', EE_SUT_REDIS: 'redis://127.0.0.1:6379/14' };
+    assert.equal(readSecondRedisUrl(env), 'redis://127.0.0.1:6379/15');
+    assert.equal(readSecondRedisUrl({ ...env, EE_SUT_REDIS_SECOND: 'redis://127.0.0.1:6380/3' }), 'redis://127.0.0.1:6380/3');
+    assert.throws(() => readSecondRedisUrl({ ...env, EE_SUT_REDIS: 'redis://127.0.0.1:6379/15' }), SutConfigError);
+    assert.throws(() => readSecondRedisUrl({ ...env, EE_SUT_REDIS_SECOND: 'redis://127.0.0.1:6379' }), SutConfigError);
 });

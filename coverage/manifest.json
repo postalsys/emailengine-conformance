@@ -271,6 +271,11 @@
             "status": "planned",
             "phase": 2
         },
+        "env:EENGINE_CALENDAR_SYNC_INTERVAL": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
+        },
         "env:EENGINE_CHANGE_EVENT_RETRY_DELAYS": {
             "status": "planned",
             "phase": 3,
@@ -283,6 +288,11 @@
         "env:EENGINE_CONNECTION_SETUP_DELAY": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_CONTACT_SYNC_INTERVAL": {
+            "status": "planned",
+            "phase": 2,
+            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
         },
         "env:EENGINE_CORS_MAX_AGE": {
             "status": "planned",
