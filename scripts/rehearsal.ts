@@ -9,7 +9,8 @@
 // EE_SOURCE is a clone of its own with node_modules installed, not a checkout someone is working in: every copy is a
 // worktree of it, at its HEAD.
 //
-// Each copy gets a database of its own (1, 2, ...) on the Redis server EE_SUT_REDIS names. The upgrade tier is left
+// Each of the parallel runs gets two databases of its own on the Redis server EE_SUT_REDIS names (slot k: 2k+1 and
+// 2k+2, the second for scenarios that run two builds side by side); a slot runs its copies one after another. The upgrade tier is left
 // out: its webhook receiver listens on a fixed port that parallel runs cannot share. Writes rehearsal/report.md.
 
 import { execFileSync, spawn } from 'node:child_process';
@@ -108,19 +109,32 @@ function stopGroup(pid: number | undefined): void {
     }
 }
 
-function run(copy: string, db: number, label: string): Promise<{ output: string; error?: string | undefined }> {
+/** The two databases of a parallel slot */
+export function slotDatabases(slot: number): [number, number] {
+    return [2 * slot + 1, 2 * slot + 2];
+}
+
+function run(copy: string, slot: number, label: string): Promise<{ output: string; error?: string | undefined }> {
     const scenarios = readdirSync(join(ROOT, 'scenarios'))
         .filter(name => name.endsWith('.test.ts') && name !== 'upgrade-snapshot.test.ts')
         .map(name => join('scenarios', name));
+    const [db, secondDb] = slotDatabases(slot);
     const redis = new URL(process.env.EE_SUT_REDIS!);
     redis.pathname = `/${db}`;
+    const second = new URL(redis);
+    second.pathname = `/${secondDb}`;
     return new Promise(resolve => {
         const child = spawn(process.execPath, ['--test', '--test-concurrency=1', '--test-force-exit', '--disable-warning=ExperimentalWarning', ...scenarios], {
             cwd: ROOT,
             // a group of its own, so a timeout takes the builds and servers down with the runner instead of orphaning
             // them on the database the next run uses
             detached: process.platform !== 'win32',
-            env: { ...process.env, EE_SUT_CMD: `node ${join(copy, 'bin', 'emailengine.js')}`, EE_SUT_REDIS: redis.toString() }
+            env: {
+                ...process.env,
+                EE_SUT_CMD: `node ${join(copy, 'bin', 'emailengine.js')}`,
+                EE_SUT_REDIS: redis.toString(),
+                EE_SUT_REDIS_SECOND: second.toString()
+            }
         });
         let output = '';
         child.stdout.on('data', chunk => (output += chunk));
@@ -165,31 +179,32 @@ async function main(): Promise<void> {
         return;
     }
     const copies: string[] = [];
-    const runJob = async (bug: Bug | null, db: number) => {
+    const runJob = async (bug: Bug | null, slot: number) => {
         const id = bug ? bug.id : 'baseline';
         const copy = copyOf(source, bug);
         copies.push(copy);
-        console.log(`${new Date().toISOString()} ${id} started on database ${db}`);
-        const { output, error } = await run(copy, db, id);
+        console.log(`${new Date().toISOString()} ${id} started on databases ${slotDatabases(slot).join(' and ')}`);
+        const { output, error } = await run(copy, slot, id);
         writeFileSync(join(ROOT, 'rehearsal', `${id}.log`), output);
         results.set(id, { id, description: bug ? bug.description : 'no bug planted', failed: failedTests(output), error });
     };
-    const jobs = bugs.map((bug, i) => ({ bug, db: i + 2 }));
     let next = 0;
-    const worker = async () => {
-        while (next < jobs.length) {
-            const { bug, db } = jobs[next++];
-            await runJob(bug, db);
+    const worker = async (slot: number) => {
+        while (next < bugs.length) {
+            await runJob(bugs[next++], slot);
         }
     };
     try {
         // the baseline runs alone and first: a setup that cannot even pass the smoke tier would make every bug look caught
-        await runJob(null, 1);
+        await runJob(null, 0);
         const baseline = results.get('baseline')!;
         if (baseline.error || baseline.failed.some(test => test.startsWith('smoke.test.ts'))) {
             throw new Error(`The unmodified copy did not pass the smoke tier (${baseline.error || baseline.failed.join(', ')}); see rehearsal/baseline.log`);
         }
-        await Promise.all(Array.from({ length: Math.min(parallel, jobs.length) }, worker));
+        if (parallel > 7) {
+            throw new Error('At most 7 parallel runs: each takes two of the 16 databases, and the first is left alone');
+        }
+        await Promise.all(Array.from({ length: Math.min(parallel, bugs.length) }, (_, slot) => worker(slot)));
     } finally {
         for (const copy of copies) {
             execFileSync('git', ['-C', source, 'worktree', 'remove', '--force', copy]);

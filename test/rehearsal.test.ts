@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { NOISE_AT, caught, failedTests, plant, repeatedFailures, type Bug } from '../scripts/rehearsal.ts';
+import { NOISE_AT, caught, failedTests, plant, repeatedFailures, slotDatabases, type Bug } from '../scripts/rehearsal.ts';
 
 const bug: Bug = { id: 'x', file: 'f.js', find: "digest('base64url')", replace: "digest('hex')", description: 'd' };
 
@@ -47,4 +47,10 @@ test('every listed bug plants into the source it names', { skip: process.env.EE_
     for (const entry of bugs) {
         plant(readFileSync(`${process.env.EE_SOURCE}/${entry.file}`, 'utf8'), entry);
     }
+});
+
+test('each parallel slot has two databases no other slot uses, and none is database 0', () => {
+    const used = [0, 1, 2, 3, 4, 5, 6].flatMap(slot => slotDatabases(slot));
+    assert.equal(new Set(used).size, used.length);
+    assert.ok(Math.min(...used) >= 1 && Math.max(...used) <= 15);
 });

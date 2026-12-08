@@ -10,7 +10,6 @@ import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
-import { waitUntil } from '../src/fixtures/poll.ts';
 
 const CLIENT_ID = 'emailengine-conformance';
 const CLIENT_SECRET = 'conformance-secret';
@@ -120,18 +119,11 @@ test('a Graph account subscribes to its messages and announces a delivered messa
     });
     assert.equal(created.status, 200, JSON.stringify(created.body));
     await webhooks.waitFor('accountInitialized', 'graph-notify', undefined, 90000);
-    // accountInitialized can come before the change subscription exists, and a message delivered in between is never
-    // notified (the recovery pass is off): wait until the build reports the subscription created
-    await waitUntil(
-        async () => {
-            const account = (await instance.api('GET', '/v1/account/graph-notify')).body as {
-                outlookSubscription?: { id?: string; state?: { state?: string } };
-            };
-            return !!account.outlookSubscription?.id && account.outlookSubscription.state?.state === 'created';
-        },
-        'the change subscription to be created',
-        60000
-    );
+    // accountInitialized means new mail is announced from now on: the change subscription exists by then, so a message
+    // delivered at once is notified (the recovery pass is off, so nothing else could bring it in)
+    const account = (await instance.api('GET', '/v1/account/graph-notify')).body as { outlookSubscription?: { id?: string; state?: { state?: string } } };
+    assert.ok(account.outlookSubscription?.id, 'the change subscription exists when accountInitialized is sent');
+    assert.equal(account.outlookSubscription?.state?.state, 'created');
 
     await imapkit.deliver(user, 'INBOX', 'From: sender@example.com\r\nTo: user1@example.com\r\nSubject: Through Microsoft Graph\r\n\r\nHello over REST\r\n');
     // the recovery pass is off: only the notification can bring the message in, and it does so at once
