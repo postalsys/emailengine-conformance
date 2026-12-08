@@ -52,11 +52,11 @@ after(async () => {
 
 const box = (name: string) => page.getByRole('checkbox', { name, exact: true });
 const radio = (name: string) => page.getByRole('radio', { name, exact: true });
-// The form puts every MCP level in one group named "Access level", so the email and the calendar sections both offer
-// "Read-only" and "Full access" with nothing to tell them apart by role and name. Until each section is a named group
-// (as on the MCP settings page), the email level is the first of the two in page order and the calendar level the last.
-const mailLevel = (name: string) => radio(name).first();
-const calendarLevel = (name: string) => radio(name).last();
+// Each MCP section is a group named by its label, which is what tells the email and calendar "Read-only" and
+// "Full access" apart
+const level = (section: string, name: string) => page.getByRole('group', { name: section }).getByRole('radio', { name, exact: true });
+const mailLevel = (name: string) => level('Email access', name);
+const calendarLevel = (name: string) => level('Calendars, contacts and tasks', name);
 const restrict = () => box('Restrict what this token can do');
 const create = () => page.getByRole('button', { name: 'Create access token' }).click();
 const ACTIONS = ['Read', 'Create and modify', 'Send email', 'Delete'];
