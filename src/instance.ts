@@ -146,10 +146,6 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
                 EENGINE_HTTP_PROXY_ENABLED: 'true',
                 EENGINE_HTTP_PROXY_URL: egress.url,
                 EENGINE_LOG_LEVEL: 'info',
-                // the surface EmailEngine records (its route table, OpenAPI golden and validation golden) has the calendar
-                // and contacts routes registered, which a build serves only with this switch on; off by default, and a
-                // build that does not know it ignores it
-                EENGINE_CALENDAR_CONTACTS_ENABLED: 'true',
                 EENGINE_EXPORT_PATH: exportDir
             },
             licenseFile ? { EENGINE_PREPARED_LICENSE: licenseFile } : {},

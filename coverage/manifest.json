@@ -862,36 +862,6 @@
             "status": "covered",
             "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
-        "route:DELETE /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:DELETE /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
         "route:DELETE /v1/account/{account}/export/{exportId}": {
             "status": "planned",
             "phase": 3
@@ -1365,89 +1335,9 @@
                 "imap-sync: the account connects and lists the mailboxes of the server"
             ]
         },
-        "route:GET /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/vcf": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/addressbook/{addressBook}/contacts": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/addressbooks": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
             "status": "covered",
             "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
-        },
-        "route:GET /v1/account/{account}/calendar-contacts": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/ics": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendar/{calendar}/events": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/calendars": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/contacts/search": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:GET /v1/account/{account}/events": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
         },
         "route:GET /v1/account/{account}/export/{exportId}": {
             "status": "planned",
@@ -2085,54 +1975,9 @@
             "status": "covered",
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
-        "route:POST /v1/account/{account}/addressbook/{addressBook}/contact": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/addressbook/{addressBook}/contacts/import": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/addressbooks": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/calendar/{calendar}/event": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/calendar/{calendar}/event/import": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/rsvp": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:POST /v1/account/{account}/calendars": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
         "route:POST /v1/account/{account}/export": {
             "status": "planned",
             "phase": 3
-        },
-        "route:POST /v1/account/{account}/freebusy": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
         },
         "route:POST /v1/account/{account}/mailbox": {
             "status": "covered",
@@ -2267,31 +2112,6 @@
             "status": "covered",
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
-        "route:PUT /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:PUT /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "route:PUT /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
         "route:PUT /v1/account/{account}/flush": {
             "status": "planned",
             "phase": 3
@@ -2388,16 +2208,6 @@
         "setting:authServer": {
             "status": "planned",
             "phase": 5
-        },
-        "setting:calendarSyncInterval": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
-        },
-        "setting:contactSyncInterval": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
         },
         "setting:dbscEnabled": {
             "status": "dropped",
@@ -2631,11 +2441,6 @@
         "setting:pageBrandName": {
             "status": "planned",
             "phase": 5
-        },
-        "setting:pimIndexLimit": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendar and contacts, switched off unless EENGINE_CALENDAR_CONTACTS_ENABLED is set"
         },
         "setting:proxyEnabled": {
             "status": "planned",
