@@ -60,7 +60,8 @@ jobs:
     scenarios:
         name: Scenarios (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
-        timeout-minutes: 30
+        # a full run takes 20 to 25 minutes on the hosted runners, and a slow runner ran into 30 on Dec 8
+        timeout-minutes: 45
         strategy:
             fail-fast: false
             matrix:
