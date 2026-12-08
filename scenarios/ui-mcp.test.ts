@@ -85,6 +85,7 @@ const authorizeUrl = (extra: Record<string, string> = {}) =>
 const radio = (group: string, name: string) => page.getByRole('group', { name: group }).getByRole('radio', { name, exact: true });
 const manage = (name: string) => radio('Instance management', name);
 const mail = (name: string) => radio('Email access', name);
+const calendar = (name: string) => radio('Calendars, contacts and tasks', name);
 
 /** "N of M MCP tools available", read off the count; null when it says there are none */
 async function toolCount(): Promise<{ available: number; offered: number; text: string } | null> {
@@ -232,6 +233,7 @@ test('the generator counts the tools the chosen sections leave', { skip, timeout
     // the widest choice of both sections leaves out nothing the page offers
     await manage('Administer').check();
     await mail('Full access').check();
+    await calendar('Full access').check();
     const everything = await toolCountChange(withMail.available);
     assert.equal(everything.available, everything.offered);
     // limiting the client to one account takes the instance-wide tools away

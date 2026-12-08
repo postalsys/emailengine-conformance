@@ -52,6 +52,11 @@ after(async () => {
 
 const box = (name: string) => page.getByRole('checkbox', { name, exact: true });
 const radio = (name: string) => page.getByRole('radio', { name, exact: true });
+// The form puts every MCP level in one group named "Access level", so the email and the calendar sections both offer
+// "Read-only" and "Full access" with nothing to tell them apart by role and name. Until each section is a named group
+// (as on the MCP settings page), the email level is the first of the two in page order and the calendar level the last.
+const mailLevel = (name: string) => radio(name).first();
+const calendarLevel = (name: string) => radio(name).last();
 const restrict = () => box('Restrict what this token can do');
 const create = () => page.getByRole('button', { name: 'Create access token' }).click();
 const ACTIONS = ['Read', 'Create and modify', 'Send email', 'Delete'];
@@ -293,12 +298,14 @@ test('an MCP mail token is provisioned by access level, with a tool count', { sk
             .textContent(),
         'Applies to MCP tool calls.'
     );
-    assert.equal(await radio('Read-only').isChecked(), true);
+    assert.equal(await mailLevel('Read-only').isChecked(), true);
     assert.equal(await radio('Observe').isVisible(), false, 'no management level without that scope');
     assert.equal(await box('Read').isVisible(), false, 'no API matrix');
     await page.getByText('Email access (Read-only)').waitFor();
     const readOnly = await toolCount();
-    await radio('Full access').check();
+    // the MCP mail scope covers calendars, contacts and tasks too: only both at Full access reach every tool
+    await mailLevel('Full access').check();
+    await calendarLevel('Full access').check();
     await page.getByText(/(\d+) of \1 MCP tools available/).waitFor();
     assert.notDeepEqual(await toolCount(), readOnly);
     assert.deepEqual(browser.takeErrors(), []);
@@ -308,7 +315,7 @@ test('a management token has its own level, with the mail tools out of reach unt
     await openForm();
     await scopes('MCP management');
     assert.equal(await radio('Observe').isChecked(), true);
-    assert.equal(await radio('Read-only').isVisible(), false);
+    assert.equal(await radio('Read-only').filter({ visible: true }).count(), 0, 'no mail or calendar level without the mail scope');
     await page.getByText('Instance management (Observe)').waitFor();
     await page.getByText('Show tool names').first().click();
     await page.getByText('get_instance_stats').first().waitFor();
