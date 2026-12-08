@@ -1,0 +1,81 @@
+name: Record snapshot
+
+# Records the upgrade snapshot of one EmailEngine release (scenarios/upgrade-snapshot.test.ts with UPDATE_SNAPSHOT=1)
+# on a runner that holds the CI license, and uploads it with the key schema it writes. Nothing is committed: the
+# snapshot is checked for anything of the machine that recorded it and committed by hand, after which every harness
+# run replays it on the build under test. Run it once a release is published.
+
+on:
+    workflow_dispatch:
+        inputs:
+            ref:
+                description: 'EmailEngine tag or commit to record, e.g. v2.93.0'
+                required: true
+            name:
+                description: 'Snapshot name, e.g. 2.93.0 (snapshots/<name>.json)'
+                required: true
+
+permissions:
+    contents: read
+
+jobs:
+    record:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        services:
+            redis:
+                image: redis:8.2.10-alpine
+                ports:
+                    - 6379:6379
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - name: Check out EmailEngine
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: postalsys/emailengine
+                  ref: ${{ inputs.ref }}
+                  path: emailengine
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: |
+                      package-lock.json
+                      emailengine/package-lock.json
+            - name: Check the snapshot name
+              env:
+                  SNAPSHOT_NAME: ${{ inputs.name }}
+              run: |
+                  if ! printf '%s' "$SNAPSHOT_NAME" | grep -Eq '^[0-9A-Za-z.-]+$'; then
+                      echo "the name is a version, letters, digits, dots and hyphens" >&2
+                      exit 1
+                  fi
+            - name: Wait for Redis
+              run: |
+                  for i in $(seq 1 30); do
+                      if (exec 3<>/dev/tcp/127.0.0.1/6379) 2>/dev/null; then exit 0; fi
+                      sleep 1
+                  done
+                  echo "redis never answered" >&2
+                  exit 1
+            - run: npm ci
+            - name: Install EmailEngine
+              run: npm ci --omit=dev
+              working-directory: emailengine
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+            - name: Record
+              run: node --test --test-force-exit --disable-warning=ExperimentalWarning scenarios/upgrade-snapshot.test.ts
+              env:
+                  UPDATE_SNAPSHOT: '1'
+                  SNAPSHOT_NAME: ${{ inputs.name }}
+                  EE_SUT_CMD: node ${{ github.workspace }}/emailengine/bin/emailengine.js
+                  EE_SUT_REDIS: redis://127.0.0.1:6379/14
+                  EE_CI_LICENSE_TOKEN: ${{ secrets.EE_CI_LICENSE_TOKEN }}
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: snapshot-${{ inputs.name }}
+                  path: |
+                      snapshots/${{ inputs.name }}.json
+                      goldens/key-schema.json
+                  if-no-files-found: error

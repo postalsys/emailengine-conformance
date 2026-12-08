@@ -36,7 +36,7 @@ EE_SUT_REDIS="redis://127.0.0.1:6379/14" EE_CI_LICENSE_TOKEN=... \
 node --test scenarios/upgrade-snapshot.test.ts
 ```
 
-`SNAPSHOT_NAME` defaults to the version the build reports. Record every snapshot again when the recording script gains a step, so the key schema stays comparable. A snapshot is committed, so the recording leaves out the license, stack traces and job locks, and stores the export directory as a placeholder; check a new one for anything of the machine that recorded it. Its TOTP seed and passkey are test credentials of a throwaway instance.
+Without a CI license at hand, run the Record snapshot workflow (`gh workflow run record-snapshot.yml -f ref=v2.93.0 -f name=2.93.0`) and commit the snapshot and key schema it uploads. `SNAPSHOT_NAME` defaults to the version the build reports. Record every snapshot again when the recording script gains a step, so the key schema stays comparable. A snapshot is committed, so the recording leaves out the license, stack traces and job locks, and stores the export directory as a placeholder; check a new one for anything of the machine that recorded it. Its TOTP seed and passkey are test credentials of a throwaway instance.
 
 ## License
 
