@@ -752,6 +752,26 @@
             "status": "covered",
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
+        "event:accountScopesMissing": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Sent when calendar, contacts or tasks sync is on but the account authorization lacks the access it needs"
+        },
+        "event:addressBookDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:addressBookNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:addressBookReset": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "event:authenticationError": {
             "status": "covered",
             "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
@@ -763,9 +783,54 @@
                 "imap-sync: the account connects and lists the mailboxes of the server"
             ]
         },
+        "event:calendarDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:calendarEventDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:calendarEventNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:calendarEventUpdated": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:calendarNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:calendarReset": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "event:connectError": {
             "status": "covered",
             "scenarios": ["imap-resilience: a login refused with [UNAVAILABLE] is a connection error the account recovers from"]
+        },
+        "event:contactDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:contactNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:contactUpdated": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "event:exportCompleted": {
             "status": "planned",
@@ -840,6 +905,41 @@
                 "imap-sync: flag changes and removals on the server are announced"
             ]
         },
+        "event:pimSyncError": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskListDeleted": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskListNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskListReset": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskNew": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "event:taskUpdated": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "event:test": {
             "status": "planned",
             "phase": 3
@@ -872,6 +972,36 @@
             "status": "covered",
             "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
+        "route:DELETE /v1/account/{account}/addressbook/{addressBook}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/calendar/{calendar}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "route:DELETE /v1/account/{account}/export/{exportId}": {
             "status": "planned",
             "phase": 3
@@ -887,6 +1017,16 @@
         "route:DELETE /v1/account/{account}/outbox/{queueId}": {
             "status": "planned",
             "phase": 3
+        },
+        "route:DELETE /v1/account/{account}/tasklist/{taskList}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:DELETE /v1/account/{account}/tasklist/{taskList}/task/{task}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:DELETE /v1/account/{account}/webhooks/failed/{delivery}": {
             "status": "planned",
@@ -1000,9 +1140,29 @@
             "status": "covered",
             "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
+        "route:GET /admin/accounts/{account}/addressbook/{addressBook}/contact/{contact}": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "route:GET /admin/accounts/{account}/browse": {
             "status": "planned",
             "phase": 5
+        },
+        "route:GET /admin/accounts/{account}/calendar/{calendar}/event/{event}": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /admin/accounts/{account}/calendars": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /admin/accounts/{account}/contacts": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:GET /admin/accounts/{account}/edit": {
             "status": "planned",
@@ -1023,6 +1183,11 @@
         "route:GET /admin/accounts/{account}/logs.txt": {
             "status": "covered",
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
+        },
+        "route:GET /admin/accounts/{account}/tasks": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:GET /admin/bull-board": {
             "status": "covered",
@@ -1345,9 +1510,89 @@
                 "imap-sync: the account connects and lists the mailboxes of the server"
             ]
         },
+        "route:GET /v1/account/{account}/addressbook/{addressBook}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/vcf": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/addressbook/{addressBook}/contacts": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/addressbooks": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
             "status": "covered",
             "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
+        },
+        "route:GET /v1/account/{account}/calendar-contacts": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/ics": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendar/{calendar}/events": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/calendars": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/contacts/search": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/events": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:GET /v1/account/{account}/export/{exportId}": {
             "status": "planned",
@@ -1408,6 +1653,26 @@
         "route:GET /v1/account/{account}/server-signatures": {
             "status": "planned",
             "phase": 3
+        },
+        "route:GET /v1/account/{account}/tasklist/{taskList}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/tasklist/{taskList}/task/{task}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/tasklist/{taskList}/tasks": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:GET /v1/account/{account}/tasklists": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:GET /v1/account/{account}/text/{text}": {
             "status": "covered",
@@ -1970,6 +2235,16 @@
             "status": "planned",
             "phase": 4
         },
+        "route:POST /pim/notify/google": {
+            "status": "planned",
+            "phase": 4,
+            "note": "Provider push notifications for calendars, contacts and tasks; needs the ImapKit emulators"
+        },
+        "route:POST /pim/notify/graph": {
+            "status": "planned",
+            "phase": 4,
+            "note": "Provider push notifications for calendars, contacts and tasks; needs the ImapKit emulators"
+        },
         "route:POST /unsubscribe": {
             "status": "covered",
             "scenarios": [
@@ -1985,9 +2260,54 @@
             "status": "covered",
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
+        "route:POST /v1/account/{account}/addressbook/{addressBook}/contact": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/addressbook/{addressBook}/contacts/import": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/addressbooks": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/calendar/{calendar}/event": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/calendar/{calendar}/event/import": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/rsvp": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/calendars": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "route:POST /v1/account/{account}/export": {
             "status": "planned",
             "phase": 3
+        },
+        "route:POST /v1/account/{account}/freebusy": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:POST /v1/account/{account}/mailbox": {
             "status": "covered",
@@ -2027,6 +2347,16 @@
                 "imap-messages: upload and submit by reference forward the message with its attachment",
                 "submit: a submitted message is queued, sent over SMTP and reaches the server"
             ]
+        },
+        "route:POST /v1/account/{account}/tasklist/{taskList}/task": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:POST /v1/account/{account}/tasklists": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
             "status": "planned",
@@ -2122,6 +2452,31 @@
             "status": "covered",
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
+        "route:PUT /v1/account/{account}/addressbook/{addressBook}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:PUT /v1/account/{account}/calendar/{calendar}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:PUT /v1/account/{account}/calendar/{calendar}/event/{event}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "route:PUT /v1/account/{account}/flush": {
             "status": "planned",
             "phase": 3
@@ -2161,6 +2516,16 @@
         "route:PUT /v1/account/{account}/sync": {
             "status": "planned",
             "phase": 3
+        },
+        "route:PUT /v1/account/{account}/tasklist/{taskList}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "route:PUT /v1/account/{account}/tasklist/{taskList}/task/{task}": {
+            "status": "planned",
+            "phase": 3,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "route:PUT /v1/gateway/edit/{gateway}": {
             "status": "planned",
@@ -2218,6 +2583,26 @@
         "setting:authServer": {
             "status": "planned",
             "phase": 5
+        },
+        "setting:calendarSyncDefault": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "setting:calendarSyncInterval": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "setting:contactSyncDefault": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
+        "setting:contactSyncInterval": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "setting:dbscEnabled": {
             "status": "dropped",
@@ -2452,6 +2837,11 @@
             "status": "planned",
             "phase": 5
         },
+        "setting:pimIndexLimit": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+        },
         "setting:proxyEnabled": {
             "status": "planned",
             "phase": 5
@@ -2543,6 +2933,11 @@
         "setting:smtpStrategy": {
             "status": "planned",
             "phase": 5
+        },
+        "setting:taskSyncDefault": {
+            "status": "planned",
+            "phase": 5,
+            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
         },
         "setting:templateHeader": {
             "status": "planned",
