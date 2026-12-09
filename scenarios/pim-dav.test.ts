@@ -441,7 +441,7 @@ test('the admin pages show the calendars, contacts and tasks of the account', { 
     }
 });
 
-test('a collection whose changes the server can no longer report is synced again and announced', { skip, timeout: 3 * ROUND }, async () => {
+test('a collection whose changes the server can no longer report is synced again and announced', { skip, timeout: 8 * ROUND }, async () => {
     // the emulator's change log keeps 10000 entries: changing one item more often than that leaves every sync token of
     // the account older than the log, so each collection answers that its token is no longer valid
     const calendar = (await providerCollections(owner, 'calendar'))[0];
@@ -452,17 +452,22 @@ test('a collection whose changes the server can no longer report is synced again
         timeZone: 'UTC',
         allDay: false
     })) as { id: string };
-    let next = 0;
-    const worker = async () => {
-        while (next < 10001) {
-            const i = next++;
-            await imapkit.rest('PUT', `/v1/accounts/${encodeURIComponent(owner)}/pim/items/${churn.id}`, { location: `Room ${i}` });
-        }
-    };
-    await Promise.all(Array.from({ length: 16 }, worker));
-    await webhooks.waitFor('calendarReset', ACCOUNT, undefined, ROUND);
-    await webhooks.waitFor('addressBookReset', ACCOUNT, undefined, ROUND);
-    await webhooks.waitFor('taskListReset', ACCOUNT, undefined, ROUND);
+    // a round that runs during a burst gets a token the rest of that burst may not push out of the log, so the bursts
+    // go on until every feature has been reset; the burst after any round leaves that round's token behind
+    const RESETS = ['calendarReset', 'addressBookReset', 'taskListReset'];
+    const missing = () => RESETS.filter(event => !webhooks.received().some(hook => hook.account === ACCOUNT && hook.event === event));
+    for (let burst = 0; burst < 4 && missing().length; burst++) {
+        let next = 0;
+        const worker = async () => {
+            while (next < 10001) {
+                const i = next++;
+                await imapkit.rest('PUT', `/v1/accounts/${encodeURIComponent(owner)}/pim/items/${churn.id}`, { location: `Room ${burst}-${i}` });
+            }
+        };
+        await Promise.all(Array.from({ length: 16 }, worker));
+        await waitUntil(async () => !missing().length, 'every feature reset', ROUND).catch(() => undefined);
+    }
+    assert.deepEqual(missing(), []);
 });
 
 test('an account past the index limit stops syncing that feature and says so', { skip, timeout: 2 * ROUND }, async () => {
