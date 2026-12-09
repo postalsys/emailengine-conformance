@@ -1995,6 +1995,10 @@
             "status": "planned",
             "phase": 5
         },
+        "route:POST /admin/config/oauth/scopes-preview": {
+            "status": "planned",
+            "phase": 5
+        },
         "route:POST /admin/config/oauth/subscriptions": {
             "status": "planned",
             "phase": 5
