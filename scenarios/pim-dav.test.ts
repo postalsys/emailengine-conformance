@@ -443,6 +443,30 @@ test('the admin pages show the calendars, contacts and tasks of the account', { 
     }
 });
 
+test('a collection whose changes the server can no longer report is synced again and announced', { skip, timeout: 3 * ROUND }, async () => {
+    // the emulator's change log keeps 10000 entries: changing one item more often than that leaves every sync token of
+    // the account older than the log, so each collection answers that its token is no longer valid
+    const calendar = (await providerCollections(owner, 'calendar'))[0];
+    const churn = (await imapkit.rest('POST', `/v1/accounts/${encodeURIComponent(owner)}/pim/collections/${calendar.id}/items`, {
+        title: 'Churn',
+        start: '2027-06-01T09:00:00.000Z',
+        end: '2027-06-01T10:00:00.000Z',
+        timeZone: 'UTC',
+        allDay: false
+    })) as { id: string };
+    let next = 0;
+    const worker = async () => {
+        while (next < 10001) {
+            const i = next++;
+            await imapkit.rest('PUT', `/v1/accounts/${encodeURIComponent(owner)}/pim/items/${churn.id}`, { location: `Room ${i}` });
+        }
+    };
+    await Promise.all(Array.from({ length: 16 }, worker));
+    await webhooks.waitFor('calendarReset', ACCOUNT, undefined, ROUND);
+    await webhooks.waitFor('addressBookReset', ACCOUNT, undefined, ROUND);
+    await webhooks.waitFor('taskListReset', ACCOUNT, undefined, ROUND);
+});
+
 test('an account past the index limit stops syncing that feature and says so', { skip, timeout: 2 * ROUND }, async () => {
     ok(await instance.api('POST', '/v1/settings', { pimIndexLimit: 100 }), 'settings');
     try {
