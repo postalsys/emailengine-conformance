@@ -17,8 +17,11 @@ const certificate = readFileSync(join(packageRoot, 'cert', 'server.crt'), 'utf8'
 // the OAuth provider (and its Google front-end with oauth.google) when the options ask for it
 const oauth = server.oauthServer ? server.oauthServer.address().port : null;
 
+// the CalDAV and CardDAV server when the options ask for it (dav: { port: 0, host: '127.0.0.1' })
+const dav = server.davUrl || null;
+
 process.stdout.write(
-    JSON.stringify({ imap, smtp: server.smtpServer.server.address().port, rest: server.restServer.address().port, oauth, certificate }) + '\n'
+    JSON.stringify({ imap, smtp: server.smtpServer.server.address().port, rest: server.restServer.address().port, oauth, dav, certificate }) + '\n'
 );
 
 const stop = () => server.stop().finally(() => process.exit(0));
