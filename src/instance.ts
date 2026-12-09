@@ -4,7 +4,7 @@
 
 import { createServer } from 'node:net';
 
-import { ciLicenseToken, githubMaskCommands, mintCiLicense, type CiLicense } from './license.ts';
+import { ciLicenseToken, githubMaskCommands, mintCiLicense, type CiLicense, type LicenseTier } from './license.ts';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -26,6 +26,8 @@ export interface InstanceOptions {
     readyTimeoutMs?: number;
     /** Start without a license even when the run has a CI token: a fresh instance, as an operator first sees it */
     unlicensed?: boolean;
+    /** Start with a limited license of this tier (Developer plan or Starter) instead of an unlimited one */
+    licenseTier?: LicenseTier;
     /**
      * Runs on the emptied database before the build starts, to put data there (the upgrade tier restores a snapshot),
      * with the export directory the build will use, which starts empty
@@ -70,31 +72,34 @@ export async function freePort(): Promise<number> {
  * would otherwise mint one each, while postalsys.com allows a token only so many a day. Mode 0600, in the system
  * temporary directory, named by the CI run
  */
-const licenseCachePath = () =>
-    process.env.EE_CI_LICENSE_CACHE || join(tmpdir(), `emailengine-conformance-license-${process.env.GITHUB_RUN_ID || 'local'}.json`);
+const licenseCachePath = (tier?: LicenseTier) => {
+    const base = process.env.EE_CI_LICENSE_CACHE || join(tmpdir(), `emailengine-conformance-license-${process.env.GITHUB_RUN_ID || 'local'}.json`);
+    // a license of a tier is cached apart from the unlimited one, so neither replaces the other
+    return tier ? base.replace(/(\.json)?$/, `-${tier}.json`) : base;
+};
 
 // a cached license is used while it has this long left, and replaced after
 const LICENSE_REUSE_MARGIN = 10 * 60 * 1000;
 
-function cachedLicense(): CiLicense | null {
+function cachedLicense(tier?: LicenseTier): CiLicense | null {
     try {
-        const cached = JSON.parse(readFileSync(licenseCachePath(), 'utf8')) as CiLicense;
+        const cached = JSON.parse(readFileSync(licenseCachePath(tier), 'utf8')) as CiLicense;
         return cached && typeof cached.file === 'string' && Date.parse(cached.expires) - Date.now() > LICENSE_REUSE_MARGIN ? cached : null;
     } catch {
         return null;
     }
 }
 
-/** The run's CI license file, minted once and shared by the scenario files; null without a CI token */
-export async function mintLicenseFile(): Promise<string | null> {
+/** The run's CI license file, of a tier when one is named, minted once and shared by the scenario files; null without a CI token */
+export async function mintLicenseFile(tier?: LicenseTier): Promise<string | null> {
     const token = ciLicenseToken();
     if (!token) {
         return null;
     }
-    let license = cachedLicense();
+    let license = cachedLicense(tier);
     if (!license) {
-        license = await mintCiLicense({ token, hostname: `conformance-${process.env.GITHUB_RUN_ID || 'local'}`, hours: 1 });
-        writeFileSync(licenseCachePath(), JSON.stringify(license), { mode: 0o600 });
+        license = await mintCiLicense({ token, hostname: `conformance-${process.env.GITHUB_RUN_ID || 'local'}`, hours: 1, ...(tier ? { tier } : {}) });
+        writeFileSync(licenseCachePath(tier), JSON.stringify(license), { mode: 0o600 });
     }
     if (process.env.GITHUB_ACTIONS === 'true') {
         for (const line of githubMaskCommands(license.file)) {
@@ -114,7 +119,7 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
     try {
         await options.beforeStart?.(config.redisUrl, { exportDir });
         // minted before the guard exists: the one request a hermetic run makes to the internet
-        licenseFile = options.unlicensed ? null : await mintLicenseFile();
+        licenseFile = options.unlicensed ? null : await mintLicenseFile(options.licenseTier);
     } catch (err) {
         // the servers below are not started yet, so the directory is all there is to remove
         await rm(exportDir, { recursive: true, force: true });

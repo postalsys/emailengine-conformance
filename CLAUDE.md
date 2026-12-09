@@ -15,7 +15,7 @@ Never import from an EmailEngine checkout or package, and never read one from di
 
 ## Licensing
 
-Each CI job mints a license of at most 24 hours from `POST https://postalsys.com/licenses/ci` with the `EE_CI_LICENSE_TOKEN` secret (`src/license.ts`) and passes its `file` to the build as `EENGINE_PREPARED_LICENSE`. The license file is a secret: mask it (`githubMaskCommands()`) and never print it. Minting happens before the no-egress guard; nothing else in a hermetic run may reach the internet. Without the token, the scenarios that need running workers are skipped and counted in the summary, never failed or silently passed.
+Each CI job mints a license of at most 24 hours from `POST https://postalsys.com/licenses/ci` with the `EE_CI_LICENSE_TOKEN` secret (`src/license.ts`) and passes its `file` to the build as `EENGINE_PREPARED_LICENSE`. The license file is a secret: mask it (`githubMaskCommands()`) and never print it. Minting happens before the no-egress guard; nothing else in a hermetic run may reach the internet. Without the token, the scenarios that need running workers are skipped and counted in the summary, never failed or silently passed. A scenario that needs a limited license (the Developer plan or Starter, with an account cap, one worker of each kind and forced error reports) starts its instance with `licenseTier`, which asks `/licenses/ci` for a license of that tier (cached apart from the unlimited one); `scenarios/limited-license.test.ts` is the one that does.
 
 ## Commands
 
