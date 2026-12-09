@@ -61,6 +61,8 @@ export interface ImapKit {
     readonly restUrl: string;
     /** the OAuth provider (with oauth.google also the Google APIs), null unless the options start it */
     readonly oauthUrl: string | null;
+    /** the CalDAV and CardDAV server (the `dav` option), null unless the options start it */
+    readonly davUrl: string | null;
     /** the PEM certificate the server presents, for EENGINE_EXTRA_CA_CERTS */
     readonly certificate: string;
     readonly process: BuildProcess;
@@ -101,7 +103,7 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         onLine: line => line.startsWith('{"imap"') && announce(line)
     });
 
-    let ports: { imap: number; smtp: number; rest: number; oauth: number | null; certificate: string };
+    let ports: { imap: number; smtp: number; rest: number; oauth: number | null; dav: string | null; certificate: string };
     try {
         const line = await Promise.race([
             announced,
@@ -131,6 +133,7 @@ export async function startImapKit(options: ImapKitOptions = {}): Promise<ImapKi
         smtpPort: ports.smtp,
         restUrl,
         oauthUrl: ports.oauth ? `http://127.0.0.1:${ports.oauth}` : null,
+        davUrl: ports.dav,
         certificate: ports.certificate,
         process: child,
         user,
