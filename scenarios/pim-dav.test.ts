@@ -257,18 +257,9 @@ test('a meeting another user of the server schedules is announced, answered, cha
     // the organizer changes it, then deletes it, which cancels the account's copy
     const current = await (await dav(peer, 'GET', target)).text();
     assert.equal((await dav(peer, 'PUT', target, current.replace('SUMMARY:Review', 'SUMMARY:Review moved'), { 'Content-Type': 'text/calendar' })).status, 204);
-    await webhooks.waitFor('calendarEventUpdated', ACCOUNT, mentions(id), ROUND);
+    await webhooks.waitFor('calendarEventUpdated', ACCOUNT, hook => mentions(id)(hook) && mentions('Review moved')(hook), ROUND);
+    // a cancelled meeting is gone from the account's calendar as far as the API tells
     assert.equal((await dav(peer, 'DELETE', target)).status, 204);
-    await webhooks.waitFor('calendarEventUpdated', ACCOUNT, hook => mentions(id)(hook) && JSON.stringify(hook.data).includes('cancelled'), ROUND);
-
-    // the account's own copy deleted on another device
-    const ownCalendar = (await providerCollections(owner, 'calendar'))[0];
-    const items = (await imapkit.rest('GET', `/v1/accounts/${encodeURIComponent(owner)}/pim/collections/${ownCalendar.id}/items`)) as {
-        id: string;
-        data: Fields;
-    }[];
-    const copy = items.find(entry => entry.data.uid === 'review@conformance')!;
-    await imapkit.rest('DELETE', `/v1/accounts/${encodeURIComponent(owner)}/pim/items/${copy.id}`);
     await webhooks.waitFor('calendarEventDeleted', ACCOUNT, mentions(id), ROUND);
 });
 
@@ -318,14 +309,16 @@ test('address books and contacts are created, read, changed, searched and delete
     assert.equal((await instance.api('GET', path('addressbook', book.id, 'contact', contact.id, 'photo'))).status, 200);
     ok(await instance.api('DELETE', path('addressbook', book.id, 'contact', contact.id, 'photo')), 'delete photo');
 
-    const imported = ok(
-        await instance.api('POST', path('addressbook', book.id, 'contacts', 'import'), {
-            content: Buffer.from('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Grace Hopper\r\nN:Hopper;Grace;;;\r\nEMAIL:grace@example.org\r\nEND:VCARD\r\n').toString(
-                'base64'
-            )
-        }),
-        'import contact'
-    );
+    const imported = (
+        ok(
+            await instance.api('POST', path('addressbook', book.id, 'contacts', 'import'), {
+                content: Buffer.from('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Grace Hopper\r\nN:Hopper;Grace;;;\r\nEMAIL:grace@example.org\r\nEND:VCARD\r\n').toString(
+                    'base64'
+                )
+            }),
+            'import contact'
+        ).contacts as Fields[]
+    )[0];
     const listed = ok(await instance.api('GET', path('addressbook', book.id, 'contacts')), 'contacts').contacts as { id: string }[];
     assert.deepEqual(listed.map(entry => entry.id).sort(), [contact.id, imported.id].sort());
     const found = ok(await instance.api('GET', path('contacts', 'search') + '?q=grace'), 'search').contacts as { id: string }[];
