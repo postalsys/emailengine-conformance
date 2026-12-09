@@ -13,6 +13,7 @@ import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type Webhook, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
 import { waitForMessage, waitUntil } from '../src/fixtures/poll.ts';
 import { openAdminBrowser } from '../src/fixtures/browser.ts';
+import { waitForFirstRound } from '../src/fixtures/pim.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 const ACCOUNT = 'pim-dav';
@@ -99,6 +100,7 @@ before(async () => {
     });
     ok(created, 'account');
     await webhooks.waitFor('accountInitialized', ACCOUNT, undefined, 90000);
+    await waitForFirstRound(instance, ACCOUNT);
 });
 
 after(async () => {
@@ -207,7 +209,7 @@ test('calendars and events are created, read, changed, listed and deleted', { sk
 
     const imported = ok(
         await instance.api('POST', path('calendar', made.id, 'event', 'import'), {
-            content: ICS('imported@conformance', ['DTSTART:20270315T120000Z', 'DTEND:20270315T130000Z', 'SUMMARY:Imported'])
+            content: Buffer.from(ICS('imported@conformance', ['DTSTART:20270315T120000Z', 'DTEND:20270315T130000Z', 'SUMMARY:Imported'])).toString('base64')
         }),
         'import'
     );
@@ -318,7 +320,9 @@ test('address books and contacts are created, read, changed, searched and delete
 
     const imported = ok(
         await instance.api('POST', path('addressbook', book.id, 'contacts', 'import'), {
-            content: 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Grace Hopper\r\nN:Hopper;Grace;;;\r\nEMAIL:grace@example.org\r\nEND:VCARD\r\n'
+            content: Buffer.from('BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Grace Hopper\r\nN:Hopper;Grace;;;\r\nEMAIL:grace@example.org\r\nEND:VCARD\r\n').toString(
+                'base64'
+            )
         }),
         'import contact'
     );
@@ -407,7 +411,8 @@ test('a meeting invitation received by email is read and answered', { skip, time
     const answer = ok(await instance.api('POST', path('message', message.id, 'rsvp'), { status: 'tentative' }), 'rsvp by email');
     assert.equal(answer.uid, 'emailed@conformance');
     assert.equal(answer.status, 'tentative');
-    assert.ok(answer.queueId, 'the reply is queued like any message');
+    // with calendar access the account's calendar answers (the server schedules), so no email is queued
+    assert.equal(answer.calendarUpdated, true, JSON.stringify(answer));
 });
 
 test('the admin pages show the calendars, contacts and tasks of the account', { skip, timeout: 120000 }, async () => {

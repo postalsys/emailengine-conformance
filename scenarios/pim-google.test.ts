@@ -11,6 +11,7 @@ import { startInstance, type ApiResponse, type Instance } from '../src/instance.
 import { ciLicenseToken } from '../src/license.ts';
 import { startImapKit, type ImapKit } from '../src/fixtures/imapkit.ts';
 import { startWebhookReceiver, type Webhook, type WebhookReceiver } from '../src/fixtures/webhooks.ts';
+import { waitForFirstRound } from '../src/fixtures/pim.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
 
@@ -18,7 +19,7 @@ const CLIENT_ID = 'emailengine-conformance';
 const CLIENT_SECRET = 'conformance-secret';
 const REDIRECT = 'http://127.0.0.1:3000/oauth';
 const GOOGLE = 'https://www.googleapis.com/auth/';
-const MAIL_SCOPES = ['email', 'https://mail.google.com/'];
+const MAIL_SCOPES = ['email', 'offline_access', 'https://mail.google.com/'];
 const PIM_SCOPES = [`${GOOGLE}calendar`, `${GOOGLE}contacts`, `${GOOGLE}tasks`];
 const ACCOUNT = 'pim-google';
 const MAIL_ONLY = 'pim-google-mail';
@@ -132,6 +133,7 @@ before(async () => {
     };
     await add(ACCOUNT, 1, [...MAIL_SCOPES, ...PIM_SCOPES]);
     await add(MAIL_ONLY, 2, MAIL_SCOPES);
+    await waitForFirstRound(instance, ACCOUNT);
 });
 
 after(async () => {
@@ -174,11 +176,22 @@ test('calendars and events of a Google account are made, changed, listed and del
         (listed.events as Fields[]).map(entry => entry.start.dateTime.slice(0, 16)),
         ['2027-03-27T07:00', '2027-03-28T06:00', '2027-03-29T06:00']
     );
+    // free-busy reads the default calendar
+    const primary = calendars.find(entry => entry.primary)!;
+    const meeting = ok(
+        await instance.api('POST', path('calendar', primary.id, 'event'), {
+            title: 'Busy',
+            start: { dateTime: '2027-03-22T07:00:00Z' },
+            end: { dateTime: '2027-03-22T07:30:00Z' }
+        }),
+        'busy event'
+    );
     const busy = ok(
         await instance.api('POST', path('freebusy'), { start: '2027-03-22T00:00:00Z', end: '2027-03-23T00:00:00Z', addresses: [imapkit.user(1).user] }),
         'freebusy'
     );
     assert.match(JSON.stringify(busy.schedules), /2027-03-22T07:00/);
+    ok(await instance.api('DELETE', path('calendar', primary.id, 'event', meeting.id)), 'delete busy event');
     ok(await instance.api('DELETE', path('calendar', made.id, 'event', event.id) + '?scope=series'), 'delete event');
     ok(await instance.api('DELETE', path('calendar', made.id)), 'delete calendar');
 });
