@@ -442,3 +442,18 @@ test('the admin pages show the calendars, contacts and tasks of the account', { 
         await browser.close();
     }
 });
+
+test('an account past the index limit stops syncing that feature and says so', { skip, timeout: 2 * ROUND }, async () => {
+    ok(await instance.api('POST', '/v1/settings', { pimIndexLimit: 100 }), 'settings');
+    try {
+        const book = (await providerCollections(owner, 'addressbook'))[0];
+        for (let i = 0; i < 101; i++) {
+            await imapkit.rest('POST', `/v1/accounts/${encodeURIComponent(owner)}/pim/collections/${book.id}/items`, { displayName: `Bulk ${i}` });
+        }
+        const stopped = await webhooks.waitFor('pimSyncError', ACCOUNT, undefined, ROUND);
+        assert.equal((stopped.data as Fields).feature, 'contacts');
+        assert.equal((stopped.data as Fields).code, 'IndexLimitExceeded');
+    } finally {
+        await instance.api('POST', '/v1/settings', { pimIndexLimit: 50000 });
+    }
+});
