@@ -37,7 +37,7 @@ import { adminLogin, dialogOpened, openAdminBrowser, registerPasskey, virtualAut
 import { decryptValue, totpCode } from '../src/fixtures/at-rest.ts';
 import { connectRedis } from '../src/runner/redis-client.ts';
 import { listenLoopback } from '../src/runner/net.ts';
-import { dumpDatabase, keySchema, restoreDatabase, type Snapshot, type Substitution } from '../src/runner/snapshot.ts';
+import { dumpDatabase, keySchema, restoreDatabase, shiftQueueTimes, type Snapshot, type Substitution } from '../src/runner/snapshot.ts';
 import { readSutConfig } from '../src/sut.ts';
 
 const skip = ciLicenseToken() ? false : 'needs a license (EE_CI_LICENSE_TOKEN) for the workers';
@@ -508,7 +508,7 @@ for (const file of stored) {
                             gatewayPort: account.smtp.port,
                             tarpitPort: account.smtp.port
                         };
-                        await restoreDatabase(redisUrl, snapshot, substitutions(run));
+                        await restoreDatabase(redisUrl, shiftQueueTimes(snapshot, Date.now() - Date.parse(snapshot.recordedAt)), substitutions(run));
                         for (const [name, content] of Object.entries(snapshot.files || {})) {
                             assert.equal(basename(name), name, `an export file name, not a path: ${name}`);
                             writeFileSync(join(exportDir, name), Buffer.from(content, 'base64'), { mode: 0o600 });

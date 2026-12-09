@@ -122,6 +122,48 @@ export async function dumpDatabase(redisUrl: string, version: string, substituti
     }
 }
 
+// BullMQ job hash fields that hold a time in milliseconds
+const JOB_TIMES = new Set(['timestamp', 'processedOn', 'finishedOn']);
+// a delayed job's score is its due time shifted left by 12 bits, the low bits a counter
+const DELAY_SCALE = 4096;
+
+/**
+ * The snapshot with its queue entries moved `ms` later: the times in BullMQ job hashes, the completed and failed scores
+ * and the delayed due times. A replay models a build started on the data the last one just left, so the gap since
+ * recording must not count: EmailEngine drops completed entries a day old and failed ones after a week, and a
+ * snapshot replayed a day after it was recorded would otherwise test that clean instead of the upgrade
+ */
+export function shiftQueueTimes(snapshot: Snapshot, ms: number): Snapshot {
+    const shift = Math.round(ms);
+    const later = (score: string, scale = 1) => {
+        const value = Number(score);
+        return Number.isFinite(value) && value > 0 ? String(value + shift * scale) : score;
+    };
+    const entries = snapshot.entries.map(entry => {
+        if (!entry.key.startsWith('bull:')) {
+            return entry;
+        }
+        if (entry.type === 'hash') {
+            const value = (entry.value as [SnapshotValue, SnapshotValue][]).map(([field, item]): [SnapshotValue, SnapshotValue] =>
+                field.text !== undefined && JOB_TIMES.has(field.text) && item.text !== undefined && /^\d+$/.test(item.text)
+                    ? [field, { text: later(item.text) }]
+                    : [field, item]
+            );
+            return { ...entry, value };
+        }
+        const queueSet = /:(completed|failed|delayed)$/.exec(entry.key);
+        if (entry.type === 'zset' && queueSet) {
+            const scale = queueSet[1] === 'delayed' ? DELAY_SCALE : 1;
+            return {
+                ...entry,
+                value: (entry.value as [SnapshotValue, string][]).map(([member, score]): [SnapshotValue, string] => [member, later(score, scale)])
+            };
+        }
+        return entry;
+    });
+    return { ...snapshot, entries };
+}
+
 /** Writes a snapshot into the database a Redis URL names, which the caller has emptied */
 export async function restoreDatabase(redisUrl: string, snapshot: Snapshot, substitutions: Substitution[]): Promise<void> {
     const redis = await connectRedis(redisUrl);
