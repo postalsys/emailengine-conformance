@@ -753,24 +753,23 @@
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "event:accountScopesMissing": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Sent when calendar, contacts or tasks sync is on but the account authorization lacks the access it needs"
+            "status": "covered",
+            "scenarios": [
+                "pim-graph: an account authorized for mail only reports the calendar access it lacks",
+                "pim-google: an account authorized for mail only reports the calendar access it lacks"
+            ]
         },
         "event:addressBookDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:addressBookNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:addressBookReset": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a collection whose changes the server can no longer report is synced again and announced"]
         },
         "event:authenticationError": {
             "status": "covered",
@@ -784,53 +783,48 @@
             ]
         },
         "event:calendarDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:calendarEventDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a meeting another user of the server schedules is announced, answered, changed and cancelled"]
         },
         "event:calendarEventNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: a meeting another user of the server schedules is announced, answered, changed and cancelled",
+                "pim-graph: an event made in the provider is announced",
+                "pim-google: an event made in the provider is announced"
+            ]
         },
         "event:calendarEventUpdated": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a meeting another user of the server schedules is announced, answered, changed and cancelled"]
         },
         "event:calendarNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:calendarReset": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a collection whose changes the server can no longer report is synced again and announced"]
         },
         "event:connectError": {
             "status": "covered",
             "scenarios": ["imap-resilience: a login refused with [UNAVAILABLE] is a connection error the account recovers from"]
         },
         "event:contactDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "event:contactNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "event:contactUpdated": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "event:exportCompleted": {
             "status": "planned",
@@ -906,39 +900,32 @@
             ]
         },
         "event:pimSyncError": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: an account past the index limit stops syncing that feature and says so"]
         },
         "event:taskDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "event:taskListDeleted": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:taskListNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars, address books and task lists made and removed on the server are announced"]
         },
         "event:taskListReset": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a collection whose changes the server can no longer report is synced again and announced"]
         },
         "event:taskNew": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "event:taskUpdated": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "event:test": {
             "status": "planned",
@@ -973,34 +960,40 @@
             "scenarios": ["imap-resilience: a refused password is reported as an authentication failure"]
         },
         "route:DELETE /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:DELETE /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:DELETE /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:DELETE /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:DELETE /v1/account/{account}/export/{exportId}": {
             "status": "planned",
@@ -1019,14 +1012,16 @@
             "phase": 3
         },
         "route:DELETE /v1/account/{account}/tasklist/{taskList}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "route:DELETE /v1/account/{account}/tasklist/{taskList}/task/{task}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:DELETE /v1/account/{account}/webhooks/failed/{delivery}": {
             "status": "planned",
@@ -1141,28 +1136,24 @@
             "scenarios": ["auth-failure-park: an account whose password keeps failing is switched off, and every surface says so"]
         },
         "route:GET /admin/accounts/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the admin pages show the calendars, contacts and tasks of the account"]
         },
         "route:GET /admin/accounts/{account}/browse": {
             "status": "planned",
             "phase": 5
         },
         "route:GET /admin/accounts/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the admin pages show the calendars, contacts and tasks of the account"]
         },
         "route:GET /admin/accounts/{account}/calendars": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the admin pages show the calendars, contacts and tasks of the account"]
         },
         "route:GET /admin/accounts/{account}/contacts": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the admin pages show the calendars, contacts and tasks of the account"]
         },
         "route:GET /admin/accounts/{account}/edit": {
             "status": "planned",
@@ -1185,9 +1176,8 @@
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
         "route:GET /admin/accounts/{account}/tasks": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the admin pages show the calendars, contacts and tasks of the account"]
         },
         "route:GET /admin/bull-board": {
             "status": "covered",
@@ -1511,88 +1501,100 @@
             ]
         },
         "route:GET /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:GET /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/vcf": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:GET /v1/account/{account}/addressbook/{addressBook}/contacts": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:GET /v1/account/{account}/addressbooks": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/attachment/{attachment}": {
             "status": "covered",
             "scenarios": ["imap-messages: the text, an attachment, the details plain and web-safe, and the raw source"]
         },
         "route:GET /v1/account/{account}/calendar-contacts": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the account reports its calendars, contacts and tasks status"]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachment/{attachment}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}/event/{event}/ics": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:GET /v1/account/{account}/calendar/{calendar}/events": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/calendars": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/contacts/search": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:GET /v1/account/{account}/events": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/export/{exportId}": {
             "status": "planned",
@@ -1623,9 +1625,8 @@
             ]
         },
         "route:GET /v1/account/{account}/message/{message}/invitations": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Meeting invitations received by email: read, and answered with an iCalendar REPLY"
+            "status": "covered",
+            "scenarios": ["pim-dav: a meeting invitation received by email is read and answered"]
         },
         "route:GET /v1/account/{account}/message/{message}/source": {
             "status": "covered",
@@ -1655,24 +1656,28 @@
             "phase": 3
         },
         "route:GET /v1/account/{account}/tasklist/{taskList}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "route:GET /v1/account/{account}/tasklist/{taskList}/task/{task}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/tasklist/{taskList}/tasks": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "route:GET /v1/account/{account}/tasklists": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:GET /v1/account/{account}/text/{text}": {
             "status": "covered",
@@ -2265,53 +2270,64 @@
             "scenarios": ["imap-sync: the account connects and lists the mailboxes of the server"]
         },
         "route:POST /v1/account/{account}/addressbook/{addressBook}/contact": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/addressbook/{addressBook}/contacts/import": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:POST /v1/account/{account}/addressbooks": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/calendar/{calendar}/event": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/calendar/{calendar}/event/import": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/attachments": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: calendars and events are created, read, changed, listed and deleted"]
         },
         "route:POST /v1/account/{account}/calendar/{calendar}/event/{event}/rsvp": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: a meeting another user of the server schedules is announced, answered, changed and cancelled"]
         },
         "route:POST /v1/account/{account}/calendars": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/export": {
             "status": "planned",
             "phase": 3
         },
         "route:POST /v1/account/{account}/freebusy": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/mailbox": {
             "status": "covered",
@@ -2325,9 +2341,8 @@
             ]
         },
         "route:POST /v1/account/{account}/message/{message}/rsvp": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Meeting invitations received by email: read, and answered with an iCalendar REPLY"
+            "status": "covered",
+            "scenarios": ["pim-dav: a meeting invitation received by email is read and answered"]
         },
         "route:POST /v1/account/{account}/message/{message}/submit": {
             "status": "covered",
@@ -2353,14 +2368,20 @@
             ]
         },
         "route:POST /v1/account/{account}/tasklist/{taskList}/task": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/tasklists": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
             "status": "planned",
@@ -2457,29 +2478,36 @@
             "scenarios": ["account-logs: stored entries enable both, even with logging switched off, and the download carries them"]
         },
         "route:PUT /v1/account/{account}/addressbook/{addressBook}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: address books and contacts are created, read, changed, searched and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:PUT /v1/account/{account}/addressbook/{addressBook}/contact/{contact}/photo": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: address books and contacts are created, read, changed, searched and deleted"]
         },
         "route:PUT /v1/account/{account}/calendar/{calendar}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:PUT /v1/account/{account}/calendar/{calendar}/event/{event}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: calendars and events are created, read, changed, listed and deleted",
+                "pim-graph: calendars and events of a Graph account are made, changed, listed and deleted",
+                "pim-google: calendars and events of a Google account are made, changed, listed and deleted"
+            ]
         },
         "route:PUT /v1/account/{account}/flush": {
             "status": "planned",
@@ -2522,14 +2550,16 @@
             "phase": 3
         },
         "route:PUT /v1/account/{account}/tasklist/{taskList}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: task lists and tasks are created, read, changed, listed and deleted"]
         },
         "route:PUT /v1/account/{account}/tasklist/{taskList}/task/{task}": {
-            "status": "planned",
-            "phase": 3,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: task lists and tasks are created, read, changed, listed and deleted",
+                "pim-graph: contacts and tasks of a Graph account are made, changed and deleted",
+                "pim-google: contacts and tasks of a Google account are made, changed and deleted"
+            ]
         },
         "route:PUT /v1/gateway/edit/{gateway}": {
             "status": "planned",
@@ -2589,24 +2619,20 @@
             "phase": 5
         },
         "setting:calendarSyncDefault": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the sync settings are stored and read back"]
         },
         "setting:calendarSyncInterval": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the sync settings are stored and read back"]
         },
         "setting:contactSyncDefault": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the sync settings are stored and read back"]
         },
         "setting:contactSyncInterval": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the sync settings are stored and read back"]
         },
         "setting:dbscEnabled": {
             "status": "dropped",
@@ -2842,9 +2868,11 @@
             "phase": 5
         },
         "setting:pimIndexLimit": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": [
+                "pim-dav: the sync settings are stored and read back",
+                "pim-dav: an account past the index limit stops syncing that feature and says so"
+            ]
         },
         "setting:proxyEnabled": {
             "status": "planned",
@@ -2939,9 +2967,8 @@
             "phase": 5
         },
         "setting:taskSyncDefault": {
-            "status": "planned",
-            "phase": 5,
-            "note": "Calendars, contacts and tasks: behaviour scenarios need the CalDAV, CardDAV, Graph and Google emulators in ImapKit"
+            "status": "covered",
+            "scenarios": ["pim-dav: the sync settings are stored and read back"]
         },
         "setting:templateHeader": {
             "status": "planned",

@@ -140,6 +140,8 @@ test('a Gmail API account with a Pub/Sub app announces a delivered message from 
         provider: 'gmail',
         name: 'Gmail emulator',
         baseScopes: 'api',
+        // a Pub/Sub app delivers Gmail changes only to an app of its own project
+        googleProjectId: 'conformance-1',
         clientId: CLIENT_ID,
         clientSecret: CLIENT_SECRET,
         redirectUrl: REDIRECT
