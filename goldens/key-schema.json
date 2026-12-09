@@ -24,6 +24,7 @@
  "gateway:upgrade-tarpit hash",
  "gateways set",
  "ia:accounts set",
+ "ia:created zset",
  "iad:upgrade-acct hash",
  "iad:upgrade-second hash",
  "iah:upgrade-acct hash",

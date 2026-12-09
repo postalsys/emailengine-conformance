@@ -614,13 +614,21 @@ for (const file of stored) {
 
 const KEY_SCHEMA = fileURLToPath(new URL('../goldens/key-schema.json', import.meta.url));
 
+// The newest snapshot writes exactly the golden schema. An older build may lack a key a later release added
+// (2.94.0 added ia:created), but never writes one the golden does not know: that would mean the recording changed.
 test('every build writes the same key schema', { skip: stored.length ? false : 'no snapshots stored' }, () => {
     const schemas = stored.map(file => ({ file, schema: keySchema(JSON.parse(readFileSync(`${SNAPSHOTS}${file}`, 'utf8')) as Snapshot) }));
+    const newest = schemas[schemas.length - 1];
     if (RECORD) {
-        writeFileSync(KEY_SCHEMA, JSON.stringify(schemas[schemas.length - 1].schema, null, 1) + '\n');
+        writeFileSync(KEY_SCHEMA, JSON.stringify(newest.schema, null, 1) + '\n');
     }
     const golden = JSON.parse(readFileSync(KEY_SCHEMA, 'utf8')) as string[];
+    assert.deepEqual(newest.schema, golden, `the keys ${newest.file} wrote`);
     for (const { file, schema } of schemas) {
-        assert.deepEqual(schema, golden, `the keys ${file} wrote`);
+        assert.deepEqual(
+            schema.filter(key => !golden.includes(key)),
+            [],
+            `the keys ${file} wrote that the newest build does not`
+        );
     }
 });
