@@ -1211,6 +1211,10 @@
             "status": "covered",
             "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },
+        "route:GET /admin/config/license/offers": {
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
+        },
         "route:GET /admin/config/logging": {
             "status": "covered",
             "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
@@ -1239,6 +1243,10 @@
             "phase": 5
         },
         "route:GET /admin/config/oauth/new": {
+            "status": "covered",
+            "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
+        },
+        "route:GET /admin/config/oauth/pubsub-apps": {
             "status": "covered",
             "scenarios": ["ui-pages: every parameterless admin page is registered and does not crash"]
         },

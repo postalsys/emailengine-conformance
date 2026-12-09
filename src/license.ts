@@ -10,6 +10,14 @@
 export const DEFAULT_LICENSE_URL = 'https://postalsys.com/licenses/ci';
 export const MAX_HOURS = 24;
 
+/**
+ * A limited license tier. postalsys.com signs a CI license of a tier with the limits key and that
+ * tier's limits (developer: 5 accounts, one worker of each kind, forced error reports and usage report,
+ * the Developer plan notice; starter: 25 accounts, monthly). Without one the license has no limits
+ */
+export type LicenseTier = 'developer' | 'starter';
+export const LICENSE_TIERS: readonly LicenseTier[] = ['developer', 'starter'];
+
 export interface CiLicense {
     /** Hex license key, as shown in the Backoffice */
     key: string;
@@ -25,6 +33,8 @@ export interface MintOptions {
     hostname?: string;
     /** 1 to 24, default 24 */
     hours?: number;
+    /** A limited license of this tier; needs a postalsys.com that knows tiers (see LicenseTier) */
+    tier?: LicenseTier;
     url?: string;
     fetch?: typeof globalThis.fetch;
 }
@@ -48,9 +58,12 @@ export function ciLicenseToken(env: NodeJS.ProcessEnv = process.env): string | n
 }
 
 export async function mintCiLicense(options: MintOptions): Promise<CiLicense> {
-    const { token, hostname, hours, url = DEFAULT_LICENSE_URL, fetch = globalThis.fetch } = options;
+    const { token, hostname, hours, tier, url = DEFAULT_LICENSE_URL, fetch = globalThis.fetch } = options;
     if (hours !== undefined && (!Number.isInteger(hours) || hours < 1 || hours > MAX_HOURS)) {
         throw new RangeError(`hours must be an integer from 1 to ${MAX_HOURS}`);
+    }
+    if (tier !== undefined && !LICENSE_TIERS.includes(tier)) {
+        throw new RangeError(`tier must be one of ${LICENSE_TIERS.join(', ')}`);
     }
 
     const body: Record<string, unknown> = {};
@@ -59,6 +72,9 @@ export async function mintCiLicense(options: MintOptions): Promise<CiLicense> {
     }
     if (hours !== undefined) {
         body.hours = hours;
+    }
+    if (tier !== undefined) {
+        body.tier = tier;
     }
 
     const res = await fetch(url, {

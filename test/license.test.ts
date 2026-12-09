@@ -46,6 +46,15 @@ test('sends an empty body when the defaults are wanted', async t => {
     assert.deepEqual(seen[0]?.body, {});
 });
 
+test('asks for a limited license of a tier, and refuses a tier it does not know', async t => {
+    const { url, seen, server } = await licenseServer(200, { success: true, key: 'k', expires: 'e', file: 'f' });
+    t.after(() => server.close());
+    await mintCiLicense({ token: 'psci_x', hours: 1, tier: 'developer', url });
+    assert.deepEqual(seen[0]?.body, { hours: 1, tier: 'developer' });
+    await assert.rejects(mintCiLicense({ token: 'psci_x', tier: 'enterprise' as never, url }), RangeError);
+    assert.equal(seen.length, 1, 'nothing is asked for an unknown tier');
+});
+
 test('reports the status and code of a refusal', async t => {
     const { url, server } = await licenseServer(429, { success: false, error: 'Daily CI license limit reached for this token', code: 'RateLimited' });
     t.after(() => server.close());
