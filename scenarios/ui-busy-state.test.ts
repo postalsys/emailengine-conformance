@@ -80,10 +80,10 @@ test('MCP consent: Approve goes busy and still posts its decision', async () => 
     const page = await adminPage();
     await page.goto('/admin/config/mcp');
     await page.getByRole('checkbox', { name: 'Enable the MCP endpoint' }).setChecked(true);
-    await page.getByRole('checkbox', { name: 'Enable OAuth sign-in for MCP clients' }).setChecked(true);
+    await page.getByRole('checkbox', { name: 'Let web connectors sign in with OAuth' }).setChecked(true);
     await page.getByRole('button', { name: 'Save changes' }).click();
     await page.waitForLoadState('load');
-    assert.equal(await page.getByRole('checkbox', { name: 'Enable OAuth sign-in for MCP clients' }).isChecked(), true);
+    assert.equal(await page.getByRole('checkbox', { name: 'Let web connectors sign in with OAuth' }).isChecked(), true);
 
     const redirectUri = `${instance.baseUrl}/admin`;
     const registered = await fetch(`${instance.baseUrl}/mcp/oauth/register`, {
@@ -154,7 +154,7 @@ test('the gateway connection test keeps its button busy for the round trip', asy
         await held;
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, message: 'Connection successful' }) });
     });
-    await page.getByRole('textbox', { name: 'Server Address' }).fill('smtp.example.com');
+    await page.getByRole('textbox', { name: 'Hostname' }).fill('smtp.example.com');
     await page.getByRole('spinbutton', { name: 'Port' }).fill('587');
     const testButton = page.getByRole('button', { name: 'Test connection' });
     await testButton.click();

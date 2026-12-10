@@ -103,7 +103,7 @@ test('a validation error keeps what was typed and the menu entry it belongs to',
 test('network: the proxy switch waits for a URL, and the addresses can be rescanned', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/network');
     await page.getByRole('heading', { name: 'Network', level: 1 }).waitFor();
-    const proxy = checkbox('Enable global proxy');
+    const proxy = checkbox('Send traffic through this proxy');
     assert.equal(await proxy.isDisabled(), true);
     await textbox('Proxy URL').fill('socks://localhost:1080');
     await textbox('Proxy URL').dispatchEvent('change');
@@ -124,7 +124,7 @@ test('network: the proxy switch waits for a URL, and the addresses can be rescan
 
 test('webhook settings: All events disables the list, and the test button waits for a URL', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/webhooks');
-    const newEmail = page.getByRole('checkbox', { name: /^New email - / });
+    const newEmail = page.getByRole('checkbox', { name: 'New email', exact: true });
     await checkbox('All events').check();
     assert.equal(await newEmail.isDisabled(), true);
     await checkbox('All events').uncheck();
@@ -187,7 +187,7 @@ test(
         try {
             for (const path of ['/admin/config/smtp', '/admin/config/imap-proxy']) {
                 await page.goto(path);
-                assert.equal(await checkbox('Enable TLS Encryption').isEnabled(), true, path);
+                assert.equal(await checkbox('Accept TLS connections').isEnabled(), true, path);
                 await page.locator('main a[href="/admin/config/tls"]').first().waitFor();
             }
         } finally {
@@ -205,18 +205,10 @@ test('AI: the filter test says why an email is or is not sent, and the filter is
     await condition.getByRole('combobox', { name: 'Test' }).selectOption('endsWith');
     await condition.getByRole('textbox', { name: 'Values (one per line, any of them matches)' }).fill('@nowhere.invalid');
     await page.getByText('Test the filter with a sample email').click();
-    await button(/run|test/i)
-        .filter({ visible: true })
-        .filter({ hasNotText: /email file/ })
-        .last()
-        .click();
+    await button('Run test').click();
     await page.getByText('Not sent: condition 1 does not hold').waitFor();
     await condition.getByRole('combobox', { name: 'Test' }).selectOption('exists');
-    await button(/run|test/i)
-        .filter({ visible: true })
-        .filter({ hasNotText: /email file/ })
-        .last()
-        .click();
+    await button('Run test').click();
     await page.getByText('Sent. This email goes to the AI provider.').waitFor();
 
     await save();
@@ -260,7 +252,7 @@ test('security: the service secret reveals, and encryption is fixed by the envir
 
 test('email processing, logging and license forms render', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/email-processing');
-    await page.getByRole('combobox', { name: 'Indexing method' }).waitFor();
+    await page.getByRole('radiogroup', { name: 'Indexing method' }).waitFor();
     assert.match(await page.getByRole('spinbutton', { name: 'Gmail export batch size' }).inputValue(), /^\d+$/);
     assert.match(await page.getByRole('spinbutton', { name: 'Outlook export batch size' }).inputValue(), /^\d+$/);
     await page.goto('/admin/config/logging');

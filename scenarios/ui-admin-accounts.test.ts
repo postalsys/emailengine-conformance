@@ -109,13 +109,17 @@ test('the detail page reconnects and syncs, and its delete dialog can be cancell
 
 test('logging: turned on from the detail page, the stored log is served, flushed and its entries switched off', { skip, timeout: 90000 }, async () => {
     await page.goto(detail);
-    const menu = page.getByRole('menu', { name: 'Logs' });
+    // the logs controls share the overflow menu with Delete
+    const menu = page.getByRole('menu', { name: 'More account actions' });
     // the toggle's expanded state is set once the menu is fully open or closed: a key pressed before that is lost
     const expanded = async (value: 'true' | 'false') =>
-        page.waitForFunction(([toggle, state]) => toggle!.getAttribute('aria-expanded') === state, [await toolbar('Logs').elementHandle(), value] as const);
+        page.waitForFunction(([toggle, state]) => toggle!.getAttribute('aria-expanded') === state, [
+            await toolbar('More account actions').elementHandle(),
+            value
+        ] as const);
     const logs = async () => {
         await expanded('false');
-        await toolbar('Logs').click();
+        await toolbar('More account actions').click();
         await expanded('true');
         return menu;
     };

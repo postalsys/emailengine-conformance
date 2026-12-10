@@ -126,7 +126,7 @@ test('the consent prompt starts with management at Observe and mail declined', {
     await page.getByText('Conformance consent client').waitFor();
     await page.getByText('Unverified').waitFor();
     assert.equal(await manage('Observe').isChecked(), true);
-    assert.equal(await mail('No mail access').isChecked(), true);
+    assert.equal(await mail('None').isChecked(), true);
     // one grant sentence per section with access, and only that one
     const sentence = (section: string) => page.getByText(`Through the ${section} tools the client will be able to`).filter({ visible: true });
     await sentence('management').waitFor();
@@ -152,7 +152,7 @@ test('the consent prompt starts with management at Observe and mail declined', {
 test('a client asking for the mail scope starts with mail on and no management', { skip, timeout: 30000 }, async () => {
     await page.goto(authorizeUrl({ scope: 'mcp' }));
     assert.equal(await mail('Read-only').isChecked(), true);
-    assert.equal(await manage('No management access').isChecked(), true);
+    assert.equal(await manage('None').isChecked(), true);
 });
 
 test('approving sends the client a code, and declining everything does not', { skip, timeout: 60000 }, async () => {
@@ -176,7 +176,7 @@ test('approving sends the client a code, and declining everything does not', { s
     });
     try {
         await page.goto(authorizeUrl());
-        await manage('No management access').check();
+        await manage('None').check();
         await page.getByRole('button', { name: 'Approve' }).click();
         await page.getByText('Choose at least one kind of access').waitFor();
         assert.equal(callback, undefined, 'nothing is sent to the client');
@@ -246,7 +246,7 @@ test('the generator counts the tools the chosen sections leave', { skip, timeout
 test('the generator mints a token for the sections chosen, with the client setups', { skip, timeout: 60000 }, async () => {
     await openGenerator();
     assert.equal(await manage('Observe').isChecked(), true);
-    assert.equal(await mail('No mail access').isChecked(), true);
+    assert.equal(await mail('None').isChecked(), true);
     const description = `generator ${Date.now()}`;
     await page.getByRole('textbox', { name: 'What is this token for?' }).fill(description);
     await mail('Read-only').check();

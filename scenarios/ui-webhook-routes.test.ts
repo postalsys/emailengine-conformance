@@ -80,7 +80,7 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     await row(page, 2).remove.click();
     assert.equal(await conditions(page).getByRole('combobox', { name: 'Field' }).count(), 2);
 
-    await page.getByRole('radio', { name: 'A custom JSON body' }).check();
+    await page.getByRole('radio', { name: 'Custom JSON body' }).check();
     const jsonBody = page.getByRole('textbox', { name: 'JSON body' });
     assert.ok(await jsonBody.isVisible());
     await page.getByRole('link', { name: 'flat JSON' }).click();
@@ -123,7 +123,7 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     await page.goto(`/admin/webhooks/webhook/${id}/edit`);
     assert.equal(await conditions(page).getByRole('combobox', { name: 'Field' }).count(), 2);
     assert.equal(await row(page, 1).field.inputValue(), 'data.subject');
-    assert.equal(await page.getByRole('radio', { name: 'A custom JSON body' }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: 'Custom JSON body' }).isChecked(), true);
     assert.deepEqual(browser.takeErrors(), []);
 });
 
@@ -138,7 +138,7 @@ test('a choice made before the page script starts still shows its section', asyn
         await route.continue();
     });
     await page.goto('/admin/webhooks/new', { waitUntil: 'commit' });
-    await page.getByRole('radio', { name: 'Only selected fields' }).check({ force: true });
+    await page.getByRole('radio', { name: 'Selected fields' }).check({ force: true });
     release();
     await page.waitForLoadState('load');
     await page.getByRole('textbox', { name: 'Payload fields' }).waitFor();
@@ -150,10 +150,10 @@ test('a choice made before the page script starts still shows its section', asyn
 test('a choice the browser restores on Back shows its section', async () => {
     const page = await browser.page();
     await page.goto('/admin/webhooks/new');
-    await page.getByRole('radio', { name: 'A custom JSON body' }).check();
+    await page.getByRole('radio', { name: 'Custom JSON body' }).check();
     await page.goto('/admin/webhooks');
     await page.goBack();
-    assert.equal(await page.getByRole('radio', { name: 'A custom JSON body' }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: 'Custom JSON body' }).isChecked(), true);
     await page.getByRole('textbox', { name: 'JSON body' }).waitFor();
     assert.equal(await page.getByRole('textbox', { name: 'Payload fields' }).isVisible(), false);
     assert.deepEqual(browser.takeErrors(), []);
@@ -166,7 +166,7 @@ test('a broken condition and a broken template are both reported, and the values
     await page.getByRole('group', { name: 'Events' }).getByRole('checkbox', { name: 'New email' }).check();
     await row(page, 0).field.fill('data subject');
     await row(page, 0).values.fill('x');
-    await page.getByRole('radio', { name: 'A custom JSON body' }).check();
+    await page.getByRole('radio', { name: 'Custom JSON body' }).check();
     await page.getByRole('textbox', { name: 'JSON body' }).fill('{"a": "{{data.subject}"');
     await page.getByRole('button', { name: 'Create webhook route' }).click();
     await page.getByText('"data subject" is not a field path').waitFor();

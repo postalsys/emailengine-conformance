@@ -100,9 +100,9 @@ test('the page leads with the listeners, each with its default certificate, and 
     assert.equal(await page.getByRole('menuitem', { name: 'Remove hostname' }).count(), 0);
     await page.keyboard.press('Escape');
     // three named ways to get a certificate, Let's Encrypt the default
-    assert.equal(await page.getByRole('radio', { name: "Let's Encrypt (recommended)" }).isChecked(), true);
-    await page.getByRole('radio', { name: 'Uploaded certificate only' }).waitFor();
-    await page.getByRole('radio', { name: 'Self-signed only' }).waitFor();
+    assert.equal(await page.getByRole('radio', { name: "Let's Encrypt", exact: true }).isChecked(), true);
+    await page.getByRole('radio', { name: 'Uploaded certificate', exact: true }).waitFor();
+    await page.getByRole('radio', { name: 'Self-signed', exact: true }).waitFor();
     assert.deepEqual(browser.takeErrors(), []);
 });
 
@@ -248,18 +248,18 @@ test('a listener can be told which certificate to present', { timeout: 60000 }, 
 test('the certificate source is saved from its own card', { timeout: 60000 }, async () => {
     await openTls();
     const saveSource = () => page.getByRole('button', { name: 'Save changes' }).last().click();
-    await page.getByRole('radio', { name: 'Self-signed only' }).check();
+    await page.getByRole('radio', { name: 'Self-signed', exact: true }).check();
     await saveSource();
     await backOnTls();
-    assert.equal(await page.getByRole('radio', { name: 'Self-signed only' }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: 'Self-signed', exact: true }).isChecked(), true);
     // in self-signed mode no name can be requested
     await addHostname('selfsigned.example.com');
     assert.equal(await hostnameRow('selfsigned.example.com').getByRole('button', { name: 'Request', exact: true }).count(), 0);
     await removeHostname('selfsigned.example.com');
 
-    await page.getByRole('radio', { name: "Let's Encrypt (recommended)" }).check();
+    await page.getByRole('radio', { name: "Let's Encrypt", exact: true }).check();
     await saveSource();
     await backOnTls();
-    assert.equal(await page.getByRole('radio', { name: "Let's Encrypt (recommended)" }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: "Let's Encrypt", exact: true }).isChecked(), true);
     assert.deepEqual(browser.takeErrors(), []);
 });

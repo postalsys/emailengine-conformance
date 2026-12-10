@@ -80,12 +80,12 @@ async function deleteFromDetail(listing: string): Promise<void> {
 test('a gateway: the well-known service fills the host, and it is created, found, edited and deleted', { timeout: 60000 }, async () => {
     await page.goto('/admin/gateways/new');
     await textbox('Gateway ID').fill('conformance-gw');
-    const name = page.getByRole('combobox', { name: 'Display Name' });
+    const name = page.getByRole('combobox', { name: 'Name', exact: true });
     await name.fill('gmail');
     await name.dispatchEvent('input');
     await page.waitForFunction(() => (document.querySelector<HTMLInputElement>('input[name="host"]') || { value: '' }).value === 'smtp.gmail.com');
     await name.fill('Conformance Gateway');
-    await textbox('Server Address').fill('127.0.0.1');
+    await textbox('Hostname').fill('127.0.0.1');
     await page.getByRole('spinbutton', { name: 'Port' }).fill('2525');
     await button('Create gateway').click();
     await page.waitForURL(url => url.pathname === '/admin/gateways/gateway/conformance-gw');
@@ -112,9 +112,9 @@ test('a gateway: the well-known service fills the host, and it is created, found
 
     // edited with the form prefilled
     await page.goto('/admin/gateways/edit/conformance-gw');
-    assert.equal(await page.getByRole('combobox', { name: 'Display Name' }).inputValue(), 'Conformance Gateway');
-    assert.equal(await textbox('Server Address').inputValue(), '127.0.0.1');
-    await page.getByRole('combobox', { name: 'Display Name' }).fill('Conformance Gateway Edited');
+    assert.equal(await page.getByRole('combobox', { name: 'Name', exact: true }).inputValue(), 'Conformance Gateway');
+    assert.equal(await textbox('Hostname').inputValue(), '127.0.0.1');
+    await page.getByRole('combobox', { name: 'Name', exact: true }).fill('Conformance Gateway Edited');
     await button('Save changes').click();
     await page.waitForURL(/\/admin\/gateways\/gateway\//);
     await page.getByRole('heading', { name: 'Conformance Gateway Edited' }).waitFor();
@@ -267,7 +267,7 @@ test('a webhook route with the default event filter is described on its detail p
     await page.waitForURL(url => url.pathname === '/admin/webhooks/new');
     await page.getByRole('checkbox', { name: 'New email' }).check();
     await textbox('Folders').fill('INBOX');
-    await page.getByRole('radio', { name: 'Only selected fields' }).check();
+    await page.getByRole('radio', { name: 'Selected fields' }).check();
     await page
         .getByRole('textbox', { name: /fields/i })
         .last()
@@ -284,7 +284,7 @@ test('a webhook route with the default event filter is described on its detail p
     assert.equal(await page.getByRole('radio', { name: 'Event filter' }).isChecked(), true);
     assert.equal(await page.getByRole('checkbox', { name: 'New email' }).isChecked(), true);
     assert.equal(await textbox('Folders').inputValue(), 'INBOX');
-    assert.equal(await page.getByRole('radio', { name: 'Only selected fields' }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: 'Selected fields' }).isChecked(), true);
     await page.goto(detail);
     await deleteFromDetail('/admin/webhooks');
     assert.deepEqual(browser.takeErrors(), []);
