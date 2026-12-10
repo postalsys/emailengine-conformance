@@ -248,7 +248,7 @@ test('the generator mints a token for the sections chosen, with the client setup
     assert.equal(await manage('Observe').isChecked(), true);
     assert.equal(await mail('None').isChecked(), true);
     const description = `generator ${Date.now()}`;
-    await page.getByRole('textbox', { name: 'What is this token for?' }).fill(description);
+    await page.getByRole('textbox', { name: 'Agent name' }).fill(description);
     await mail('Read-only').check();
     await manage('Operate').check();
     await page.getByRole('button', { name: 'Generate connection command' }).click();
@@ -286,7 +286,7 @@ test('the generator mints the send safeguards it offers', { skip, timeout: 60000
     await page.getByRole('checkbox', { name: 'Limit how much it can send' }).check();
     await page.getByRole('combobox', { name: /window|per/i }).selectOption('86400');
     const description = `generator safeguards ${Date.now()}`;
-    await page.getByRole('textbox', { name: 'What is this token for?' }).fill(description);
+    await page.getByRole('textbox', { name: 'Agent name' }).fill(description);
     await page.getByRole('button', { name: 'Generate connection command' }).click();
     await page.getByRole('button', { name: 'Generate another token' }).waitFor({ timeout: 15000 });
 
