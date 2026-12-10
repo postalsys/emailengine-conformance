@@ -36,10 +36,7 @@ jobs:
     test:
         name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
         runs-on: ${{ matrix.os }}
-        # the suite takes well under a minute, but a macOS job can wait in the queue while the
-        # macOS scenarios hold the account's macOS runners: with 10 minutes, both macOS jobs were
-        # cancelled three times on Dec 10 without ever getting a runner
-        timeout-minutes: 30
+        timeout-minutes: 10
         strategy:
             fail-fast: false
             matrix:
