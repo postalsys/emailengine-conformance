@@ -251,7 +251,7 @@ test('the generator mints a token for the sections chosen, with the client setup
     await page.getByRole('textbox', { name: 'Agent name' }).fill(description);
     await mail('Read-only').check();
     await manage('Operate').check();
-    await page.getByRole('button', { name: 'Generate connection command' }).click();
+    await page.getByRole('button', { name: 'Generate token and setup' }).click();
 
     const command = page.getByText(/claude mcp add --transport http emailengine/).first();
     await command.waitFor({ timeout: 15000 });
@@ -287,7 +287,7 @@ test('the generator mints the send safeguards it offers', { skip, timeout: 60000
     await page.getByRole('combobox', { name: /window|per/i }).selectOption('86400');
     const description = `generator safeguards ${Date.now()}`;
     await page.getByRole('textbox', { name: 'Agent name' }).fill(description);
-    await page.getByRole('button', { name: 'Generate connection command' }).click();
+    await page.getByRole('button', { name: 'Generate token and setup' }).click();
     await page.getByRole('button', { name: 'Generate another token' }).waitFor({ timeout: 15000 });
 
     const minted = await mintedToken(description);
