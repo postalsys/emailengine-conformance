@@ -216,10 +216,10 @@ test('the send safeguards are offered beside a mail level that can send', { skip
     assert.deepEqual(browser.takeErrors(), []);
 });
 
-/** The generator on the MCP config page */
+/** The generator on the MCP config page, in its Connect an agent card */
 async function openGenerator(): Promise<void> {
     await page.goto('/admin/config/mcp');
-    await page.getByRole('tab', { name: 'Connect an agent' }).click();
+    await page.getByRole('heading', { name: 'Connect an agent' }).waitFor();
     await manage('Observe').waitFor();
 }
 
