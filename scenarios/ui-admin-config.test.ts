@@ -245,7 +245,9 @@ test('general: the language override is explained, the timezones are current, an
 test('security: the service secret reveals, and encryption is fixed by the environment', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/security');
     await checkbox('Require API authentication').waitFor();
-    assert.equal(await checkbox('Data encryption').isDisabled(), true);
+    // set only by the environment, so shown as a status rather than as a checkbox
+    await page.getByText('Data encryption', { exact: true }).waitFor();
+    assert.equal(await page.getByRole('checkbox', { name: 'Data encryption' }).count(), 0);
     await revealToggles('Service secret', 'Show secret');
     assert.deepEqual(browser.takeErrors(), []);
 });
