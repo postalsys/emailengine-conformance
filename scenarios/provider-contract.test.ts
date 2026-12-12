@@ -1,11 +1,12 @@
-// The provider contract: read-only checks of the Gmail API and Microsoft Graph mail responses EmailEngine depends on,
+// The provider contract: read-only checks of the Gmail API, Google Calendar, Tasks and People, and Microsoft Graph mail
+// responses EmailEngine depends on,
 // run against ImapKit's emulators on every run and against the real APIs in the scheduled live workflow
 // (.github/workflows/live.yml, CONTRACT_TARGET=live). The same assertions on both sides are what keep the emulators
 // honest: when Google or Microsoft change a shape EmailEngine reads, the live run fails while the emulated scenarios still
 // pass, and the emulator is fixed to match.
 //
 // Live needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and GMAIL_ACCOUNT_EMAIL (a user account with
-// at least one message), and OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET, OUTLOOK_TENANT_ID and OUTLOOK_ACCOUNT_EMAIL (an
+// at least one message, authorized for read access to its calendar, contacts and tasks as well), and OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET, OUTLOOK_TENANT_ID and OUTLOOK_ACCOUNT_EMAIL (an
 // app with Mail.Read application permission). Nothing is changed in either mailbox. No EmailEngine build is needed.
 
 import { after, before, test } from 'node:test';
@@ -31,6 +32,9 @@ type Json = any;
 
 interface Target {
     gmailBase: string;
+    calendarBase: string;
+    tasksBase: string;
+    peopleBase: string;
     gmailToken: string;
     graphBase: string;
     graphToken: string;
@@ -69,6 +73,9 @@ before(async () => {
     if (LIVE) {
         target = {
             gmailBase: 'https://gmail.googleapis.com/gmail/v1/users/me/',
+            calendarBase: 'https://www.googleapis.com/calendar/v3/',
+            tasksBase: 'https://tasks.googleapis.com/tasks/v1/',
+            peopleBase: 'https://people.googleapis.com/v1/',
             gmailToken: skipGmail
                 ? ''
                 : (
@@ -125,7 +132,16 @@ before(async () => {
     );
     target = {
         gmailBase: new URL('/gmail/v1/users/me/', imapkit.oauthUrl!).toString(),
-        gmailToken: await emulatorToken('/o/oauth2/v2/auth', '/token', 'openid email https://www.googleapis.com/auth/gmail.readonly'),
+        calendarBase: new URL('/calendar/v3/', imapkit.oauthUrl!).toString(),
+        tasksBase: new URL('/tasks/v1/', imapkit.oauthUrl!).toString(),
+        peopleBase: new URL('/v1/', imapkit.oauthUrl!).toString(),
+        gmailToken: await emulatorToken(
+            '/o/oauth2/v2/auth',
+            '/token',
+            ['openid', 'email', 'gmail.readonly', 'calendar.readonly', 'contacts.readonly', 'tasks.readonly']
+                .map(scope => (scope.includes('.') ? `https://www.googleapis.com/auth/${scope}` : scope))
+                .join(' ')
+        ),
         graphBase: new URL('/v1.0/', imapkit.oauthUrl!).toString(),
         graphToken: await emulatorToken('/common/oauth2/v2.0/authorize', '/common/oauth2/v2.0/token', 'openid https://graph.microsoft.com/Mail.Read'),
         graphUser: USER
@@ -142,6 +158,17 @@ async function get(base: string, token: string, path: string): Promise<{ status:
     return { status: res.status, body: text ? JSON.parse(text) : null };
 }
 const gmail = (path: string) => get(target.gmailBase, target.gmailToken, path);
+// Calendar, Tasks and People take the Gmail token: the account authorized all of them at once
+const calendar = (path: string) => get(target.calendarBase, target.gmailToken, path);
+const tasks = (path: string) => get(target.tasksBase, target.gmailToken, path);
+const people = (path: string) => get(target.peopleBase, target.gmailToken, path);
+
+/** A Google error object whose code repeats the HTTP status */
+function assertGoogleError(response: { status: number; body: Json }, statuses: number[]) {
+    assert.ok(statuses.includes(response.status), `status ${response.status}: ${JSON.stringify(response.body)}`);
+    assert.equal(response.body.error.code, response.status);
+    assert.equal(typeof response.body.error.message, 'string');
+}
 const graph = (path: string) => get(target.graphBase, target.graphToken, `users/${encodeURIComponent(target.graphUser)}/${path}`);
 
 test('Gmail: the profile carries the address, the counters and a history id', { skip: skipGmail }, async () => {
@@ -197,6 +224,68 @@ test('Gmail: history from the current id is empty but carries the id, and an unk
     assert.ok([400, 404].includes(missingMessage.status), `status ${missingMessage.status}`);
     assert.equal(missingMessage.body.error.code, missingMessage.status);
     assert.equal(typeof missingMessage.body.error.message, 'string');
+});
+
+test('Google Calendar: the calendar list has exactly one primary calendar, with ids, names and access roles', { skip: skipGmail }, async () => {
+    const { status, body } = await calendar('users/me/calendarList');
+    assert.equal(status, 200, JSON.stringify(body));
+    assert.ok(Array.isArray(body.items) && body.items.length > 0);
+    for (const item of body.items as Json[]) {
+        assert.equal(typeof item.id, 'string');
+        assert.equal(typeof item.summary, 'string');
+        assert.ok(['owner', 'writer', 'reader', 'freeBusyReader'].includes(item.accessRole), `accessRole ${item.accessRole}`);
+    }
+    assert.equal((body.items as Json[]).filter(item => item.primary === true).length, 1, 'one primary calendar');
+});
+
+test(
+    'Google Calendar: an event list of the primary calendar carries items and a token, and an unknown event is a 404 error object',
+    { skip: skipGmail },
+    async () => {
+        const listed = await calendar('calendars/primary/events?maxResults=5&singleEvents=true');
+        assert.equal(listed.status, 200, JSON.stringify(listed.body));
+        assert.ok(Array.isArray(listed.body.items));
+        assert.equal(typeof listed.body.timeZone, 'string');
+        assert.ok(listed.body.nextSyncToken || listed.body.nextPageToken, 'a sync or page token');
+
+        assertGoogleError(await calendar('calendars/primary/events/eeconformance0000000000'), [404]);
+    }
+);
+
+test('Google Tasks: task lists carry ids, titles and update times, and an unknown list is a 404 error object', { skip: skipGmail }, async () => {
+    const { status, body } = await tasks('users/@me/lists');
+    assert.equal(status, 200, JSON.stringify(body));
+    assert.ok(Array.isArray(body.items) && body.items.length > 0, 'the default task list');
+    for (const item of body.items as Json[]) {
+        assert.equal(typeof item.id, 'string');
+        assert.equal(typeof item.title, 'string');
+        assert.ok(!Number.isNaN(Date.parse(item.updated)), `updated ${item.updated}`);
+    }
+
+    // A well-formed id that names no list; Google answers a malformed one with 400 "Invalid task list ID"
+    assertGoogleError(await tasks('lists/MTIzNDU2Nzg5MDEyMzQ1Njc4OTA/tasks'), [404]);
+});
+
+test('Google People: contact groups include My Contacts, and connections may leave out an empty list', { skip: skipGmail }, async () => {
+    const groups = await people('contactGroups?pageSize=100');
+    assert.equal(groups.status, 200, JSON.stringify(groups.body));
+    for (const group of groups.body.contactGroups as Json[]) {
+        assert.match(group.resourceName, /^contactGroups\//);
+        assert.ok(['USER_CONTACT_GROUP', 'SYSTEM_CONTACT_GROUP'].includes(group.groupType), `groupType ${group.groupType}`);
+    }
+    assert.ok(
+        (groups.body.contactGroups as Json[]).some(group => group.resourceName === 'contactGroups/myContacts'),
+        'contactGroups/myContacts'
+    );
+
+    // Google answers an address book without contacts with {} and no connections member at all
+    const connections = await people('people/me/connections?personFields=names,emailAddresses&pageSize=5');
+    assert.equal(connections.status, 200, JSON.stringify(connections.body));
+    assert.ok(connections.body.connections === undefined || Array.isArray(connections.body.connections));
+    for (const person of connections.body.connections || []) {
+        assert.match(person.resourceName, /^people\//);
+        assert.equal(typeof person.etag, 'string');
+    }
 });
 
 test('Graph: mail folders carry ids, names and counts, and the well-known inbox resolves', { skip: skipOutlook }, async () => {
