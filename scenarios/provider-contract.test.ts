@@ -7,7 +7,10 @@
 //
 // Live needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and GMAIL_ACCOUNT_EMAIL (a user account with
 // at least one message, authorized for read access to its calendar, contacts and tasks as well), and OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET, OUTLOOK_TENANT_ID and OUTLOOK_ACCOUNT_EMAIL (an
-// app with Mail.Read application permission). Nothing is changed in either mailbox. No EmailEngine build is needed.
+// app with Mail.Read application permission). The Graph calendar, contacts and tasks checks also need
+// OUTLOOK_DELEGATED_CLIENT_ID, OUTLOOK_DELEGATED_CLIENT_SECRET and OUTLOOK_DELEGATED_REFRESH_TOKEN (a delegated sign-in of
+// the same mailbox with Calendars.Read, Contacts.Read and Tasks.Read: Microsoft To Do has no application permissions).
+// Nothing is changed in either mailbox. No EmailEngine build is needed.
 
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,6 +23,8 @@ const LIVE_OUTLOOK = ['OUTLOOK_CLIENT_ID', 'OUTLOOK_CLIENT_SECRET', 'OUTLOOK_TEN
 const missing = (names: string[]) => names.filter(name => !process.env[name]);
 const skipGmail = LIVE && missing(LIVE_GMAIL).length ? `live Gmail needs ${missing(LIVE_GMAIL).join(', ')}` : false;
 const skipOutlook = LIVE && missing(LIVE_OUTLOOK).length ? `live Graph needs ${missing(LIVE_OUTLOOK).join(', ')}` : false;
+const LIVE_DELEGATED = ['OUTLOOK_TENANT_ID', 'OUTLOOK_DELEGATED_CLIENT_ID', 'OUTLOOK_DELEGATED_CLIENT_SECRET', 'OUTLOOK_DELEGATED_REFRESH_TOKEN'];
+const skipDelegated = LIVE && missing(LIVE_DELEGATED).length ? `live Graph calendars need ${missing(LIVE_DELEGATED).join(', ')}` : false;
 
 const CLIENT_ID = 'emailengine-conformance';
 const CLIENT_SECRET = 'conformance-secret';
@@ -39,6 +44,7 @@ interface Target {
     graphBase: string;
     graphToken: string;
     graphUser: string;
+    graphMeToken: string;
 }
 
 let imapkit: ImapKit | undefined;
@@ -97,7 +103,17 @@ before(async () => {
                           scope: 'https://graph.microsoft.com/.default'
                       })
                   ).access_token,
-            graphUser: process.env.OUTLOOK_ACCOUNT_EMAIL || ''
+            graphUser: process.env.OUTLOOK_ACCOUNT_EMAIL || '',
+            graphMeToken: skipDelegated
+                ? ''
+                : (
+                      await form(`https://login.microsoftonline.com/${process.env.OUTLOOK_TENANT_ID}/oauth2/v2.0/token`, {
+                          grant_type: 'refresh_token',
+                          refresh_token: process.env.OUTLOOK_DELEGATED_REFRESH_TOKEN!,
+                          client_id: process.env.OUTLOOK_DELEGATED_CLIENT_ID!,
+                          client_secret: process.env.OUTLOOK_DELEGATED_CLIENT_SECRET!
+                      })
+                  ).access_token
         };
         return;
     }
@@ -144,7 +160,14 @@ before(async () => {
         ),
         graphBase: new URL('/v1.0/', imapkit.oauthUrl!).toString(),
         graphToken: await emulatorToken('/common/oauth2/v2.0/authorize', '/common/oauth2/v2.0/token', 'openid https://graph.microsoft.com/Mail.Read'),
-        graphUser: USER
+        graphUser: USER,
+        graphMeToken: await emulatorToken(
+            '/common/oauth2/v2.0/authorize',
+            '/common/oauth2/v2.0/token',
+            ['openid', 'Calendars.Read', 'Contacts.Read', 'Tasks.Read']
+                .map(scope => (scope === 'openid' ? scope : `https://graph.microsoft.com/${scope}`))
+                .join(' ')
+        )
     };
 });
 
@@ -170,6 +193,15 @@ function assertGoogleError(response: { status: number; body: Json }, statuses: n
     assert.equal(typeof response.body.error.message, 'string');
 }
 const graph = (path: string) => get(target.graphBase, target.graphToken, `users/${encodeURIComponent(target.graphUser)}/${path}`);
+// Calendars, contacts and tasks of the signed-in user, through the delegated token
+const graphMe = (path: string) => get(target.graphBase, target.graphMeToken, `me/${path}`);
+
+/** A Graph error object; an id Graph cannot parse is a 400, a well-formed unknown one a 404 */
+function assertGraphError(response: { status: number; body: Json }) {
+    assert.ok([400, 404].includes(response.status), `status ${response.status}: ${JSON.stringify(response.body)}`);
+    assert.equal(typeof response.body.error.code, 'string');
+    assert.equal(typeof response.body.error.message, 'string');
+}
 
 test('Gmail: the profile carries the address, the counters and a history id', { skip: skipGmail }, async () => {
     const { status, body } = await gmail('profile');
@@ -334,4 +366,43 @@ test('Graph: the folder hierarchy delta EmailEngine follows answers a link, and 
     assert.ok(missingMessage.status >= 400 && missingMessage.status < 500, `status ${missingMessage.status}`);
     assert.equal(typeof missingMessage.body.error.code, 'string');
     assert.equal(typeof missingMessage.body.error.message, 'string');
+});
+
+test('Graph: calendars carry ids, names and write access, with exactly one default calendar', { skip: skipDelegated }, async () => {
+    const { status, body } = await graphMe('calendars?$top=50');
+    assert.equal(status, 200, JSON.stringify(body));
+    assert.ok(Array.isArray(body.value) && body.value.length > 0);
+    for (const calendar of body.value as Json[]) {
+        assert.equal(typeof calendar.id, 'string');
+        assert.equal(typeof calendar.name, 'string');
+        assert.equal(typeof calendar.canEdit, 'boolean');
+    }
+    assert.equal((body.value as Json[]).filter(calendar => calendar.isDefaultCalendar === true).length, 1, 'one default calendar');
+
+    const events = await graphMe('calendar/events?$top=5');
+    assert.equal(events.status, 200, JSON.stringify(events.body));
+    assert.ok(Array.isArray(events.body.value));
+    assertGraphError(await graphMe('events/AAMkAGI2THVSAAA='));
+});
+
+test('Graph: contact folders and contacts are lists, possibly empty', { skip: skipDelegated }, async () => {
+    for (const path of ['contactFolders', 'contacts?$top=5']) {
+        const { status, body } = await graphMe(path);
+        assert.equal(status, 200, `${path}: ${JSON.stringify(body)}`);
+        assert.ok(Array.isArray(body.value), path);
+    }
+});
+
+test('Graph: To Do lists include the default list, and an unknown list is an error object', { skip: skipDelegated }, async () => {
+    const { status, body } = await graphMe('todo/lists');
+    assert.equal(status, 200, JSON.stringify(body));
+    for (const list of body.value as Json[]) {
+        assert.equal(typeof list.id, 'string');
+        assert.equal(typeof list.displayName, 'string');
+    }
+    assert.ok(
+        (body.value as Json[]).some(list => list.wellknownListName === 'defaultList'),
+        'the defaultList'
+    );
+    assertGraphError(await graphMe('todo/lists/AAMkAGI2THVSAAA=/tasks'));
 });
