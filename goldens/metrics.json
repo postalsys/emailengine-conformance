@@ -59,6 +59,11 @@
         "help": "OAuth2 API requests (MS Graph, Gmail API)",
         "labels": []
     },
+    "oauth2_secret_expiry_timestamp_seconds": {
+        "type": "gauge",
+        "help": "When the client secret of a Microsoft OAuth2 app expires, as a Unix timestamp; source is graph (read from Microsoft Entra) or manual",
+        "labels": []
+    },
     "oauth2_token_refresh": {
         "type": "counter",
         "help": "OAuth2 access token refresh attempts",
