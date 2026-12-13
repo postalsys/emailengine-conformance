@@ -899,6 +899,10 @@
                 "imap-sync: flag changes and removals on the server are announced"
             ]
         },
+        "event:oauthSecretExpiring": {
+            "status": "planned",
+            "phase": 3
+        },
         "event:pimSyncError": {
             "status": "covered",
             "scenarios": ["pim-dav: an account past the index limit stops syncing that feature and says so"]
@@ -1989,6 +1993,14 @@
             "phase": 5
         },
         "route:POST /admin/config/oauth/app/{app}/add-account": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/app/{app}/secret-expiry": {
+            "status": "planned",
+            "phase": 5
+        },
+        "route:POST /admin/config/oauth/app/{app}/secret-expiry/check": {
             "status": "planned",
             "phase": 5
         },
