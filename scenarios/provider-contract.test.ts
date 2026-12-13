@@ -7,10 +7,12 @@
 //
 // Live needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN and GMAIL_ACCOUNT_EMAIL (a user account with
 // at least one message, authorized for read access to its calendar, contacts and tasks as well), and OUTLOOK_CLIENT_ID, OUTLOOK_CLIENT_SECRET, OUTLOOK_TENANT_ID and OUTLOOK_ACCOUNT_EMAIL (an
-// app with Mail.Read application permission). The Graph calendar, contacts and tasks checks also need
-// OUTLOOK_DELEGATED_CLIENT_ID, OUTLOOK_DELEGATED_CLIENT_SECRET and OUTLOOK_DELEGATED_REFRESH_TOKEN (a delegated sign-in of
-// the same mailbox with Calendars.Read, Contacts.Read and Tasks.Read: Microsoft To Do has no application permissions).
-// Nothing is changed in either mailbox. No EmailEngine build is needed.
+// app with the Mail.Read, Calendars.Read, Contacts.Read and Tasks.Read.All application permissions). The Graph calendar,
+// contacts and tasks checks run through that app and also through OUTLOOK_DELEGATED_CLIENT_ID,
+// OUTLOOK_DELEGATED_CLIENT_SECRET and OUTLOOK_DELEGATED_REFRESH_TOKEN (a delegated sign-in of the same mailbox with
+// Calendars.Read, Contacts.Read and Tasks.Read). OUTLOOK_SHARED_EMAIL names a shared mailbox both of them can read (the
+// delegated sign-in through Full Access and Mail.Read.Shared); ImapKit's Graph emulator grants no other user's mailbox,
+// so those checks run live only. Nothing is changed in any mailbox. No EmailEngine build is needed.
 
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,6 +27,11 @@ const skipGmail = LIVE && missing(LIVE_GMAIL).length ? `live Gmail needs ${missi
 const skipOutlook = LIVE && missing(LIVE_OUTLOOK).length ? `live Graph needs ${missing(LIVE_OUTLOOK).join(', ')}` : false;
 const LIVE_DELEGATED = ['OUTLOOK_TENANT_ID', 'OUTLOOK_DELEGATED_CLIENT_ID', 'OUTLOOK_DELEGATED_CLIENT_SECRET', 'OUTLOOK_DELEGATED_REFRESH_TOKEN'];
 const skipDelegated = LIVE && missing(LIVE_DELEGATED).length ? `live Graph calendars need ${missing(LIVE_DELEGATED).join(', ')}` : false;
+const skipShared = !LIVE
+    ? "ImapKit's Graph emulator grants no other user's mailbox"
+    : missing(['OUTLOOK_SHARED_EMAIL']).length
+      ? 'live shared mailbox checks need OUTLOOK_SHARED_EMAIL'
+      : false;
 
 const CLIENT_ID = 'emailengine-conformance';
 const CLIENT_SECRET = 'conformance-secret';
@@ -159,7 +166,14 @@ before(async () => {
                 .join(' ')
         ),
         graphBase: new URL('/v1.0/', imapkit.oauthUrl!).toString(),
-        graphToken: await emulatorToken('/common/oauth2/v2.0/authorize', '/common/oauth2/v2.0/token', 'openid https://graph.microsoft.com/Mail.Read'),
+        // stands in for the application token: the same mailbox through users/{the user}/
+        graphToken: await emulatorToken(
+            '/common/oauth2/v2.0/authorize',
+            '/common/oauth2/v2.0/token',
+            ['openid', 'Mail.Read', 'Calendars.Read', 'Contacts.Read', 'Tasks.Read']
+                .map(scope => (scope === 'openid' ? scope : `https://graph.microsoft.com/${scope}`))
+                .join(' ')
+        ),
         graphUser: USER,
         graphMeToken: await emulatorToken(
             '/common/oauth2/v2.0/authorize',
@@ -195,6 +209,12 @@ function assertGoogleError(response: { status: number; body: Json }, statuses: n
 const graph = (path: string) => get(target.graphBase, target.graphToken, `users/${encodeURIComponent(target.graphUser)}/${path}`);
 // Calendars, contacts and tasks of the signed-in user, through the delegated token
 const graphMe = (path: string) => get(target.graphBase, target.graphMeToken, `me/${path}`);
+// The same requests through the application token, as EmailEngine's application access makes them
+const ACCESS: [string, (path: string) => Promise<{ status: number; body: Json }>, string | false][] = [
+    ['delegated', graphMe, skipDelegated],
+    ['application', graph, skipOutlook]
+];
+const sharedMailbox = () => encodeURIComponent(process.env.OUTLOOK_SHARED_EMAIL || '');
 
 /** A Graph error object; an id Graph cannot parse is a 400, a well-formed unknown one a 404 */
 function assertGraphError(response: { status: number; body: Json }) {
@@ -368,41 +388,70 @@ test('Graph: the folder hierarchy delta EmailEngine follows answers a link, and 
     assert.equal(typeof missingMessage.body.error.message, 'string');
 });
 
-test('Graph: calendars carry ids, names and write access, with exactly one default calendar', { skip: skipDelegated }, async () => {
-    const { status, body } = await graphMe('calendars?$top=50');
-    assert.equal(status, 200, JSON.stringify(body));
-    assert.ok(Array.isArray(body.value) && body.value.length > 0);
-    for (const calendar of body.value as Json[]) {
-        assert.equal(typeof calendar.id, 'string');
-        assert.equal(typeof calendar.name, 'string');
-        assert.equal(typeof calendar.canEdit, 'boolean');
-    }
-    assert.equal((body.value as Json[]).filter(calendar => calendar.isDefaultCalendar === true).length, 1, 'one default calendar');
+for (const [access, call, skip] of ACCESS) {
+    test(`Graph (${access}): calendars carry ids, names and write access, with exactly one default calendar`, { skip }, async () => {
+        const { status, body } = await call('calendars?$top=50');
+        assert.equal(status, 200, JSON.stringify(body));
+        assert.ok(Array.isArray(body.value) && body.value.length > 0);
+        for (const calendar of body.value as Json[]) {
+            assert.equal(typeof calendar.id, 'string');
+            assert.equal(typeof calendar.name, 'string');
+            assert.equal(typeof calendar.canEdit, 'boolean');
+        }
+        assert.equal((body.value as Json[]).filter(calendar => calendar.isDefaultCalendar === true).length, 1, 'one default calendar');
 
-    const events = await graphMe('calendar/events?$top=5');
-    assert.equal(events.status, 200, JSON.stringify(events.body));
-    assert.ok(Array.isArray(events.body.value));
-    assertGraphError(await graphMe('events/AAMkAGI2THVSAAA='));
-});
+        const events = await call('calendar/events?$top=5');
+        assert.equal(events.status, 200, JSON.stringify(events.body));
+        assert.ok(Array.isArray(events.body.value));
+        assertGraphError(await call('events/AAMkAGI2THVSAAA='));
+    });
 
-test('Graph: contact folders and contacts are lists, possibly empty', { skip: skipDelegated }, async () => {
-    for (const path of ['contactFolders', 'contacts?$top=5']) {
-        const { status, body } = await graphMe(path);
-        assert.equal(status, 200, `${path}: ${JSON.stringify(body)}`);
-        assert.ok(Array.isArray(body.value), path);
-    }
-});
+    test(`Graph (${access}): contact folders and contacts are lists, possibly empty`, { skip }, async () => {
+        for (const path of ['contactFolders', 'contacts?$top=5']) {
+            const { status, body } = await call(path);
+            assert.equal(status, 200, `${path}: ${JSON.stringify(body)}`);
+            assert.ok(Array.isArray(body.value), path);
+        }
+    });
 
-test('Graph: To Do lists include the default list, and an unknown list is an error object', { skip: skipDelegated }, async () => {
-    const { status, body } = await graphMe('todo/lists');
-    assert.equal(status, 200, JSON.stringify(body));
-    for (const list of body.value as Json[]) {
-        assert.equal(typeof list.id, 'string');
-        assert.equal(typeof list.displayName, 'string');
-    }
-    assert.ok(
-        (body.value as Json[]).some(list => list.wellknownListName === 'defaultList'),
-        'the defaultList'
-    );
-    assertGraphError(await graphMe('todo/lists/AAMkAGI2THVSAAA=/tasks'));
-});
+    test(`Graph (${access}): To Do lists include the default list, and an unknown list is an error object`, { skip }, async () => {
+        const { status, body } = await call('todo/lists');
+        assert.equal(status, 200, JSON.stringify(body));
+        for (const list of body.value as Json[]) {
+            assert.equal(typeof list.id, 'string');
+            assert.equal(typeof list.displayName, 'string');
+        }
+        assert.ok(
+            (body.value as Json[]).some(list => list.wellknownListName === 'defaultList'),
+            'the defaultList'
+        );
+        assertGraphError(await call('todo/lists/AAMkAGI2THVSAAA=/tasks'));
+    });
+}
+
+// EmailEngine reads a shared mailbox under users/{the shared address}/ with the token of a user who has access to it
+// (delegated), or with the application token like any other mailbox
+for (const [access, token, skip] of [
+    ['delegated', () => target.graphMeToken, skipShared || skipDelegated],
+    ['application', () => target.graphToken, skipShared || skipOutlook]
+] as const) {
+    test(`Graph (${access}): a shared mailbox lists its folders and messages under users/{the shared address}`, { skip }, async () => {
+        const shared = (path: string) => get(target.graphBase, token(), `users/${sharedMailbox()}/${path}`);
+        const folders = await shared('mailFolders?$top=50');
+        assert.equal(folders.status, 200, JSON.stringify(folders.body));
+        assert.ok(Array.isArray(folders.body.value) && folders.body.value.length > 0);
+        for (const folder of folders.body.value) {
+            assert.equal(typeof folder.id, 'string');
+            assert.equal(typeof folder.displayName, 'string');
+        }
+        const inbox = await shared('mailFolders/inbox');
+        assert.equal(inbox.status, 200, JSON.stringify(inbox.body));
+        assert.ok(
+            folders.body.value.some((folder: Json) => folder.id === inbox.body.id),
+            'the inbox is among the folders'
+        );
+        const messages = await shared('messages?$top=1&$select=id,subject,parentFolderId');
+        assert.equal(messages.status, 200, JSON.stringify(messages.body));
+        assert.ok(Array.isArray(messages.body.value));
+    });
+}
