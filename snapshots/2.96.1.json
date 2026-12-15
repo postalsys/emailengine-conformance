@@ -1,0 +1,4679 @@
+{
+ "version": "2.96.1",
+ "recordedAt": "2026-12-15T08:23:26.973Z",
+ "entries": [
+  {
+   "key": "bull:export:events",
+   "type": "stream",
+   "ttl": -1,
+   "value": [
+    [
+     "1797322997964-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "exp_09027bfa04120991068c2fe1"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "export"
+      }
+     ]
+    ],
+    [
+     "1797322997964-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "exp_09027bfa04120991068c2fe1"
+      }
+     ]
+    ],
+    [
+     "1797322997965-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "exp_09027bfa04120991068c2fe1"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322998485-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "exp_09027bfa04120991068c2fe1"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "null"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322998485-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "bull:export:id",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "1"
+   }
+  },
+  {
+   "key": "bull:export:meta",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "opts.maxLenEvents"
+     },
+     {
+      "text": "10000"
+     }
+    ],
+    [
+     {
+      "text": "version"
+     },
+     {
+      "text": "bullmq:6.7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:1",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:01.048Z\",\"event\":\"accountAdded\",\"data\":{\"account\":\"upgrade-acct\"},\"eventId\":\"feec2f20-6263-4ae0-8563-29fe15ae24df\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322981530"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "accountAdded"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322981353"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":22}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322981052"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:10",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-second\",\"date\":\"2026-12-15T08:23:26.376Z\",\"event\":\"accountAdded\",\"data\":{\"account\":\"upgrade-second\"},\"eventId\":\"6148f433-e6c3-4db1-b52e-c913f52be08b\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "accountAdded"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797323006476"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:2",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:01.471Z\",\"event\":\"authenticationSuccess\",\"data\":{\"user\":\"user1@example.com\"},\"eventId\":\"32a65116-8b57-45ba-853f-ecfa51f53d70\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322981542"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "authenticationSuccess"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322981530"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322981476"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:3",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:01.582Z\",\"path\":\"INBOX\",\"specialUse\":\"\\\\Inbox\",\"event\":\"mailboxNew\",\"data\":{\"path\":\"INBOX\",\"name\":\"INBOX\",\"specialUse\":\"\\\\Inbox\",\"uidValidity\":\"1\"},\"eventId\":\"cf03f2bc-4e96-4768-ab8e-6aa09a6dc8cc\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322981593"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "mailboxNew"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322981584"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":4}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322981583"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:4",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:01.583Z\",\"event\":\"accountInitialized\",\"data\":{\"initialized\":true},\"eventId\":\"b8238cc3-695b-4af4-95a2-8672ddedf04a\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322981600"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "accountInitialized"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322981593"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322981584"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:5",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:17.768Z\",\"path\":\"INBOX\",\"specialUse\":\"\\\\Inbox\",\"event\":\"messageNew\",\"data\":{\"id\":\"AAAAAQAAAAE\",\"uid\":1,\"path\":\"INBOX\",\"date\":\"2026-12-07T09:01:00.000Z\",\"flags\":[],\"unseen\":true,\"size\":168,\"subject\":\"Known 1\",\"from\":{\"name\":\"\",\"address\":\"sender@example.com\"},\"replyTo\":[{\"name\":\"\",\"address\":\"sender@example.com\"}],\"sender\":{\"name\":\"\",\"address\":\"sender@example.com\"},\"to\":[{\"name\":\"\",\"address\":\"user1@example.com\"}],\"messageId\":\"<upgrade-known-1@example.com>\",\"text\":{\"id\":\"AAAAAQAAAAGTkaExkJA\",\"encodedSize\":{\"plain\":18},\"plain\":\"Known message 1.\\n\",\"hasMore\":false},\"specialUse\":\"\\\\Inbox\",\"messageSpecialUse\":\"\\\\Inbox\",\"seemsLikeNew\":true},\"eventId\":\"42ec8ff6-fee2-4711-acc3-df6820fa5542\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322997780"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "messageNew"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322997771"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":4}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322997770"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:6",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:17.898Z\",\"path\":\"INBOX\",\"specialUse\":\"\\\\Inbox\",\"event\":\"messageNew\",\"data\":{\"id\":\"AAAAAQAAAAI\",\"uid\":2,\"path\":\"INBOX\",\"date\":\"2026-12-07T09:02:00.000Z\",\"flags\":[],\"unseen\":true,\"size\":168,\"subject\":\"Known 2\",\"from\":{\"name\":\"\",\"address\":\"sender@example.com\"},\"replyTo\":[{\"name\":\"\",\"address\":\"sender@example.com\"}],\"sender\":{\"name\":\"\",\"address\":\"sender@example.com\"},\"to\":[{\"name\":\"\",\"address\":\"user1@example.com\"}],\"messageId\":\"<upgrade-known-2@example.com>\",\"text\":{\"id\":\"AAAAAQAAAAKTkaExkJA\",\"encodedSize\":{\"plain\":18},\"plain\":\"Known message 2.\\n\",\"hasMore\":false},\"specialUse\":\"\\\\Inbox\",\"messageSpecialUse\":\"\\\\Inbox\",\"seemsLikeNew\":true},\"eventId\":\"779789ca-3071-4a35-9984-ab7d569843d6\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322997906"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "messageNew"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322997900"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322997899"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:7",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:18.481Z\",\"event\":\"exportCompleted\",\"data\":{\"exportId\":\"exp_09027bfa04120991068c2fe1\",\"folders\":[\"INBOX\"],\"startDate\":\"2020-01-01T00:00:00.000Z\",\"endDate\":\"2030-01-01T00:00:00.000Z\",\"messagesExported\":2,\"messagesSkipped\":0,\"bytesWritten\":1450,\"duration\":513,\"expiresAt\":\"2026-12-16T08:23:18.479Z\"},\"eventId\":\"b0319ff1-8972-4ab3-b0ad-f8a5d3a3baea\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322998490"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "exportCompleted"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322998484"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":2}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322998482"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:8",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:19.228Z\",\"event\":\"messageDeliveryError\",\"data\":{\"queueId\":\"1a278cc852d67f209db\",\"envelope\":{\"from\":\"user1@example.com\",\"to\":[\"user2@example.com\"]},\"messageId\":\"<436143e5-4c20-17e1-b714-89e1a9a7bf07@example.com>\",\"error\":\"connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}\",\"errorCode\":\"ESOCKET\",\"smtpCommand\":\"CONN\",\"networkRouting\":null,\"job\":{\"id\":\"1a278cc852d67f209db\",\"attemptsMade\":0,\"attempts\":1,\"nextAttempt\":false}},\"eventId\":\"5d3bd2ea-9050-48f1-989e-fb0ea8d70577\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322999237"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "messageDeliveryError"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322999231"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":2}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322999231"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:9",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"serviceUrl\":\"{{BASE_URL}}\",\"account\":\"upgrade-acct\",\"date\":\"2026-12-15T08:23:19.242Z\",\"event\":\"messageFailed\",\"data\":{\"messageId\":\"<436143e5-4c20-17e1-b714-89e1a9a7bf07@example.com>\",\"queueId\":\"1a278cc852d67f209db\",\"error\":\"Error: connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}\",\"networkRouting\":null},\"eventId\":\"a7646bd8-2483-43b4-b48a-c49e556c383c\"}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322999257"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "messageFailed"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322999246"
+     }
+    ],
+    [
+     {
+      "text": "returnvalue"
+     },
+     {
+      "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322999245"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:completed",
+   "type": "zset",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "1"
+     },
+     "1797322981530"
+    ],
+    [
+     {
+      "text": "2"
+     },
+     "1797322981542"
+    ],
+    [
+     {
+      "text": "3"
+     },
+     "1797322981593"
+    ],
+    [
+     {
+      "text": "4"
+     },
+     "1797322981600"
+    ],
+    [
+     {
+      "text": "5"
+     },
+     "1797322997780"
+    ],
+    [
+     {
+      "text": "6"
+     },
+     "1797322997906"
+    ],
+    [
+     {
+      "text": "7"
+     },
+     "1797322998490"
+    ],
+    [
+     {
+      "text": "8"
+     },
+     "1797322999237"
+    ],
+    [
+     {
+      "text": "9"
+     },
+     "1797322999257"
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:events",
+   "type": "stream",
+   "ttl": -1,
+   "value": [
+    [
+     "1797322981060-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "accountAdded"
+      }
+     ]
+    ],
+    [
+     "1797322981060-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1"
+      }
+     ]
+    ],
+    [
+     "1797322981355-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322981479-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "authenticationSuccess"
+      }
+     ]
+    ],
+    [
+     "1797322981479-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "2"
+      }
+     ]
+    ],
+    [
+     "1797322981532-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":22}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322981532-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322981542-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322981542-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322981583-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "mailboxNew"
+      }
+     ]
+    ],
+    [
+     "1797322981583-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3"
+      }
+     ]
+    ],
+    [
+     "1797322981584-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322981584-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "4"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "accountInitialized"
+      }
+     ]
+    ],
+    [
+     "1797322981584-2",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "4"
+      }
+     ]
+    ],
+    [
+     "1797322981593-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":4}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322981593-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "4"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322981601-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "4"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322981601-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322997770-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "5"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "messageNew"
+      }
+     ]
+    ],
+    [
+     "1797322997770-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "5"
+      }
+     ]
+    ],
+    [
+     "1797322997771-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "5"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322997780-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "5"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":4}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322997780-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322997900-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "6"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "messageNew"
+      }
+     ]
+    ],
+    [
+     "1797322997900-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "6"
+      }
+     ]
+    ],
+    [
+     "1797322997901-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "6"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322997907-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "6"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322997907-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322998483-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "7"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "exportCompleted"
+      }
+     ]
+    ],
+    [
+     "1797322998483-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "7"
+      }
+     ]
+    ],
+    [
+     "1797322998484-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "7"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322998490-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "7"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":2}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322998490-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322999231-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "8"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "messageDeliveryError"
+      }
+     ]
+    ],
+    [
+     "1797322999231-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "8"
+      }
+     ]
+    ],
+    [
+     "1797322999232-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "8"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322999238-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "8"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":2}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322999238-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797322999246-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "9"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "messageFailed"
+      }
+     ]
+    ],
+    [
+     "1797322999246-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "9"
+      }
+     ]
+    ],
+    [
+     "1797322999246-2",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "9"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322999258-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "completed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "9"
+      },
+      {
+       "text": "returnvalue"
+      },
+      {
+       "text": "{\"status\":\"delivered\",\"statusCode\":200,\"duration\":3}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322999258-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "drained"
+      }
+     ]
+    ],
+    [
+     "1797323006155-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "paused"
+      }
+     ]
+    ],
+    [
+     "1797323006477-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "10"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "accountAdded"
+      }
+     ]
+    ],
+    [
+     "1797323006477-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "10"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:id",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "10"
+   }
+  },
+  {
+   "key": "bull:notify:meta",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "opts.maxLenEvents"
+     },
+     {
+      "text": "10000"
+     }
+    ],
+    [
+     {
+      "text": "paused"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "version"
+     },
+     {
+      "text": "bullmq:6.7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:notify:wait",
+   "type": "list",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "10"
+    }
+   ]
+  },
+  {
+   "key": "bull:submit:1a278cc852d67f209db",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "atm"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"source\":\"api\",\"useStructuredFormat\":false,\"account\":\"upgrade-acct\",\"queueId\":\"1a278cc852d67f209db\",\"gateway\":\"upgrade-gw\",\"messageId\":\"<436143e5-4c20-17e1-b714-89e1a9a7bf07@example.com>\",\"envelope\":{\"from\":\"user1@example.com\",\"to\":[\"user2@example.com\"]},\"subject\":\"Upgrade failed\",\"created\":1797322999085}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "failedReason"
+     },
+     {
+      "text": "connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}"
+     }
+    ],
+    [
+     {
+      "text": "finishedOn"
+     },
+     {
+      "text": "1797322999236"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "queued"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"jobId\":\"1a278cc852d67f209db\",\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":1}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797322999087"
+     }
+    ],
+    [
+     {
+      "text": "progress"
+     },
+     {
+      "text": "{\"status\":\"error\",\"error\":{\"message\":\"connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}\",\"code\":\"ESOCKET\"},\"networkRouting\":null}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322999086"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:1a278cc9c926c53aba3",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "ats"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"source\":\"api\",\"useStructuredFormat\":false,\"account\":\"upgrade-acct\",\"queueId\":\"1a278cc9c926c53aba3\",\"gateway\":\"upgrade-tarpit\",\"messageId\":\"<0bb2ba95-f718-12b7-3979-4ff77dffadbc@example.com>\",\"envelope\":{\"from\":\"user1@example.com\",\"to\":[\"user2@example.com\"]},\"subject\":\"Upgrade stalled\",\"created\":1797323005074}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "queued"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"jobId\":\"1a278cc9c926c53aba3\",\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "processedOn"
+     },
+     {
+      "text": "1797323005076"
+     }
+    ],
+    [
+     {
+      "text": "progress"
+     },
+     {
+      "text": "{\"status\":\"smtp-starting\"}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797323005075"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:1a278cca211ad81a0b4",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"source\":\"api\",\"useStructuredFormat\":false,\"account\":\"upgrade-acct\",\"queueId\":\"1a278cca211ad81a0b4\",\"gateway\":null,\"messageId\":\"<0461397e-fcb6-e541-7c8f-70bc7e68eebe@example.com>\",\"envelope\":{\"from\":\"user1@example.com\",\"to\":[\"user2@example.com\"]},\"subject\":\"Upgrade waiting\",\"created\":1797323006481}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "queued"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"removeOnFail\":{\"age\":604800,\"count\":500},\"jobId\":\"1a278cca211ad81a0b4\",\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "progress"
+     },
+     {
+      "text": "{\"status\":\"queued\"}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797323006481"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:3b3d512ac00e52dd071",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "data"
+     },
+     {
+      "text": "{\"source\":\"api\",\"useStructuredFormat\":false,\"account\":\"upgrade-acct\",\"queueId\":\"3b3d512ac00e52dd071\",\"gateway\":null,\"messageId\":\"<30d4d118-df55-aa54-6c89-93fd3fa698a4@example.com>\",\"envelope\":{\"from\":\"user1@example.com\",\"to\":[\"user2@example.com\"]},\"subject\":\"Upgrade delayed\",\"created\":1797322999008}"
+     }
+    ],
+    [
+     {
+      "text": "delay"
+     },
+     {
+      "text": "2273585800992"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "delayed"
+     }
+    ],
+    [
+     {
+      "text": "opts"
+     },
+     {
+      "text": "{\"delay\":2273585800992,\"removeOnFail\":{\"age\":604800,\"count\":500},\"jobId\":\"3b3d512ac00e52dd071\",\"removeOnComplete\":{\"age\":86400,\"count\":100},\"backoff\":{\"type\":\"exponential\",\"delay\":5000,\"jitter\":0.2},\"attempts\":10}"
+     }
+    ],
+    [
+     {
+      "text": "priority"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "progress"
+     },
+     {
+      "text": "{\"status\":\"queued\"}"
+     }
+    ],
+    [
+     {
+      "text": "timestamp"
+     },
+     {
+      "text": "1797322999009"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:active",
+   "type": "list",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "1a278cc9c926c53aba3"
+    }
+   ]
+  },
+  {
+   "key": "bull:submit:delayed",
+   "type": "zset",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "3b3d512ac00e52dd071"
+     },
+     "16674442444804096"
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:events",
+   "type": "stream",
+   "ttl": -1,
+   "value": [
+    [
+     "1797322999009-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3b3d512ac00e52dd071"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "delayed"
+      }
+     ]
+    ],
+    [
+     "1797322999009-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "delayed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3b3d512ac00e52dd071"
+      },
+      {
+       "text": "delay"
+      },
+      {
+       "text": "4070908800001"
+      }
+     ]
+    ],
+    [
+     "1797322999010-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "3b3d512ac00e52dd071"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"queued\"}"
+      }
+     ]
+    ],
+    [
+     "1797322999086-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "queued"
+      }
+     ]
+    ],
+    [
+     "1797322999086-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      }
+     ]
+    ],
+    [
+     "1797322999087-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"queued\"}"
+      }
+     ]
+    ],
+    [
+     "1797322999087-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797322999091-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"processing\"}"
+      }
+     ]
+    ],
+    [
+     "1797322999218-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"smtp-starting\"}"
+      }
+     ]
+    ],
+    [
+     "1797322999235-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"error\",\"error\":{\"message\":\"connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}\",\"code\":\"ESOCKET\"},\"networkRouting\":null}"
+      }
+     ]
+    ],
+    [
+     "1797322999237-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "failed"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "failedReason"
+      },
+      {
+       "text": "connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "active"
+      }
+     ]
+    ],
+    [
+     "1797322999237-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "retries-exhausted"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc852d67f209db"
+      },
+      {
+       "text": "attemptsMade"
+      },
+      {
+       "text": "1"
+      }
+     ]
+    ],
+    [
+     "1797323005076-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "queued"
+      }
+     ]
+    ],
+    [
+     "1797323005076-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      }
+     ]
+    ],
+    [
+     "1797323005076-2",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"queued\"}"
+      }
+     ]
+    ],
+    [
+     "1797323005077-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "active"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      },
+      {
+       "text": "prev"
+      },
+      {
+       "text": "waiting"
+      }
+     ]
+    ],
+    [
+     "1797323005079-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"processing\"}"
+      }
+     ]
+    ],
+    [
+     "1797323005084-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cc9c926c53aba3"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"smtp-starting\"}"
+      }
+     ]
+    ],
+    [
+     "1797323005496-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "paused"
+      }
+     ]
+    ],
+    [
+     "1797323006482-0",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "added"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cca211ad81a0b4"
+      },
+      {
+       "text": "name"
+      },
+      {
+       "text": "queued"
+      }
+     ]
+    ],
+    [
+     "1797323006482-1",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "waiting"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cca211ad81a0b4"
+      }
+     ]
+    ],
+    [
+     "1797323006482-2",
+     [
+      {
+       "text": "event"
+      },
+      {
+       "text": "progress"
+      },
+      {
+       "text": "jobId"
+      },
+      {
+       "text": "1a278cca211ad81a0b4"
+      },
+      {
+       "text": "data"
+      },
+      {
+       "text": "{\"status\":\"queued\"}"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:failed",
+   "type": "zset",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "1a278cc852d67f209db"
+     },
+     "1797322999236"
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:id",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "4"
+   }
+  },
+  {
+   "key": "bull:submit:meta",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "opts.maxLenEvents"
+     },
+     {
+      "text": "10000"
+     }
+    ],
+    [
+     {
+      "text": "paused"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "version"
+     },
+     {
+      "text": "bullmq:6.7.14"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "bull:submit:wait",
+   "type": "list",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "1a278cca211ad81a0b4"
+    }
+   ]
+  },
+  {
+   "key": "ee:submit:upgrade-acct:1a278cc9c926c53aba3",
+   "type": "hash",
+   "ttl": 58143,
+   "value": [
+    [
+     {
+      "text": "index"
+     },
+     {
+      "text": "3"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "eeindex",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "4"
+   }
+  },
+  {
+   "key": "exp:upgrade-acct:exp_09027bfa04120991068c2fe1",
+   "type": "hash",
+   "ttl": 86391540,
+   "value": [
+    [
+     {
+      "text": "account"
+     },
+     {
+      "text": "upgrade-acct"
+     }
+    ],
+    [
+     {
+      "text": "bytesWritten"
+     },
+     {
+      "text": "1450"
+     }
+    ],
+    [
+     {
+      "text": "created"
+     },
+     {
+      "text": "1797322997952"
+     }
+    ],
+    [
+     {
+      "text": "endDate"
+     },
+     {
+      "text": "1893456000000"
+     }
+    ],
+    [
+     {
+      "text": "error"
+     },
+     {
+      "text": ""
+     }
+    ],
+    [
+     {
+      "text": "expiresAt"
+     },
+     {
+      "text": "1797409398479"
+     }
+    ],
+    [
+     {
+      "text": "exportId"
+     },
+     {
+      "text": "exp_09027bfa04120991068c2fe1"
+     }
+    ],
+    [
+     {
+      "text": "filePath"
+     },
+     {
+      "text": "{{EXPORT_DIR}}/exp_09027bfa04120991068c2fe1.ndjson.gz.enc"
+     }
+    ],
+    [
+     {
+      "text": "folders"
+     },
+     {
+      "text": "[\"INBOX\"]"
+     }
+    ],
+    [
+     {
+      "text": "foldersScanned"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "foldersTotal"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "includeAttachments"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "isEncrypted"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "maxBytes"
+     },
+     {
+      "text": "5242880"
+     }
+    ],
+    [
+     {
+      "text": "messagesExported"
+     },
+     {
+      "text": "2"
+     }
+    ],
+    [
+     {
+      "text": "messagesQueued"
+     },
+     {
+      "text": "2"
+     }
+    ],
+    [
+     {
+      "text": "messagesSkipped"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "phase"
+     },
+     {
+      "text": "complete"
+     }
+    ],
+    [
+     {
+      "text": "startDate"
+     },
+     {
+      "text": "1577836800000"
+     }
+    ],
+    [
+     {
+      "text": "status"
+     },
+     {
+      "text": "completed"
+     }
+    ],
+    [
+     {
+      "text": "textType"
+     },
+     {
+      "text": "*"
+     }
+    ],
+    [
+     {
+      "text": "truncated"
+     },
+     {
+      "text": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "expidx:upgrade-acct",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "exp_09027bfa04120991068c2fe1"
+    }
+   ]
+  },
+  {
+   "key": "gateway:upgrade-gw",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "gateway"
+     },
+     {
+      "text": "upgrade-gw"
+     }
+    ],
+    [
+     {
+      "text": "host"
+     },
+     {
+      "base64": "qTEyNy4wLjAuMQ=="
+     }
+    ],
+    [
+     {
+      "text": "lastError"
+     },
+     {
+      "base64": "hqdjcmVhdGVkzwAAAaJ4zIW6pnN0YXR1c6VlcnJvcqRjb2Rlp0VTT0NLRVSnY29tbWFuZKRDT05Orm5ldHdvcmtSb3V0aW5nwKtkZXNjcmlwdGlvbtkkY29ubmVjdCBFQ09OTlJFRlVTRUQgMTI3LjAuMC4xOjM0Mzcz"
+     }
+    ],
+    [
+     {
+      "text": "lastUse"
+     },
+     {
+      "base64": "1/82HvsAayD49w=="
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "base64": "r1VwZ3JhZGUgZ2F0ZXdheQ=="
+     }
+    ],
+    [
+     {
+      "text": "pass"
+     },
+     {
+      "text": ""
+     }
+    ],
+    [
+     {
+      "text": "port"
+     },
+     {
+      "text": "͆E"
+     }
+    ],
+    [
+     {
+      "text": "secure"
+     },
+     {
+      "base64": "wg=="
+     }
+    ],
+    [
+     {
+      "text": "user"
+     },
+     {
+      "base64": "wA=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "gateway:upgrade-tarpit",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "gateway"
+     },
+     {
+      "text": "upgrade-tarpit"
+     }
+    ],
+    [
+     {
+      "text": "host"
+     },
+     {
+      "base64": "qTEyNy4wLjAuMQ=="
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "base64": "rlVwZ3JhZGUgdGFycGl0"
+     }
+    ],
+    [
+     {
+      "text": "pass"
+     },
+     {
+      "text": ""
+     }
+    ],
+    [
+     {
+      "text": "port"
+     },
+     {
+      "base64": "zYKv"
+     }
+    ],
+    [
+     {
+      "text": "secure"
+     },
+     {
+      "base64": "wg=="
+     }
+    ],
+    [
+     {
+      "text": "user"
+     },
+     {
+      "base64": "wA=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "gateways",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "upgrade-gw"
+    },
+    {
+     "text": "upgrade-tarpit"
+    }
+   ]
+  },
+  {
+   "key": "ia:accounts",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "upgrade-acct"
+    },
+    {
+     "text": "upgrade-second"
+    }
+   ]
+  },
+  {
+   "key": "ia:created",
+   "type": "zset",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "upgrade-acct"
+     },
+     "1797322980854"
+    ],
+    [
+     {
+      "text": "upgrade-second"
+     },
+     "1797323006369"
+    ]
+   ]
+  },
+  {
+   "key": "iad:upgrade-acct",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "account"
+     },
+     {
+      "text": "upgrade-acct"
+     }
+    ],
+    [
+     {
+      "text": "connections"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "email"
+     },
+     {
+      "text": "user1@example.com"
+     }
+    ],
+    [
+     {
+      "text": "imap"
+     },
+     {
+      "text": "{\"host\":\"127.0.0.1\",\"port\":{{IMAP_PORT}},\"secure\":false,\"auth\":{\"user\":\"user1@example.com\",\"pass\":\"$wd02$aes-256-gcm$ce05bea23d8869f4d6f663dadcf070bb$b91d53104fdd891843c3fb63$262cb7509a1eec47b9535c9fd79a36ef$26e35cedff\"},\"resyncDelay\":900}"
+     }
+    ],
+    [
+     {
+      "text": "imapIndexer"
+     },
+     {
+      "text": "full"
+     }
+    ],
+    [
+     {
+      "text": "imapServerInfo"
+     },
+     {
+      "text": "{\"capabilities\":[\"IMAP4rev1\",\"IDLE\",\"NAMESPACE\",\"ID\",\"ENABLE\",\"UNSELECT\",\"UIDPLUS\",\"MOVE\",\"CONDSTORE\",\"QRESYNC\",\"SPECIAL-USE\",\"LITERAL+\",\"ESEARCH\",\"APPENDLIMIT\",\"STATUS=SIZE\",\"LIST-EXTENDED\",\"LIST-STATUS\"],\"authCapabilities\":[\"AUTH=PLAIN\",\"AUTH=XOAUTH2\",\"AUTH=OAUTHBEARER\"],\"lastUsedAuthCapability\":\"AUTH=PLAIN\"}"
+     }
+    ],
+    [
+     {
+      "text": "listRegistry"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "logs"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "Upgrade Account"
+     }
+    ],
+    [
+     {
+      "text": "notifyFrom"
+     },
+     {
+      "text": "2026-12-15T08:23:00.854Z"
+     }
+    ],
+    [
+     {
+      "text": "runIndex"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "smtp"
+     },
+     {
+      "text": "{\"host\":\"127.0.0.1\",\"port\":{{SMTP_PORT}},\"secure\":false,\"auth\":{\"user\":\"user1@example.com\",\"pass\":\"$wd02$aes-256-gcm$b1caa39c560ad99d7c23c37d48c762d2$7a13f9000fb6ceafdeace607$262cb7509a1eec47b9535c9fd79a36ef$4b386f6f1c\"}}"
+     }
+    ],
+    [
+     {
+      "text": "smtpStatus"
+     },
+     {
+      "text": "{\"created\":1797322999226,\"status\":\"error\",\"code\":\"ESOCKET\",\"command\":\"CONN\",\"networkRouting\":null,\"description\":\"connect ECONNREFUSED 127.0.0.1:{{GATEWAY_PORT}}\"}"
+     }
+    ],
+    [
+     {
+      "text": "state"
+     },
+     {
+      "text": "connected"
+     }
+    ],
+    [
+     {
+      "text": "state:count:connected"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "state:count:connecting"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "state:count:syncing"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "stats:count:events:accountInitialized"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "stats:count:events:authenticationSuccess"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "stats:count:events:mailboxNew"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "stats:count:events:messageDeliveryError"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "stats:count:events:messageNew"
+     },
+     {
+      "text": "2"
+     }
+    ],
+    [
+     {
+      "text": "sync"
+     },
+     {
+      "text": "2026-12-15T08:23:17.901Z"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iad:upgrade-second",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "account"
+     },
+     {
+      "text": "upgrade-second"
+     }
+    ],
+    [
+     {
+      "text": "email"
+     },
+     {
+      "text": "second@example.com"
+     }
+    ],
+    [
+     {
+      "text": "logs"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "Upgrade Second"
+     }
+    ],
+    [
+     {
+      "text": "notifyFrom"
+     },
+     {
+      "text": "2026-12-15T08:23:26.369Z"
+     }
+    ],
+    [
+     {
+      "text": "runIndex"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "state"
+     },
+     {
+      "text": "unset"
+     }
+    ],
+    [
+     {
+      "text": "state:count:connected"
+     },
+     {
+      "text": "0"
+     }
+    ],
+    [
+     {
+      "text": "state:count:unset"
+     },
+     {
+      "text": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iah:upgrade-acct",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001INBOX"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "ix:1"
+     },
+     {
+      "text": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001INBOX"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "ial:upgrade-acct",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "INBOX"
+     },
+     {
+      "base64": "iKRwYXRopUlOQk9YqWRlbGltaXRlcqEvpmxpc3RlZMOqc3Vic2NyaWJlZMOkbmFtZaVJTkJPWKpzcGVjaWFsVXNlplxJbmJveLBzcGVjaWFsVXNlU291cmNlpG5hbWWrbm9JbmZlcmlvcnPC"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iam:upgrade-acct:h:pp8vqhpyh90buw26yo4hutu54qvmb1o",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "highestModseq"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "initialUidNext"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "lastFullSync"
+     },
+     {
+      "text": "2026-12-15T08:23:01.579Z"
+     }
+    ],
+    [
+     {
+      "text": "messages"
+     },
+     {
+      "text": "2"
+     }
+    ],
+    [
+     {
+      "text": "path"
+     },
+     {
+      "text": "INBOX"
+     }
+    ],
+    [
+     {
+      "text": "uidNext"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "uidValidity"
+     },
+     {
+      "text": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iam:upgrade-acct:l:pp8vqhpyh90buw26yo4hutu54qvmb1o",
+   "type": "zset",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "base64": "AQAAAAACAAAAAAAAAJPAwMA="
+     },
+     "1"
+    ],
+    [
+     {
+      "base64": "AgAAAAADAAAAAAAAAJPAwMA="
+     },
+     "2"
+    ]
+   ]
+  },
+  {
+   "key": "iaq:upgrade-acct",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "1a278cc852d67f209db"
+     },
+     {
+      "base64": "jqdxdWV1ZUlkszFhMjc4Y2M4NTJkNjdmMjA5ZGKnZ2F0ZXdheap1cGdyYWRlLWd3pmhhc0JjY8KoZW52ZWxvcGWCpGZyb22xdXNlcjFAZXhhbXBsZS5jb22idG+RsXVzZXIyQGV4YW1wbGUuY29tqW1lc3NhZ2VJZNkyPDQzNjE0M2U1LTRjMjAtMTdlMS1iNzE0LTg5ZTFhOWE3YmYwN0BleGFtcGxlLmNvbT6pcmVmZXJlbmNlgKVkcmFmdMCmc2VuZEF0wqdjcmVhdGVkzwAAAaJ4zIUtq2ZlZWRiYWNrS2V5wKNkc27ApXByb3h5wKxsb2NhbEFkZHJlc3PAo3Jhd8UBZVgtRWUtU2lkOiBnNkZ1eEFULURHS1pvWFRQQUFBQm9uak1oU3FoYk1RTURybFNHMFZqS3ptLUZxNUINCkZyb206IFVwZ3JhZGUgQWNjb3VudCA8dXNlcjFAZXhhbXBsZS5jb20+DQpUbzogdXNlcjJAZXhhbXBsZS5jb20NClN1YmplY3Q6IFVwZ3JhZGUgZmFpbGVkDQpNZXNzYWdlLUlEOiA8NDM2MTQzZTUtNGMyMC0xN2UxLWI3MTQtODllMWE5YTdiZjA3QGV4YW1wbGUuY29tPg0KQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogN2JpdA0KRGF0ZTogVHVlLCAxNSBEZWMgMjAyNiAwODoyMzoxOSArMDAwMA0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD11dGYtOA0KDQpmYWlsZWQNCg=="
+     }
+    ],
+    [
+     {
+      "text": "1a278cc9c926c53aba3"
+     },
+     {
+      "base64": "jqdxdWV1ZUlkszFhMjc4Y2M5YzkyNmM1M2FiYTOnZ2F0ZXdhea51cGdyYWRlLXRhcnBpdKZoYXNCY2PCqGVudmVsb3BlgqRmcm9tsXVzZXIxQGV4YW1wbGUuY29tonRvkbF1c2VyMkBleGFtcGxlLmNvbaltZXNzYWdlSWTZMjwwYmIyYmE5NS1mNzE4LTEyYjctMzk3OS00ZmY3N2RmZmFkYmNAZXhhbXBsZS5jb20+qXJlZmVyZW5jZYClZHJhZnTApnNlbmRBdMKnY3JlYXRlZM8AAAGieMyckqtmZWVkYmFja0tlecCjZHNuwKVwcm94ecCsbG9jYWxBZGRyZXNzwKNyYXfFAWdYLUVlLVNpZDogZzZGdXhBUWFnT3JSb1hUUEFBQUJvbmpNbkpDaGJNUU1EcmxTRzBWakt6bS1GcTVCDQpGcm9tOiBVcGdyYWRlIEFjY291bnQgPHVzZXIxQGV4YW1wbGUuY29tPg0KVG86IHVzZXIyQGV4YW1wbGUuY29tDQpTdWJqZWN0OiBVcGdyYWRlIHN0YWxsZWQNCk1lc3NhZ2UtSUQ6IDwwYmIyYmE5NS1mNzE4LTEyYjctMzk3OS00ZmY3N2RmZmFkYmNAZXhhbXBsZS5jb20+DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQpEYXRlOiBUdWUsIDE1IERlYyAyMDI2IDA4OjIzOjI1ICswMDAwDQpNSU1FLVZlcnNpb246IDEuMA0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04DQoNCnN0YWxsZWQNCg=="
+     }
+    ],
+    [
+     {
+      "text": "1a278cca211ad81a0b4"
+     },
+     {
+      "base64": "jadxdWV1ZUlkszFhMjc4Y2NhMjExYWQ4MWEwYjSmaGFzQmNjwqhlbnZlbG9wZYKkZnJvbbF1c2VyMUBleGFtcGxlLmNvbaJ0b5GxdXNlcjJAZXhhbXBsZS5jb22pbWVzc2FnZUlk2TI8MDQ2MTM5N2UtZmNiNi1lNTQxLTdjOGYtNzBiYzdlNjhlZWJlQGV4YW1wbGUuY29tPqlyZWZlcmVuY2WApWRyYWZ0wKZzZW5kQXTCp2NyZWF0ZWTPAAABonjMohGrZmVlZGJhY2tLZXnAo2RzbsClcHJveHnArGxvY2FsQWRkcmVzc8CjcmF3xQFnWC1FZS1TaWQ6IGc2RnV4QVRoNGJNMG9YVFBBQUFCb25qTW9nNmhiTVFNRHJsU0cwVmpLem0tRnE1Qg0KRnJvbTogVXBncmFkZSBBY2NvdW50IDx1c2VyMUBleGFtcGxlLmNvbT4NClRvOiB1c2VyMkBleGFtcGxlLmNvbQ0KU3ViamVjdDogVXBncmFkZSB3YWl0aW5nDQpNZXNzYWdlLUlEOiA8MDQ2MTM5N2UtZmNiNi1lNTQxLTdjOGYtNzBiYzdlNjhlZWJlQGV4YW1wbGUuY29tPg0KQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogN2JpdA0KRGF0ZTogVHVlLCAxNSBEZWMgMjAyNiAwODoyMzoyNiArMDAwMA0KTUlNRS1WZXJzaW9uOiAxLjANCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD11dGYtOA0KDQp3YWl0aW5nDQo="
+     }
+    ],
+    [
+     {
+      "text": "3b3d512ac00e52dd071"
+     },
+     {
+      "base64": "jadxdWV1ZUlkszNiM2Q1MTJhYzAwZTUyZGQwNzGmaGFzQmNjwqhlbnZlbG9wZYKkZnJvbbF1c2VyMUBleGFtcGxlLmNvbaJ0b5GxdXNlcjJAZXhhbXBsZS5jb22pbWVzc2FnZUlk2TI8MzBkNGQxMTgtZGY1NS1hYTU0LTZjODktOTNmZDNmYTY5OGE0QGV4YW1wbGUuY29tPqlyZWZlcmVuY2WApWRyYWZ0wKZzZW5kQXTPAAADs9USrACnY3JlYXRlZM8AAAGieMyE4KtmZWVkYmFja0tlecCjZHNuwKVwcm94ecCsbG9jYWxBZGRyZXNzwKNyYXfFAWdYLUVlLVNpZDogZzZGdXhBU2JQZlFZb1hUUEFBQUJvbmpNaE5PaGJNUU1EcmxTRzBWakt6bS1GcTVCDQpGcm9tOiBVcGdyYWRlIEFjY291bnQgPHVzZXIxQGV4YW1wbGUuY29tPg0KVG86IHVzZXIyQGV4YW1wbGUuY29tDQpTdWJqZWN0OiBVcGdyYWRlIGRlbGF5ZWQNCkRhdGU6IFRodSwgMDEgSmFuIDIwOTkgMDA6MDA6MDAgKzAwMDANCk1lc3NhZ2UtSUQ6IDwzMGQ0ZDExOC1kZjU1LWFhNTQtNmM4OS05M2ZkM2ZhNjk4YTRAZXhhbXBsZS5jb20+DQpDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA3Yml0DQpNSU1FLVZlcnNpb246IDEuMA0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04DQoNCmRlbGF5ZWQNCg=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iaqf",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "[\"upgrade-acct\",\"1a278cc852d67f209db\"]"
+     },
+     {
+      "text": "{\"t\":1797322999236,\"s\":619}"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "iar:s:upgrade-acct",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "base64": "SFlMTAEAAAAAAAAAAAAAgE37gFg9iFnD"
+   }
+  },
+  {
+   "key": "iat",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "deae8675a7104bded02c831eae805575a64493c1ef97b7adc47963488e8e14fd"
+    }
+   ]
+  },
+  {
+   "key": "iat:upgrade-acct",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "ca91bfc5a7086bb29d9a4cb51280af74c6552da81730146ecd01951f1760b3b6"
+    }
+   ]
+  },
+  {
+   "key": "lists:unsub:entries:upgrade-list",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "blocked@example.com"
+     },
+     {
+      "text": "{\"recipient\":\"blocked@example.com\",\"account\":\"upgrade-acct\",\"source\":\"api\",\"reason\":\"unsubscribe\",\"remoteAddress\":\"127.0.0.1\",\"userAgent\":\"node\",\"created\":\"2026-12-15T08:23:18.923Z\"}"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "lists:unsub:lists",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "upgrade-list"
+     },
+     {
+      "text": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "migration:authFailureDisabled",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "2026-12-15T08:22:56.765Z"
+   }
+  },
+  {
+   "key": "migration:bounceStoreRemoved",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "2026-12-15T08:22:56.779Z"
+   }
+  },
+  {
+   "key": "migration:exportIndex",
+   "type": "string",
+   "ttl": -1,
+   "value": {
+    "text": "2026-12-15T08:22:56.779Z"
+   }
+  },
+  {
+   "key": "oapp:c",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "AAABonjMg98AAAAB:data"
+     },
+     {
+      "base64": "iaJpZLBBQUFCb25qTWc5OEFBQUFCqHByb3ZpZGVypWdtYWlspG5hbWWtVXBncmFkZSBHbWFpbKhjbGllbnRJZNknMTIzNC11cGdyYWRlLmFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29trGNsaWVudFNlY3JldNmJJHdkMDIkYWVzLTI1Ni1nY20kZDAyY2ZmMzEwZWYwZTRjZmNlZDNlY2VhNThlN2YyNGUkNWYwMTJkNDk1NDZkYTFlMjQ1NjA1ZTJmJDI2MmNiNzUwOWExZWVjNDdiOTUzNWM5ZmQ3OWEzNmVmJGNjNWE5ZTFiNGNlOWM4NjEwMjA4NTBmMGE2NjSqYmFzZVNjb3Blc6RpbWFwq3JlZGlyZWN0VXJsvGh0dHA6Ly9sb2NhbGhvc3Q6NDIyMjMvb2F1dGinZW5hYmxlZMKnY3JlYXRlZLgyMDI2LTEyLTE1VDA4OjIzOjE4Ljc1MVo="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "oapp:i",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "AAABonjMg98AAAAB"
+    }
+   ]
+  },
+  {
+   "key": "rl:60:14177303:login:ip:127.0.0.1",
+   "type": "string",
+   "ttl": 54153,
+   "value": {
+    "text": "1"
+   }
+  },
+  {
+   "key": "rl:60:14177303:passkey:register:127.0.0.1",
+   "type": "string",
+   "ttl": 56467,
+   "value": {
+    "text": "2"
+   }
+  },
+  {
+   "key": "rl:60:14177303:password:verify:admin",
+   "type": "string",
+   "ttl": 56470,
+   "value": {
+    "text": "3"
+   }
+  },
+  {
+   "key": "settings",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "authData"
+     },
+     {
+      "text": "{\"user\":\"admin\",\"password\":\"$pbkdf2-sha256$i=600000$rYN5bcAKsbvpP4XbWdWFJQ$c2z7dmrvgA0ym9S7HSK5WE33QjRR1C1wAxpsZk+ZXP4\",\"passwordVersion\":1797323002388}"
+     }
+    ],
+    [
+     {
+      "text": "cookiePassword"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$184d8690e8d328cc7ce243700b8a49cc$26f922c8a1443819d046af8d$9f2f03f26cb54ebbba11b900083c7ddb$e2e69d2e77b6bc5f6751e21c5aaa0cac843f52a0473babed4aaebc93ae02e9b918612a50e4ef19b64ffb68439200"
+     }
+    ],
+    [
+     {
+      "text": "enableApiProxy"
+     },
+     {
+      "text": "true"
+     }
+    ],
+    [
+     {
+      "text": "idcount"
+     },
+     {
+      "text": "3"
+     }
+    ],
+    [
+     {
+      "text": "imapProxyServerEnabled"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "imapProxyServerHost"
+     },
+     {
+      "text": "\"127.0.0.1\""
+     }
+    ],
+    [
+     {
+      "text": "imapProxyServerPassword"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$0d20540773cc75d268a6a79e05f9a312$a4b445dbb0fe21748e268576$9f2f03f26cb54ebbba11b900083c7ddb$c37327f0"
+     }
+    ],
+    [
+     {
+      "text": "imapProxyServerPort"
+     },
+     {
+      "text": "2993"
+     }
+    ],
+    [
+     {
+      "text": "imapProxyServerProxy"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "language"
+     },
+     {
+      "text": "\"en-us\""
+     }
+    ],
+    [
+     {
+      "text": "notifyText"
+     },
+     {
+      "text": "true"
+     }
+    ],
+    [
+     {
+      "text": "notifyTextSize"
+     },
+     {
+      "text": "2097152"
+     }
+    ],
+    [
+     {
+      "text": "preparedSettingsKeys"
+     },
+     {
+      "text": "[\"webhooksEnabled\",\"webhooks\",\"webhookEvents\",\"notifyText\",\"queueKeep\"]"
+     }
+    ],
+    [
+     {
+      "text": "queueKeep"
+     },
+     {
+      "text": "100"
+     }
+    ],
+    [
+     {
+      "text": "run"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "scriptEnv"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$63ac4f91451d11ef88a867e086cf99be$ba49e28f31ff1e3cd5938083$9f2f03f26cb54ebbba11b900083c7ddb$b55c9748"
+     }
+    ],
+    [
+     {
+      "text": "serviceId"
+     },
+     {
+      "text": "\"36edca3dda908c358a6e411283b413e7\""
+     }
+    ],
+    [
+     {
+      "text": "serviceSecret"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$a69b7a3dc0b739c344cd5f3eadd9a2b3$f682d950014df896e9214e10$9f2f03f26cb54ebbba11b900083c7ddb$1321dbfe09a896efd4b7db895df94eaa49b83a71669b5f3cbe642aba2a53816a407c"
+     }
+    ],
+    [
+     {
+      "text": "serviceUrl"
+     },
+     {
+      "text": "\"{{BASE_URL}}\""
+     }
+    ],
+    [
+     {
+      "text": "smtpServerAuthEnabled"
+     },
+     {
+      "text": "true"
+     }
+    ],
+    [
+     {
+      "text": "smtpServerEnabled"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "smtpServerHost"
+     },
+     {
+      "text": "\"127.0.0.1\""
+     }
+    ],
+    [
+     {
+      "text": "smtpServerPassword"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$e7421bab98f5ad2e2857fe15ea6b890c$a10333ed6cf1617b9e94f045$9f2f03f26cb54ebbba11b900083c7ddb$54fb5cd8"
+     }
+    ],
+    [
+     {
+      "text": "smtpServerPort"
+     },
+     {
+      "text": "2525"
+     }
+    ],
+    [
+     {
+      "text": "smtpServerProxy"
+     },
+     {
+      "text": "false"
+     }
+    ],
+    [
+     {
+      "text": "subok"
+     },
+     {
+      "text": "1797322976749"
+     }
+    ],
+    [
+     {
+      "text": "timezone"
+     },
+     {
+      "text": "\"UTC\""
+     }
+    ],
+    [
+     {
+      "text": "totpEnabled"
+     },
+     {
+      "text": "true"
+     }
+    ],
+    [
+     {
+      "text": "totpSeed"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$a99dc3dcc5214b6de2ea6d5cc95e240c$5ca4a3176b8996eea0f191ac$262cb7509a1eec47b9535c9fd79a36ef$707a81dc41dfd65c1eb97fae3d187d8afc262f2d67fa"
+     }
+    ],
+    [
+     {
+      "text": "trackOpens"
+     },
+     {
+      "text": "true"
+     }
+    ],
+    [
+     {
+      "text": "webhookEvents"
+     },
+     {
+      "text": "[\"*\"]"
+     }
+    ],
+    [
+     {
+      "text": "webhooks"
+     },
+     {
+      "text": "$wd02$aes-256-gcm$409284c36fd7d5417e21560b36e6d512$bc49100262760f671bdd2cc0$9f2f03f26cb54ebbba11b900083c7ddb$c2808763317d6fae633cab48a2ca50ff538fefb31b1569cb0f0967533872df33"
+     }
+    ],
+    [
+     {
+      "text": "webhooksEnabled"
+     },
+     {
+      "text": "true"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "stats:apiCall:success:20261215",
+   "type": "hash",
+   "ttl": 691199947,
+   "value": [
+    [
+     {
+      "text": "202612150823"
+     },
+     {
+      "text": "32"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "stats:events:messageNew:20261215",
+   "type": "hash",
+   "ttl": 691190933,
+   "value": [
+    [
+     {
+      "text": "202612150823"
+     },
+     {
+      "text": "2"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "stats:keys",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "apiCall:success"
+    },
+    {
+     "text": "events:messageNew"
+    },
+    {
+     "text": "submit:fail"
+    },
+    {
+     "text": "webhooks:success"
+    }
+   ]
+  },
+  {
+   "key": "stats:submit:fail:20261215",
+   "type": "hash",
+   "ttl": 691192271,
+   "value": [
+    [
+     {
+      "text": "202612150823"
+     },
+     {
+      "text": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "stats:webhooks:success:20261215",
+   "type": "hash",
+   "ttl": 691192291,
+   "value": [
+    [
+     {
+      "text": "202612150823"
+     },
+     {
+      "text": "9"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "tokens",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "ca91bfc5a7086bb29d9a4cb51280af74c6552da81730146ecd01951f1760b3b6"
+     },
+     {
+      "base64": "hqdjcmVhdGVkzwAAAaJ4zIO7p2FjY291bnSsdXBncmFkZS1hY2N0rXJlbW90ZUFkZHJlc3OpMTI3LjAuMC4xpnNjb3Blc5GjYXBpq2Rlc2NyaXB0aW9urnVwZ3JhZGUgcmVhZGVyq3Blcm1pc3Npb25zgqdhY3Rpb25zkaRyZWFkpmdyb3Vwc5OnYWNjb3VudKdtYWlsYm94p21lc3NhZ2U="
+     }
+    ],
+    [
+     {
+      "text": "deae8675a7104bded02c831eae805575a64493c1ef97b7adc47963488e8e14fd"
+     },
+     {
+      "base64": "g6djcmVhdGVkzwAAAaJ4zCs0pnNjb3Blc5GhKqtkZXNjcmlwdGlvbrFjb25mb3JtYW5jZSBzdWl0ZQ=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "tokens:access",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "ca91bfc5a7086bb29d9a4cb51280af74c6552da81730146ecd01951f1760b3b6"
+     },
+     {
+      "base64": "gA=="
+     }
+    ],
+    [
+     {
+      "text": "deae8675a7104bded02c831eae805575a64493c1ef97b7adc47963488e8e14fd"
+     },
+     {
+      "base64": "gqR0aW1lzwAAAaJ4zKOYomlwqTEyNy4wLjAuMQ=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "tpl::c",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "AAABonjMhAkAAAAC:content"
+     },
+     {
+      "base64": "gqdzdWJqZWN0tUhlbGxvIHt7cGFyYW1zLm5hbWV9faRodG1svDxwPkhlbGxvIHt7cGFyYW1zLm5hbWV9fTwvcD4="
+     }
+    ],
+    [
+     {
+      "text": "AAABonjMhAkAAAAC:meta"
+     },
+     {
+      "base64": "haJpZLBBQUFCb25qTWhBa0FBQUFDpG5hbWWwVXBncmFkZSB0ZW1wbGF0ZatkZXNjcmlwdGlvbrRrZXB0IGFjcm9zcyB1cGdyYWRlc6Zmb3JtYXSkaHRtbKdjcmVhdGVkuDIwMjYtMTItMTVUMDg6MjM6MTguNzkzWg=="
+     }
+    ]
+   ]
+  },
+  {
+   "key": "tpl::i",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "AAABonjMhAkAAAAC"
+    }
+   ]
+  },
+  {
+   "key": "webauthn:all",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "b5EBfHJCTdFIDl3uSzVRBcNgAGkCHk9aTuNGnyryVuA"
+    }
+   ]
+  },
+  {
+   "key": "webauthn:cred:b5EBfHJCTdFIDl3uSzVRBcNgAGkCHk9aTuNGnyryVuA",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "counter"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "createdAt"
+     },
+     {
+      "text": "2026-12-15T08:23:23.532Z"
+     }
+    ],
+    [
+     {
+      "text": "id"
+     },
+     {
+      "text": "b5EBfHJCTdFIDl3uSzVRBcNgAGkCHk9aTuNGnyryVuA"
+     }
+    ],
+    [
+     {
+      "text": "name"
+     },
+     {
+      "text": "Upgrade passkey"
+     }
+    ],
+    [
+     {
+      "text": "publicKey"
+     },
+     {
+      "text": "pQECAyYgASFYIDuRDHCEx30EaNzKdjnQKl1OusvucyrDRx6FAKuuoDaMIlggl5KHnpChh_6FQyjW523FE6eA2j99IdleaOlww1AxzYU"
+     }
+    ],
+    [
+     {
+      "text": "transports"
+     },
+     {
+      "text": "[\"internal\"]"
+     }
+    ],
+    [
+     {
+      "text": "user"
+     },
+     {
+      "text": "admin"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "webauthn:creds:admin",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "b5EBfHJCTdFIDl3uSzVRBcNgAGkCHk9aTuNGnyryVuA"
+    }
+   ]
+  },
+  {
+   "key": "wh:c",
+   "type": "hash",
+   "ttl": -1,
+   "value": [
+    [
+     {
+      "text": "AAABonjMhFQAAAAD:content"
+     },
+     {
+      "base64": "gaZmaWx0ZXKBpmV2ZW50c5GqbWVzc2FnZU5ldw=="
+     }
+    ],
+    [
+     {
+      "text": "AAABonjMhFQAAAAD:meta"
+     },
+     {
+      "base64": "iqJpZLBBQUFCb25qTWhGUUFBQUFEpG5hbWWtVXBncmFkZSByb3V0ZatkZXNjcmlwdGlvbqCnZW5hYmxlZMOpdGFyZ2V0VXJs2bkkd2QwMiRhZXMtMjU2LWdjbSQ4MjdjNDA4ODQ1YjgyMzBmNzdkNDc0ZDlmZjNhNDliMyQyMTc1ZjNjNGRiYmZmNWM5ODliZTViOGIkMjYyY2I3NTA5YTFlZWM0N2I5NTM1YzlmZDc5YTM2ZWYkZDZmMDdjNGU4NWVmYTVlZThiOWQwMzgwNjFiODNlMTg4YzI1NzQ3NjI0YmE0OGRhMjhhOTQ2NzU0ZmQyYWY4ZWRlMjRlY2JmMWFmZq1jdXN0b21IZWFkZXJz2XEkd2QwMiRhZXMtMjU2LWdjbSQ4OGU5MWU5MTdjNDU1YTNiMjNhMzI1NTY3YWIxNjI5YiRiYjJjZDEwNjc3MzAzOTY4YWM0NzJmMTUkMjYyY2I3NTA5YTFlZWM0N2I5NTM1YzlmZDc5YTM2ZWYkMzUxMql1cGRhdGVkQnnZQGRlYWU4Njc1YTcxMDRiZGVkMDJjODMxZWFlODA1NTc1YTY0NDkzYzFlZjk3YjdhZGM0Nzk2MzQ4OGU4ZTE0ZmSpY3JlYXRlZEJ52UBkZWFlODY3NWE3MTA0YmRlZDAyYzgzMWVhZTgwNTU3NWE2NDQ5M2MxZWY5N2I3YWRjNDc5NjM0ODhlOGUxNGZkrmNyZWF0ZWRCeVRva2Vu2UBkZWFlODY3NWE3MTA0YmRlZDAyYzgzMWVhZTgwNTU3NWE2NDQ5M2MxZWY5N2I3YWRjNDc5NjM0ODhlOGUxNGZkp2NyZWF0ZWS4MjAyNi0xMi0xNVQwODoyMzoxOC44Njha"
+     }
+    ],
+    [
+     {
+      "text": "AAABonjMhFQAAAAD:v"
+     },
+     {
+      "text": "1"
+     }
+    ],
+    [
+     {
+      "text": "v"
+     },
+     {
+      "text": "1"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "wh:i",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "AAABonjMhFQAAAAD"
+    }
+   ]
+  },
+  {
+   "key": "wh:t:deae8675a7104bded02c831eae805575a64493c1ef97b7adc47963488e8e14fd",
+   "type": "set",
+   "ttl": -1,
+   "value": [
+    {
+     "text": "AAABonjMhFQAAAAD"
+    }
+   ]
+  }
+ ],
+ "expect": {
+  "readBack": {
+   "account": {
+    "account": "upgrade-acct",
+    "name": "Upgrade Account",
+    "email": "user1@example.com",
+    "imap": {
+     "host": "127.0.0.1",
+     "port": "{{IMAP_PORT}}",
+     "user": "user1@example.com"
+    },
+    "smtp": {
+     "host": "127.0.0.1",
+     "port": "{{SMTP_PORT}}",
+     "user": "user1@example.com"
+    }
+   },
+   "settings": {
+    "serviceUrl": "{{BASE_URL}}",
+    "webhooks": "{{WEBHOOK_URL}}",
+    "webhooksEnabled": true,
+    "webhookEvents": [
+     "*"
+    ],
+    "notifyText": true,
+    "trackOpens": true
+   },
+   "tokens": [
+    {
+     "description": "upgrade reader",
+     "scopes": [
+      "api"
+     ],
+     "permissions": {
+      "actions": [
+       "read"
+      ],
+      "groups": [
+       "account",
+       "mailbox",
+       "message"
+      ]
+     }
+    }
+   ],
+   "oauth2": [
+    {
+     "name": "Upgrade Gmail",
+     "provider": "gmail",
+     "clientId": "1234-upgrade.apps.googleusercontent.com",
+     "baseScopes": "imap"
+    }
+   ],
+   "templates": [
+    {
+     "name": "Upgrade template",
+     "description": "kept across upgrades"
+    }
+   ],
+   "gateways": [
+    {
+     "gateway": "upgrade-gw",
+     "name": "Upgrade gateway"
+    },
+    {
+     "gateway": "upgrade-tarpit",
+     "name": "Upgrade tarpit"
+    }
+   ],
+   "routes": [
+    {
+     "name": "Upgrade route",
+     "targetUrl": "{{WEBHOOK_URL}}?route=1",
+     "enabled": true
+    }
+   ],
+   "blocklist": [
+    {
+     "recipient": "blocked@example.com",
+     "reason": "unsubscribe"
+    }
+   ]
+  },
+  "narrowToken": "990dca0edc5c5f66d84d42129af82ebae69c2e9bbb0235a29bff39a3a0e10830",
+  "knownMessageIds": [
+   "<upgrade-known-1@example.com>",
+   "<upgrade-known-2@example.com>"
+  ],
+  "delayedQueueId": "3b3d512ac00e52dd071",
+  "failedQueueId": "1a278cc852d67f209db",
+  "waitingQueueId": "1a278cca211ad81a0b4",
+  "sessionCookie": {
+   "name": "ee",
+   "value": "Fe26.2**c854aaff397c8d939e4011384a6af23c31b23b79b1a8e5afaf1be10230396cb8*HT-ZPL9jhCHUtSl5KG7xQg*W8Ucf9za7ciWC6Q2Vn4WEdPPnXF6u6YW29ZjKE687EdhwASSruhuBqF-bdAdvV1CuZh--Fae7m2HfhCed4uEEqQtDAaopwaoOK1k0O7fHpaINaYWrKA6frsg_D53m12ZUhueh8bMVbC1nUznn-ukiE5OWZz20ZRIsajqBGgTQH8b5LVIH80WOKQhcLsM0J4_WhsS16dPjFVPLcYmTixVGdwMjxaoOjTozuOCu17BN0EDh2wUbStsGg2zh7JD9Cdx**ef1dfc1f19750ecb56f9e05f8b8c2b755f624c711b16df9a3d769e33126ffec9*xiYdKx3BFtHYTblWvTJN4ZgEqEscgzHTuVleLYj201c"
+  },
+  "stalledQueueId": "1a278cc9c926c53aba3",
+  "completedNotifyJob": "1",
+  "exportId": "exp_09027bfa04120991068c2fe1",
+  "exportedMessageIds": [
+   "<upgrade-known-1@example.com>",
+   "<upgrade-known-2@example.com>"
+  ],
+  "totp": true,
+  "passkey": {
+   "credentialId": "b5EBfHJCTdFIDl3uSzVRBcNgAGkCHk9aTuNGnyryVuA=",
+   "isResidentCredential": true,
+   "rpId": "localhost",
+   "privateKey": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgRMzgG0I6djQLlKbAijK0jiskkbSYSbQruJuUIqaOJgShRANCAAQ7kQxwhMd9BGjcynY50CpdTrrL7nMqw0cehQCrrqA2jJeSh56QoYf+hUMo1udtxROngNo/fSHZXmjpcMNQMc2F",
+   "userHandle": "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=",
+   "signCount": 1,
+   "backupEligibility": false,
+   "backupState": false,
+   "userName": "admin"
+  }
+ },
+ "files": {
+  "exp_09027bfa04120991068c2fe1.ndjson.gz.enc": "RUUwMQMAAAAAAAEAOWCVpwo9dMS+RNV2ClvnaSKvrI+P/zI3NPhN45IBAAABJuc1LU7bAV4OycG+xY3ENgg2hoNf4CUCFEC8xfDutMtT2lHxmVmC8rt9Y8Y6HFT/2L+yUaj+hssH9FuSb+qQbsVAgvV+xpg6BYv5HKSTwo1wBfpNHoR+uxuE5nYclHn9GeMRNGX1NYEOZqOYkYkoFqTDqwYKrvUjslj5VUYZqxOm5bxIIIQfhffbLLmXtFoJeA8hHTOdBd8vEeg7BVV3t8UmX5BcO8EK5wCh1TidW08ueo0+BDOgUGx0B4oHt3hOVn3f+RvwznDbMFxF15NdPbkfaGYqT1403UpenQcIP6VhNmxTisje844QBJ/wte94XUENlT8WGdX/4KgW7kpBYNrQxS/VEQZFhjA6WG84mS+bWrIEwB0VlzuyN3abTc0/tIxlFLsqhNZHS7fNsYDxsXL+jdYt58/LUNNNGuYpus3j/7ZS/HY+8k+gn3nUTcqCpA8Q/uRdYU0ZsadKYl5P8t8hdIbl/ujTbgI0m6FoqyA4ncOljplGyPH8dSsvw4wMA3PF+n9ni4n7h7rdWxXsfx5qZ6XoGOYhvmMyTI8PSo8I2Q=="
+ }
+}
