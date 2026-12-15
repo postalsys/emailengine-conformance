@@ -44,6 +44,11 @@
         "help": "Current IMAP connection state",
         "labels": ["status"]
     },
+    "imap_learned_idle_accounts": {
+        "type": "gauge",
+        "help": "IMAP accounts that restart IDLE on an interval learned from their own dropped idle sessions",
+        "labels": []
+    },
     "imap_responses": {
         "type": "counter",
         "help": "IMAP responses",
