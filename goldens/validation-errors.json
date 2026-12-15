@@ -747,7 +747,10 @@
         "fields": ["__conformance_unknown__"]
     },
     "POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
-        "status": 404
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
     },
     "GET /v1/webhooks/failed": {
         "status": 400,
