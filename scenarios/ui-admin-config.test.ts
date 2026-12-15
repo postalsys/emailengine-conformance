@@ -198,9 +198,9 @@ test('webhook settings: the grouped event list, All events in its place, and the
     // a connection test by default, or a sample of a real event
     assert.equal(await testWith.locator('option:checked').textContent(), 'a connection test');
     const offered = await testWith.locator('option').allTextContents();
-    assert.ok(offered.includes('messageNew'), `sample events are offered: ${offered.join(', ')}`);
-    await testWith.selectOption({ label: 'messageNew' });
-    assert.equal(await testWith.locator('option:checked').textContent(), 'messageNew');
+    assert.ok(offered.includes('messageNew - New email'), `sample events are offered: ${offered.join(', ')}`);
+    await testWith.selectOption({ label: 'messageNew - New email' });
+    assert.equal(await testWith.locator('option:checked').textContent(), 'messageNew - New email');
     assert.deepEqual(browser.takeErrors(), []);
 });
 
