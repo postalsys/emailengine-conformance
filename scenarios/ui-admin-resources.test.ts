@@ -3,10 +3,11 @@
 // on its form, found on its listing (the top bar search and its clear), opened, edited with the form prefilled, and
 // deleted through its confirmation dialog, which names it and can be cancelled. Beside that: a gateway's well-known
 // service fills the host; the open row menu is not covered by the next row; the template editor's fullscreen and copy and
-// the detail page's tabs and test dialog; a webhook route's script mode and test payload dialog, its event filter as the
-// detail page describes it, and a route a narrowed token created over the API; an OAuth2 app's provider menu, base scope
-// and tenant switches and its verify dialog; the token listing's copy, usage notes, deletion and pagination. The API
-// tests need a license and skip without one.
+// the detail page's tabs and test dialog; a new webhook route offered the event filter only, a script route made over the
+// API with its test payload dialog, the event filter with its folder chips as the detail page describes it, and a route
+// a narrowed token created over the API; an OAuth2 app's provider menu, base scope and tenant switches and its verify
+// dialog; the token listing's copy, usage notes, deletion and pagination. The tests that need running workers need a
+// license and skip without one.
 
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -223,21 +224,29 @@ test(
     }
 );
 
-test('a webhook route in script mode: the test payload dialog, the detail tabs, edit and delete', { timeout: 60000 }, async () => {
+test('a new webhook route is only offered the event filter', { timeout: 60000 }, async () => {
     await page.goto('/admin/webhooks/new');
-    await textbox('Name').fill('Conformance Script Route');
-    await textbox('Target URL').fill('https://example.com/conformance-webhook');
-    await page.getByRole('radio', { name: 'Scripts (deprecated)' }).check();
-    await button('Set test payload').click();
-    const payload = page.getByRole('dialog').filter({ visible: true });
-    await dialogOpened(payload);
-    assert.ok((await payload.getByRole('combobox').first().locator('option').count()) > 1, 'sample payloads are offered');
-    await page.keyboard.press('Escape');
-    await payload.waitFor({ state: 'hidden' });
-    await button('Create webhook route').click();
-    await page.waitForURL(/\/admin\/webhooks\/webhook\//);
-    const detail = new URL(page.url()).pathname;
+    await page.getByRole('group', { name: 'Events' }).waitFor();
+    // scripts are deprecated: there is no choice of how the route picks events, and no script editor
+    assert.equal(await page.getByRole('radio', { name: 'Scripts (deprecated)' }).count(), 0);
+    assert.equal(await page.getByRole('radio', { name: 'Event filter' }).count(), 0);
+    assert.equal(await button('Set test payload').count(), 0);
+    assert.equal(await page.getByText('Scripts are deprecated and stop running after').count(), 0);
+    assert.deepEqual(browser.takeErrors(), []);
+});
 
+test('a webhook route in script mode: the test payload dialog, the detail tabs, edit and delete', { timeout: 60000 }, async () => {
+    // a script route is made over the API with an unrestricted token: the form no longer starts one
+    const created = await instance.api('POST', '/v1/webhookRoutes', {
+        name: 'Conformance Script Route',
+        targetUrl: 'https://example.com/conformance-webhook',
+        content: { fn: 'return true;', map: 'return payload;' }
+    });
+    assert.equal(created.status, 200, JSON.stringify(created.body));
+    const detail = `/admin/webhooks/webhook/${(created.body as Json).id}`;
+
+    await page.goto(detail);
+    await page.getByRole('heading', { name: 'Conformance Script Route' }).waitFor();
     const tabs = page.getByRole('tab');
     assert.ok((await tabs.count()) >= 2, 'the scripts are shown in tabs');
     await tabs.nth(1).click();
@@ -246,27 +255,50 @@ test('a webhook route in script mode: the test payload dialog, the detail tabs, 
     await search('/admin/webhooks', 'conformance-webhook');
     await bodyRows().filter({ hasText: 'Conformance Script Route' }).waitFor();
 
+    // a route that has scripts keeps them on its form, with the test payload dialog
     await page.goto(`${detail}/edit`);
+    assert.equal(await page.getByRole('radio', { name: 'Scripts (deprecated)' }).isChecked(), true);
+    assert.equal(await page.getByRole('radio', { name: 'Event filter' }).isChecked(), false);
     assert.equal(await textbox('Name').inputValue(), 'Conformance Script Route');
     assert.equal(await textbox('Target URL').inputValue(), 'https://example.com/conformance-webhook');
+    await button('Set test payload').click();
+    const payload = page.getByRole('dialog').filter({ visible: true });
+    await dialogOpened(payload);
+    assert.ok((await payload.getByRole('combobox').first().locator('option').count()) > 1, 'sample payloads are offered');
+    await page.keyboard.press('Escape');
+    await payload.waitFor({ state: 'hidden' });
     await textbox('Name').fill('Conformance Script Route Edited');
     await button('Save changes').click();
     await page.waitForURL(url => url.pathname === detail);
     await page.getByRole('heading', { name: 'Conformance Script Route Edited' }).waitFor();
+    // saved from the scripts tab, the scripts are kept
+    const stored = await instance.api('GET', `/v1/webhookRoutes/webhookRoute/${(created.body as Json).id}`);
+    assert.equal((stored.body as Json).content.fn, 'return true;');
+    assert.equal((stored.body as Json).content.map, 'return payload;');
     await deleteFromDetail('/admin/webhooks');
     assert.deepEqual(browser.takeErrors(), []);
 });
 
-test('a webhook route with the default event filter is described on its detail page and prefilled on edit', { timeout: 60000 }, async () => {
+test('a webhook route with the event filter is described on its detail page and prefilled on edit', { timeout: 60000 }, async () => {
     await page.goto('/admin/webhooks/new');
     await textbox('Name').fill('Conformance Filter Route');
     await textbox('Target URL').fill('https://example.com/conformance-filter');
-    assert.equal(await page.getByRole('radio', { name: 'Event filter' }).isChecked(), true);
     // no event chosen: refused on the form
     await button('Create webhook route').click();
     await page.waitForURL(url => url.pathname === '/admin/webhooks/new');
-    await page.getByRole('checkbox', { name: 'New email' }).check();
-    await textbox('Folders').fill('INBOX');
+    const events = page.getByRole('group', { name: 'Events' });
+    await events.getByRole('checkbox', { name: 'New email', exact: true }).check();
+    await events.getByRole('button', { name: /^Messages 1 of \d+$/ }).waitFor();
+    // folders are chips: a role taken from the suggestions, and a path left typed in the box, which saving takes
+    const folders = page.getByRole('combobox', { name: 'Folders', exact: true });
+    await folders.fill('sent');
+    const suggested = page.getByRole('listbox').filter({ visible: true }).getByRole('option');
+    await suggested.filter({ hasText: 'Use the folder path "sent"' }).waitFor();
+    // the role comes first and is what Enter takes; the typed text itself is offered last
+    assert.match((await suggested.first().textContent()) || '', /^\s*Sent/);
+    await folders.press('Enter');
+    await button('Remove Sent').waitFor();
+    await folders.fill('INBOX');
     await page.getByRole('radio', { name: 'Selected fields' }).check();
     await page
         .getByRole('textbox', { name: /fields/i })
@@ -279,11 +311,15 @@ test('a webhook route with the default event filter is described on its detail p
     await page.getByText('messageNew').first().waitFor();
     await page.getByText('event, account, data.subject').waitFor();
     await page.getByText('Admin interface').waitFor();
+    const stored = await instance.api('GET', `/v1/webhookRoutes/webhookRoute/${detail.split('/').pop()}`);
+    assert.deepEqual((stored.body as Json).filter.paths, ['\\Sent', 'INBOX']);
 
+    // the edit form has no mode choice either, and opens prefilled
     await page.goto(`${detail}/edit`);
-    assert.equal(await page.getByRole('radio', { name: 'Event filter' }).isChecked(), true);
-    assert.equal(await page.getByRole('checkbox', { name: 'New email' }).isChecked(), true);
-    assert.equal(await textbox('Folders').inputValue(), 'INBOX');
+    assert.equal(await page.getByRole('radio', { name: 'Scripts (deprecated)' }).count(), 0);
+    assert.equal(await page.getByRole('group', { name: 'Events' }).getByRole('checkbox', { name: 'New email', exact: true }).isChecked(), true);
+    await button('Remove Sent').waitFor();
+    await button('Remove INBOX').waitFor();
     assert.equal(await page.getByRole('radio', { name: 'Selected fields' }).isChecked(), true);
     await page.goto(detail);
     await deleteFromDetail('/admin/webhooks');

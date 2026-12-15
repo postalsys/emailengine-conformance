@@ -1,10 +1,11 @@
 // The admin configuration pages in a browser, ported from the configuration tests of EmailEngine's pages-admin e2e spec
 // and rewritten on roles and accessible names: every settings form saves and reports it, and a validation error keeps
 // what was typed and the menu entry; the network page's proxy switch waits for a URL and its address list can be
-// rescanned; the webhook settings gate the event list and the test button; the SMTP server and IMAP proxy pages render
-// their client examples for the values on the form and reveal and copy their password; the TLS switches stay usable
-// without a Service URL; the AI filter's test reports why an email is or is not sent and the filter is saved; the
-// general page explains the language override and cleans the queues; the security page reveals the service secret;
+// rescanned; the webhook settings group the events by category with a search, replace the list while All events is on
+// and gate the test button and its sample choice; the SMTP server and IMAP proxy pages render their client examples for
+// the values on the form and reveal and copy their password; the TLS switches stay usable without a Service URL; the AI
+// filter's test reports why an email is or is not sent, its accounts are chips, the filter is saved and a folder list
+// is offered only while one is stored; the general page explains the language override and cleans the queues; the security page reveals the service secret;
 // the branding editors follow the admin theme; the logging and license forms render. Only clearing the Service URL needs
 // a license.
 
@@ -16,7 +17,7 @@ import type { Page } from 'playwright';
 
 import { startInstance, type Instance } from '../src/instance.ts';
 import { ciLicenseToken } from '../src/license.ts';
-import { adminLogin, openAdminBrowser, type AdminBrowser } from '../src/fixtures/browser.ts';
+import { adminLogin, attributeBecomes, openAdminBrowser, type AdminBrowser } from '../src/fixtures/browser.ts';
 
 const ADMIN_PASSWORD = crypto.randomBytes(12).toString('hex');
 
@@ -122,21 +123,84 @@ test('network: the proxy switch waits for a URL, and the addresses can be rescan
     assert.deepEqual(browser.takeErrors(), []);
 });
 
-test('webhook settings: All events disables the list, and the test button waits for a URL', { timeout: 60000 }, async () => {
+test('webhook settings: the grouped event list, All events in its place, and the test controls wait for a URL', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/webhooks');
-    const newEmail = page.getByRole('checkbox', { name: 'New email', exact: true });
+    // the events are grouped by category; the first one is open on an empty form and the others open on request
+    const newEmail = checkbox('New email');
+    await newEmail.waitFor();
+    const group = (name: string) => page.getByRole('button', { name: new RegExp(`^${name} \\d+ of \\d+$`) });
+    const counted = async (name: string) =>
+        ((await group(name).textContent()) || '')
+            .match(/(\d+) of (\d+)/)!
+            .slice(1)
+            .map(Number);
+    assert.equal(await group('Messages').getAttribute('aria-expanded'), 'true');
+    assert.equal(await group('Folders').getAttribute('aria-expanded'), 'false');
+    assert.equal(await checkbox('New folder').isVisible(), false);
+    await group('Folders').click();
+    await attributeBecomes(group('Folders'), 'aria-expanded', 'true');
+    await checkbox('New folder').waitFor();
+
+    // one event counts in its category and in total, and leaves the category box undecided
+    await newEmail.check();
+    let [chosen, total] = await counted('Messages');
+    assert.equal(chosen, 1);
+    assert.ok(total > 1, 'the category holds more events');
+    await page.getByText('1 event selected', { exact: true }).waitFor();
+    assert.equal(await checkbox('All Messages events').isChecked(), false);
+    // the category box chooses all of its events, and clears them again
+    await checkbox('All Messages events').check();
+    [chosen, total] = await counted('Messages');
+    assert.equal(chosen, total);
+    assert.equal(await checkbox('Deleted message').isChecked(), true);
+    await page.getByText(`${total} events selected`, { exact: true }).waitFor();
+    await checkbox('All Messages events').uncheck();
+    assert.equal(await newEmail.isChecked(), false);
+    await page.getByText('No events selected', { exact: true }).waitFor();
+
+    // the search shows the matches of every category, by label or by API name, and nothing else
+    const find = page.getByRole('searchbox', { name: 'Find an event' });
+    await find.fill('new folder');
+    await newEmail.waitFor({ state: 'hidden' });
+    assert.equal(await group('Messages').isVisible(), false, 'a category without a match is left out');
+    await checkbox('New folder').waitFor();
+    assert.equal(await group('Folders').isVisible(), true);
+    await find.fill('messageNew');
+    await newEmail.waitFor();
+    assert.equal(await checkbox('Deleted message').isVisible(), false, 'only the match is listed');
+    assert.equal(await group('Folders').isVisible(), false);
+    await find.fill('no such event anywhere');
+    await page.getByText('No event matches that.').waitFor();
+    await find.fill('');
+    await newEmail.waitFor();
+
+    // All events takes the place of the list, and unchecking it brings the list back
     await checkbox('All events').check();
-    assert.equal(await newEmail.isDisabled(), true);
+    await newEmail.waitFor({ state: 'hidden' });
+    await page.getByText('Every event is sent, including event types added in later versions.').waitFor();
+    assert.equal(await find.isVisible(), false);
     await checkbox('All events').uncheck();
+    await newEmail.waitFor();
     assert.equal(await newEmail.isEnabled(), true);
+
+    // the test button and what it tests with wait for a URL
     const url = textbox('Webhook URL');
     const test = button('Send test webhook');
+    const testWith = page.getByRole('combobox', { name: 'Test with', exact: true });
     await url.fill('');
     await url.dispatchEvent('change');
     assert.equal(await test.isDisabled(), true);
+    assert.equal(await testWith.isDisabled(), true);
     await url.fill('https://example.com/conformance-hook');
     await url.dispatchEvent('change');
     assert.equal(await test.isEnabled(), true);
+    assert.equal(await testWith.isEnabled(), true);
+    // a connection test by default, or a sample of a real event
+    assert.equal(await testWith.locator('option:checked').textContent(), 'a connection test');
+    const offered = await testWith.locator('option').allTextContents();
+    assert.ok(offered.includes('messageNew'), `sample events are offered: ${offered.join(', ')}`);
+    await testWith.selectOption({ label: 'messageNew' });
+    assert.equal(await testWith.locator('option:checked').textContent(), 'messageNew');
     assert.deepEqual(browser.takeErrors(), []);
 });
 
@@ -199,8 +263,14 @@ test(
 
 test('AI: the filter test says why an email is or is not sent, and the filter is saved', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/ai');
-    await textbox('Folders').fill('\\Inbox');
+    const accounts = page.getByRole('combobox', { name: 'Accounts', exact: true });
+    const folders = page.getByRole('combobox', { name: 'Folders', exact: true });
     const condition = page.getByRole('group', { name: 'Condition 1' });
+    // only Inbox emails are ever sent, so a filter without a stored folder list offers none
+    await accounts.waitFor();
+    assert.equal(await folders.count(), 0);
+    assert.equal(await textbox('Folders').count(), 0);
+
     await condition.getByRole('combobox', { name: 'Field' }).fill('data.from.address');
     await condition.getByRole('combobox', { name: 'Test' }).selectOption('endsWith');
     await condition.getByRole('textbox', { name: 'Values (one per line, any of them matches)' }).fill('@nowhere.invalid');
@@ -211,16 +281,72 @@ test('AI: the filter test says why an email is or is not sent, and the filter is
     await button('Run test').click();
     await page.getByText('Sent. This email goes to the AI provider.').waitFor();
 
+    // accounts are chips: an id nobody suggested is offered as typed, and Enter takes it
+    await accounts.fill('conformance-ai-account');
+    await page.getByRole('listbox').filter({ visible: true }).getByRole('option', { name: 'Use the account id "conformance-ai-account"' }).waitFor();
+    await accounts.press('Enter');
+    await button('Remove conformance-ai-account').waitFor();
+    assert.equal(await accounts.inputValue(), '');
+    // text left in the box is taken on save, as a typed line would be
+    await accounts.fill('conformance-ai-typed');
+
     await save();
+    await saved().waitFor();
     await page.waitForLoadState('load');
-    assert.equal(await textbox('Folders').inputValue(), '\\Inbox');
+    await button('Remove conformance-ai-account').waitFor();
+    await button('Remove conformance-ai-typed').waitFor();
     assert.equal(await page.getByRole('group', { name: 'Condition 1' }).getByRole('combobox', { name: 'Field' }).inputValue(), 'data.from.address');
     assert.equal(await page.getByRole('group', { name: 'Condition 1' }).getByRole('combobox', { name: 'Test' }).inputValue(), 'exists');
-    await textbox('Folders').fill('');
+    assert.equal(await folders.count(), 0);
+
+    // a chip goes with its own button, or with Backspace in the empty box
+    await button('Remove conformance-ai-account').click();
+    await button('Remove conformance-ai-account').waitFor({ state: 'detached' });
+    await accounts.press('Backspace');
+    await button('Remove conformance-ai-typed').waitFor({ state: 'detached' });
     await page.getByRole('group', { name: 'Condition 1' }).getByRole('button', { name: 'Remove condition' }).click();
     await save();
+    await saved().waitFor();
     await page.waitForLoadState('load');
-    assert.equal(await textbox('Folders').inputValue(), '');
+    assert.equal(await button(/^Remove conformance-ai-/).count(), 0);
+    assert.equal(await page.getByRole('group', { name: 'Condition 1' }).getByRole('combobox', { name: 'Field' }).inputValue(), '');
+    assert.deepEqual(browser.takeErrors(), []);
+});
+
+test('AI: a stored folder list is shown as chips, and removing it removes the field', { timeout: 60000 }, async () => {
+    const stored = await instance.api('POST', '/v1/settings', { openAiPreProcessingFilter: { paths: ['\\Sent', 'Clients/Acme'] } });
+    assert.equal(stored.status, 200, JSON.stringify(stored.body));
+    await page.goto('/admin/config/ai');
+    const folders = page.getByRole('combobox', { name: 'Folders', exact: true });
+    await folders.waitFor();
+    // a folder by role is named, a path is shown as typed
+    await button('Remove Sent').waitFor();
+    await button('Remove Clients/Acme').waitFor();
+    // the roles are suggested, and what is chosen already is left out
+    await folders.fill('');
+    await folders.focus();
+    const suggested = page.getByRole('listbox').filter({ visible: true }).getByRole('option');
+    await suggested.filter({ hasText: 'Inbox' }).waitFor();
+    assert.equal(await suggested.filter({ hasText: 'Sent' }).count(), 0);
+    await suggested.filter({ hasText: 'Inbox' }).click();
+    await button('Remove Inbox').waitFor();
+    await save();
+    await saved().waitFor();
+    await page.waitForLoadState('load');
+    const kept = await instance.api('GET', '/v1/settings?openAiPreProcessingFilter=true');
+    assert.deepEqual((kept.body as { openAiPreProcessingFilter: { paths: string[] } }).openAiPreProcessingFilter.paths, ['\\Sent', 'Clients/Acme', '\\Inbox']);
+
+    for (const chip of ['Remove Sent', 'Remove Clients/Acme', 'Remove Inbox']) {
+        await button(chip).click();
+        await button(chip).waitFor({ state: 'detached' });
+    }
+    await save();
+    await saved().waitFor();
+    await page.waitForLoadState('load');
+    await page.getByRole('combobox', { name: 'Accounts', exact: true }).waitFor();
+    assert.equal(await folders.count(), 0, 'no folder list is offered once none is stored');
+    const cleared = await instance.api('GET', '/v1/settings?openAiPreProcessingFilter=true');
+    assert.equal((cleared.body as { openAiPreProcessingFilter: unknown }).openAiPreProcessingFilter, null);
     assert.deepEqual(browser.takeErrors(), []);
 });
 

@@ -1,8 +1,9 @@
 // The webhook route form's code-free filter in a browser, ported from EmailEngine's pages-webhook-routes e2e spec and
 // rewritten on roles and accessible names: condition rows added and removed, the "what to send" choice and a template
-// example, the filter test asking the server, the saved route read back over the REST API and summarized on its page,
-// a form error per section, a choice restored by the browser on Back or made before the page script started, and the
-// deprecation notices a script route carries. Runs without a license.
+// example, the filter test asking the server and offering the tested body to the target URL, the saved route read back
+// over the REST API and summarized on its page, the group that names the condition rows, a form error per section, a
+// choice restored by the browser on Back or made before the page script started, and the deprecation notices a script
+// route carries. Runs without a license.
 
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ after(async () => {
 });
 
 // every condition row is a group named "Condition n" by its position
-const conditions = (page: Page) => page.getByRole('group', { name: 'Conditions' });
+const conditionRows = (page: Page) => page.getByRole('group', { name: /^Condition \d+$/ });
 const row = (page: Page, n: number) => {
     const group = page.getByRole('group', { name: `Condition ${n + 1}`, exact: true });
     return {
@@ -38,11 +39,13 @@ const row = (page: Page, n: number) => {
     };
 };
 
+const SENT = 'The route sends this event. The receiver gets this body:';
+
 async function runFilterTest(page: Page, payload?: unknown): Promise<string> {
     if (payload !== undefined) {
         await page.getByRole('textbox', { name: 'Event payload' }).fill(JSON.stringify(payload));
     }
-    const verdict = page.getByText(/does not hold|Sent\. The receiver gets this body:/);
+    const verdict = page.getByText(/does not hold|The route sends this event\. The receiver gets this body:/);
     const before = (await verdict.count()) ? await verdict.textContent() : null;
     await page.getByRole('button', { name: 'Run test' }).click();
     // the answer replaces the previous one
@@ -78,12 +81,12 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     await row(page, 2).test.selectOption({ label: 'is not set' });
     assert.equal(await row(page, 2).values.isVisible(), false);
     await row(page, 2).remove.click();
-    assert.equal(await conditions(page).getByRole('combobox', { name: 'Field' }).count(), 2);
+    assert.equal(await conditionRows(page).count(), 2);
 
     await page.getByRole('radio', { name: 'Custom JSON body' }).check();
     const jsonBody = page.getByRole('textbox', { name: 'JSON body' });
     assert.ok(await jsonBody.isVisible());
-    await page.getByRole('link', { name: 'flat JSON' }).click();
+    await page.getByRole('button', { name: 'Flat JSON', exact: true }).click();
     assert.equal(JSON.parse(await jsonBody.inputValue()).subject, '{{data.subject}}');
 
     // the filter test: the example event fails the first condition, then passes once edited
@@ -94,11 +97,24 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     payload.data.subject = 'URGENT: disk';
     assert.match(await runFilterTest(page, payload), /condition 2 does not hold/);
     payload.data.subject = 'urgent: disk';
-    assert.equal((await runFilterTest(page, payload)).trim(), 'Sent. The receiver gets this body:');
-    const body = JSON.parse((await page.getByText('Sent. The receiver gets this body:').locator('xpath=following::pre[1]').textContent()) || '{}');
+    assert.equal((await runFilterTest(page, payload)).trim(), SENT);
+    const body = JSON.parse((await page.getByText(SENT).locator('xpath=following::pre[1]').textContent()) || '{}');
     assert.equal(body.event, 'messageNew');
     assert.equal(body.from, 'alerts@ops.example.com');
     assert.equal(body.subject, 'urgent: disk');
+
+    // the tested body can be posted to the target, which needs a target URL first
+    const send = page.getByRole('button', { name: 'Send this body to the target URL' });
+    const target = page.getByRole('textbox', { name: 'Target URL' });
+    await send.waitFor();
+    await target.fill('');
+    await send.click();
+    await page.getByRole('status').filter({ hasText: 'Enter the target URL first.' }).waitFor();
+    await target.fill('https://hooks.example.com/ui');
+    // and a verdict that sends nothing withdraws the offer made for the previous body
+    payload.data.subject = 'calm';
+    assert.match(await runFilterTest(page, payload), /condition 2 does not hold/);
+    await send.waitFor({ state: 'hidden' });
 
     await page.getByRole('button', { name: 'Create webhook route' }).click();
     await page.waitForURL(/\/admin\/webhooks\/webhook\/[^/]+$/);
@@ -121,9 +137,17 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
 
     // the edit form opens with the same rows and choice
     await page.goto(`/admin/webhooks/webhook/${id}/edit`);
-    assert.equal(await conditions(page).getByRole('combobox', { name: 'Field' }).count(), 2);
+    assert.equal(await conditionRows(page).count(), 2);
     assert.equal(await row(page, 1).field.inputValue(), 'data.subject');
     assert.equal(await page.getByRole('radio', { name: 'Custom JSON body' }).isChecked(), true);
+    assert.deepEqual(browser.takeErrors(), []);
+});
+
+test('the condition rows sit in a group named Conditions', async () => {
+    const page = await browser.page();
+    await page.goto('/admin/webhooks/new');
+    await row(page, 0).field.waitFor();
+    assert.equal(await page.getByRole('group', { name: 'Conditions', exact: true }).getByRole('combobox', { name: 'Field' }).count(), 1);
     assert.deepEqual(browser.takeErrors(), []);
 });
 
