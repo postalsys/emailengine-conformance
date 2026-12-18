@@ -128,6 +128,22 @@ test('the text, an attachment, the details plain and web-safe, and the raw sourc
     assert.equal(webSafe.text.html, `<div style="overflow: auto; contain: paint;"><div>${HTML}</div></div>`);
     assert.equal(webSafe.text.webSafe, true);
 
+    // Markdown is one rendering in place of the parts, made from the web-safe HTML
+    const markdown = (await api('GET', `/v1/account/${ACCOUNT}/message/${message2.id}?textType=markdown`)).body;
+    assert.equal(markdown.text.markdown, '**Hello world! \u{1F643}**');
+    assert.equal(markdown.text.html, undefined);
+    assert.equal(markdown.text.plain, undefined);
+    assert.equal(markdown.text.removed, undefined);
+    assert.deepEqual((await api('GET', `/v1/account/${ACCOUNT}/text/${message2.text.id}?textType=markdown`)).body, {
+        markdown: '**Hello world! \u{1F643}**',
+        hasMore: false
+    });
+
+    // newContentOnly says what it removed, here nothing, and is refused for the raw parts
+    const trimmed = (await api('GET', `/v1/account/${ACCOUNT}/message/${message2.id}?textType=markdown&newContentOnly=true`)).body;
+    assert.deepEqual(trimmed.text.removed, { quotes: false, signature: false });
+    assert.equal((await api('GET', `/v1/account/${ACCOUNT}/message/${message2.id}?textType=*&newContentOnly=true`)).status, 400);
+
     const source = await fetch(`${instance.baseUrl}/v1/account/${ACCOUNT}/message/${message2.id}/source`, {
         headers: { Authorization: `Bearer ${instance.token}` }
     });
