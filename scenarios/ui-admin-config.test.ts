@@ -85,7 +85,7 @@ test('every settings form saves and says so, and a value saved is the value show
 
 test('a validation error keeps what was typed and the menu entry it belongs to', { timeout: 60000 }, async () => {
     await page.goto('/admin/config/webhooks');
-    const size = textbox('Content size limit');
+    const size = textbox('Text size limit');
     const original = await size.inputValue();
     await size.fill('not-a-size');
     await save();
@@ -271,6 +271,10 @@ test('AI: the filter test says why an email is or is not sent, and the filter is
     assert.equal(await folders.count(), 0);
     assert.equal(await textbox('Folders').count(), 0);
 
+    // a filter starts with no condition rows, which the page says lets every email through
+    await page.getByText('No conditions: every email that passes the filters above is sent.').waitFor();
+    assert.equal(await condition.count(), 0);
+    await button('Add condition').click();
     await condition.getByRole('combobox', { name: 'Field' }).fill('data.from.address');
     await condition.getByRole('combobox', { name: 'Test' }).selectOption('endsWith');
     await condition.getByRole('textbox', { name: 'Values (one per line, any of them matches)' }).fill('@nowhere.invalid');
@@ -309,7 +313,8 @@ test('AI: the filter test says why an email is or is not sent, and the filter is
     await saved().waitFor();
     await page.waitForLoadState('load');
     assert.equal(await button(/^Remove conformance-ai-/).count(), 0);
-    assert.equal(await page.getByRole('group', { name: 'Condition 1' }).getByRole('combobox', { name: 'Field' }).inputValue(), '');
+    // the last condition row can be removed, and a filter saved without one shows none
+    assert.equal(await page.getByRole('group', { name: 'Condition 1' }).count(), 0);
     assert.deepEqual(browser.takeErrors(), []);
 });
 

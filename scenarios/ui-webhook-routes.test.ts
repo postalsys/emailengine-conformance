@@ -67,6 +67,9 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
     await page.getByRole('textbox', { name: 'Target URL' }).fill('https://hooks.example.com/ui');
     await page.getByRole('group', { name: 'Events' }).getByRole('checkbox', { name: 'New email' }).check();
 
+    // a new route starts with no condition rows
+    await page.getByText('No conditions: every event that passes the filters above is sent.').waitFor();
+    await page.getByRole('button', { name: 'Add condition' }).click();
     await row(page, 0).field.fill('data.from.address');
     await row(page, 0).test.selectOption({ label: 'ends with' });
     await row(page, 0).values.fill('@ops.example.com');
@@ -146,6 +149,7 @@ test('conditions and a template are built, tested and saved', { timeout: 60000 }
 test('the condition rows sit in a group named Conditions', async () => {
     const page = await browser.page();
     await page.goto('/admin/webhooks/new');
+    await page.getByRole('button', { name: 'Add condition' }).click();
     await row(page, 0).field.waitFor();
     assert.equal(await page.getByRole('group', { name: 'Conditions', exact: true }).getByRole('combobox', { name: 'Field' }).count(), 1);
     assert.deepEqual(browser.takeErrors(), []);
@@ -188,6 +192,7 @@ test('a broken condition and a broken template are both reported, and the values
     await page.goto('/admin/webhooks/new');
     await page.getByRole('textbox', { name: 'Name' }).fill('UI broken');
     await page.getByRole('group', { name: 'Events' }).getByRole('checkbox', { name: 'New email' }).check();
+    await page.getByRole('button', { name: 'Add condition' }).click();
     await row(page, 0).field.fill('data subject');
     await row(page, 0).values.fill('x');
     await page.getByRole('radio', { name: 'Custom JSON body' }).check();
