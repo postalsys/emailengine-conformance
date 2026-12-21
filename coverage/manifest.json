@@ -948,8 +948,8 @@
             "scenarios": ["security-headers: every profile sends the security headers the golden records"]
         },
         "route:* /{any*}": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["locales: a public page answers in the language the visitor asks for"]
         },
         "route:DELETE /admin/accounts/{account}/export/{exportId}": {
             "status": "planned",
@@ -1769,7 +1769,10 @@
         },
         "route:GET /v1/settings": {
             "status": "covered",
-            "scenarios": ["token-scope: the api scope reaches the API, an smtp-only token does not"]
+            "scenarios": [
+                "token-scope: the api scope reaches the API, an smtp-only token does not",
+                "locales: every listed locale is accepted as the default locale and read back"
+            ]
         },
         "route:GET /v1/settings/queue/{queue}": {
             "status": "planned",
@@ -2453,7 +2456,10 @@
         },
         "route:POST /v1/settings": {
             "status": "covered",
-            "scenarios": ["narrowed-tokens: masked credentials round-trip without being destroyed"]
+            "scenarios": [
+                "narrowed-tokens: masked credentials round-trip without being destroyed",
+                "locales: every listed locale is accepted as the default locale and read back"
+            ]
         },
         "route:POST /v1/templates/template": {
             "status": "covered",
