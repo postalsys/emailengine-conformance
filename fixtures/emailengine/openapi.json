@@ -9760,13 +9760,6 @@
             "example": "2026-10-21T08:02:11.120Z",
             "nullable": true
           },
-          "failed": {
-            "type": "string",
-            "format": "date-time",
-            "description": "When the last attempt failed",
-            "example": "2026-10-21T09:40:43.301Z",
-            "nullable": true
-          },
           "attemptsMade": {
             "type": "integer",
             "description": "Delivery attempts made",
@@ -9776,6 +9769,13 @@
             "type": "integer",
             "description": "Delivery attempts allowed",
             "example": 10
+          },
+          "failed": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the last attempt failed",
+            "example": "2026-10-21T09:40:43.301Z",
+            "nullable": true
           },
           "error": {
             "$ref": "#/components/schemas/FailedWebhookDeliveryError"
@@ -9843,6 +9843,151 @@
             "type": "string",
             "description": "Delivery ID",
             "example": "1543"
+          }
+        }
+      },
+      "QueuedWebhookDeliveryState": {
+        "type": "string",
+        "description": "Queue state",
+        "example": "delayed",
+        "enum": [
+          "waiting",
+          "delayed",
+          "active"
+        ]
+      },
+      "QueuedWebhookDeliveryError": {
+        "type": "object",
+        "description": "Why the last attempt failed. Null when nothing has been attempted yet",
+        "nullable": true,
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Why the last attempt failed",
+            "example": "Request failed with status 503"
+          },
+          "code": {
+            "type": "string",
+            "description": "Error code, when the failure carried one",
+            "example": "ECONNREFUSED",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "description": "HTTP status the receiver answered with, when it answered",
+            "example": 503,
+            "nullable": true
+          },
+          "permanent": {
+            "type": "boolean",
+            "description": "True when retrying could not help, so the delivery was given up on early",
+            "example": false
+          }
+        }
+      },
+      "QueuedWebhookDelivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Delivery ID",
+            "example": "1543"
+          },
+          "event": {
+            "type": "string",
+            "description": "Webhook event type",
+            "example": "messageNew"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "Event identifier, as sent in the webhook payload",
+            "example": "c4a2bd7e-3a50-4b5d-a0d1-29fa2c9e2b6c",
+            "nullable": true
+          },
+          "account": {
+            "type": "string",
+            "description": "Account the event is about",
+            "example": "user123",
+            "nullable": true
+          },
+          "path": {
+            "type": "string",
+            "description": "Folder the event is about",
+            "example": "INBOX",
+            "nullable": true
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Message-ID of the message the event is about",
+            "example": "<test123@example.com>",
+            "nullable": true
+          },
+          "route": {
+            "$ref": "#/components/schemas/FailedWebhookDeliveryRoute"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event was queued",
+            "example": "2026-10-21T08:02:11.120Z",
+            "nullable": true
+          },
+          "attemptsMade": {
+            "type": "integer",
+            "description": "Delivery attempts made",
+            "example": 10
+          },
+          "attempts": {
+            "type": "integer",
+            "description": "Delivery attempts allowed",
+            "example": 10
+          },
+          "state": {
+            "$ref": "#/components/schemas/QueuedWebhookDeliveryState"
+          },
+          "nextAttempt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When a delayed delivery is due. Null in the other states",
+            "example": "2026-10-21T09:50:43.301Z",
+            "nullable": true
+          },
+          "error": {
+            "$ref": "#/components/schemas/QueuedWebhookDeliveryError"
+          }
+        }
+      },
+      "QueuedWebhookDeliveryList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/QueuedWebhookDelivery"
+        }
+      },
+      "QueuedWebhookDeliveriesResponse": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "How many matching entries",
+            "example": 12
+          },
+          "page": {
+            "type": "integer",
+            "description": "Current page (0-based index)",
+            "example": 0
+          },
+          "pages": {
+            "type": "integer",
+            "description": "Total page count",
+            "example": 1
+          },
+          "scanLimited": {
+            "type": "boolean",
+            "description": "True when a filter was applied and the scan stopped before the end of the queued deliveries",
+            "example": false
+          },
+          "deliveries": {
+            "$ref": "#/components/schemas/QueuedWebhookDeliveryList"
           }
         }
       },
@@ -10259,7 +10404,7 @@
         "properties": {
           "required": {
             "type": "boolean",
-            "description": "Whether the provider requires an app password",
+            "description": "True if the provider does not accept the regular account password for IMAP and SMTP. False if only some of its accounts need an app password, for example the ones with two-step verification turned on",
             "example": true
           },
           "provider": {
@@ -10267,10 +10412,20 @@
             "description": "Provider name",
             "example": "Gmail"
           },
+          "credential": {
+            "type": "string",
+            "description": "The provider's own name for the password to use, in the provider's language. Set only if it is not called an app password",
+            "example": "Secure mail key"
+          },
+          "warning": {
+            "type": "string",
+            "description": "Set if a password the user could create would not work either, explains why",
+            "example": "To connect Proton Mail with IMAP, you need Proton Mail Bridge and a paid plan."
+          },
           "instructions": {
             "type": "string",
-            "description": "Instructions for setting up an app password",
-            "example": "Use an app password instead of the regular account password"
+            "description": "URL of the provider's instructions for setting up the password",
+            "example": "https://support.google.com/accounts/answer/185833"
           }
         }
       },
@@ -11143,6 +11298,385 @@
           },
           "gateways": {
             "$ref": "#/components/schemas/GatewayEntries"
+          }
+        }
+      },
+      "InstanceHealthStatus": {
+        "type": "string",
+        "description": "The worst severity among the issues, `ok` without any",
+        "example": "warning",
+        "enum": [
+          "ok",
+          "warning",
+          "error"
+        ]
+      },
+      "InstanceHealthSeverity": {
+        "type": "string",
+        "description": "How serious it is",
+        "example": "error",
+        "enum": [
+          "warning",
+          "error"
+        ]
+      },
+      "InstanceHealthIssue": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "description": "The part of this response the issue is about",
+            "example": "webhooks"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/InstanceHealthSeverity"
+          },
+          "message": {
+            "type": "string",
+            "description": "What is wrong",
+            "example": "Deliveries to the global webhook target are failing"
+          }
+        }
+      },
+      "InstanceHealthIssues": {
+        "type": "array",
+        "description": "What needs attention",
+        "items": {
+          "$ref": "#/components/schemas/InstanceHealthIssue"
+        }
+      },
+      "InstanceHealthLicense": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "Is there an active license",
+            "example": true
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Is EmailEngine paused by its license",
+            "example": false
+          },
+          "overdue": {
+            "type": "boolean",
+            "description": "Is the subscription payment overdue, so EmailEngine pauses unless it is paid",
+            "example": false
+          }
+        }
+      },
+      "InstanceHealthWorkerStatus": {
+        "type": "string",
+        "description": "State of the worst worker of the kind",
+        "example": "healthy",
+        "enum": [
+          "healthy",
+          "unknown",
+          "recentlyRestarted",
+          "unhealthy",
+          "critical",
+          "unresponsive"
+        ]
+      },
+      "InstanceHealthWorker": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Worker kind",
+            "example": "imap"
+          },
+          "running": {
+            "type": "integer",
+            "description": "Workers running",
+            "example": 4
+          },
+          "expected": {
+            "type": "integer",
+            "description": "Workers configured. Null for a kind without a configured count",
+            "example": 4,
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/InstanceHealthWorkerStatus"
+          }
+        }
+      },
+      "InstanceHealthWorkers": {
+        "type": "array",
+        "description": "Worker threads by kind",
+        "items": {
+          "$ref": "#/components/schemas/InstanceHealthWorker"
+        }
+      },
+      "InstanceHealthQueue": {
+        "type": "object",
+        "properties": {
+          "queue": {
+            "type": "string",
+            "description": "`notify` holds webhooks, `submit` holds emails to send",
+            "example": "notify"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Is the queue paused",
+            "example": false
+          },
+          "waiting": {
+            "type": "integer",
+            "description": "Jobs waiting for a worker",
+            "example": 3
+          },
+          "delayed": {
+            "type": "integer",
+            "description": "Jobs waiting for their time",
+            "example": 1
+          },
+          "active": {
+            "type": "integer",
+            "description": "Jobs being processed",
+            "example": 1
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Jobs given up on that are still kept",
+            "example": 0
+          }
+        }
+      },
+      "InstanceHealthQueues": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/InstanceHealthQueue"
+        }
+      },
+      "InstanceHealthWebhookError": {
+        "type": "object",
+        "description": "The last failed delivery to the global target. Null once a delivery succeeds",
+        "nullable": true,
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Event that was not delivered",
+            "example": "messageNew",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "description": "Error code, when the failure carried one",
+            "example": "ECONNREFUSED",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "description": "HTTP status of the answer, when there was one",
+            "example": 503,
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it failed",
+            "example": "2026-10-21T09:40:43.301Z",
+            "nullable": true
+          }
+        }
+      },
+      "InstanceHealthWebhooks": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Are webhooks enabled",
+            "example": true
+          },
+          "targetSet": {
+            "type": "boolean",
+            "description": "Is a global webhook target set",
+            "example": true
+          },
+          "lastError": {
+            "$ref": "#/components/schemas/InstanceHealthWebhookError"
+          }
+        }
+      },
+      "InstanceHealthAiError": {
+        "type": "object",
+        "description": "The last failed request to the AI provider. Null once a request succeeds",
+        "nullable": true,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Error code, when the failure carried one",
+            "example": "ECONNREFUSED",
+            "nullable": true
+          },
+          "statusCode": {
+            "type": "integer",
+            "description": "HTTP status of the answer, when there was one",
+            "example": 503,
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it failed",
+            "example": "2026-10-21T09:40:43.301Z",
+            "nullable": true
+          }
+        }
+      },
+      "InstanceHealthAi": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Is AI processing of new emails enabled",
+            "example": false
+          },
+          "keySet": {
+            "type": "boolean",
+            "description": "Is an API key set",
+            "example": false
+          },
+          "lastError": {
+            "$ref": "#/components/schemas/InstanceHealthAiError"
+          }
+        }
+      },
+      "InstanceHealthServerName": {
+        "type": "string",
+        "description": "Built-in server",
+        "example": "smtp",
+        "enum": [
+          "smtp",
+          "imapProxy"
+        ]
+      },
+      "InstanceHealthServer": {
+        "type": "object",
+        "properties": {
+          "server": {
+            "$ref": "#/components/schemas/InstanceHealthServerName"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Is the server enabled",
+            "example": true
+          },
+          "state": {
+            "type": "string",
+            "description": "Listener state",
+            "example": "listening"
+          }
+        }
+      },
+      "InstanceHealthServers": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/InstanceHealthServer"
+        }
+      },
+      "InstanceHealthCertificate": {
+        "type": "object",
+        "properties": {
+          "serviceHostname": {
+            "type": "boolean",
+            "description": "Is it for the hostname of the service URL",
+            "example": true
+          },
+          "source": {
+            "type": "string",
+            "description": "Kind of certificate. Null when there is none",
+            "example": "acme",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "State of the certificate",
+            "example": "Valid"
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity of the state",
+            "example": "success"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it expires",
+            "example": "2027-01-21T09:40:43.000Z",
+            "nullable": true
+          }
+        }
+      },
+      "InstanceHealthCertificates": {
+        "type": "array",
+        "description": "One entry per configured hostname. The hostnames themselves are not included",
+        "items": {
+          "$ref": "#/components/schemas/InstanceHealthCertificate"
+        }
+      },
+      "InstanceHealthTls": {
+        "type": "object",
+        "properties": {
+          "provisioning": {
+            "type": "string",
+            "description": "Where certificates come from",
+            "example": "acme"
+          },
+          "certificates": {
+            "$ref": "#/components/schemas/InstanceHealthCertificates"
+          }
+        }
+      },
+      "InstanceHealthOAuth2Apps": {
+        "type": "object",
+        "properties": {
+          "failing": {
+            "type": "integer",
+            "description": "OAuth2 applications whose token requests are refused",
+            "example": 0
+          },
+          "secretsExpiring": {
+            "type": "integer",
+            "description": "Microsoft OAuth2 applications whose client secret has expired or expires soon",
+            "example": 0
+          }
+        }
+      },
+      "InstanceHealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/InstanceHealthStatus"
+          },
+          "issues": {
+            "$ref": "#/components/schemas/InstanceHealthIssues"
+          },
+          "license": {
+            "$ref": "#/components/schemas/InstanceHealthLicense"
+          },
+          "workers": {
+            "$ref": "#/components/schemas/InstanceHealthWorkers"
+          },
+          "queues": {
+            "$ref": "#/components/schemas/InstanceHealthQueues"
+          },
+          "webhooks": {
+            "$ref": "#/components/schemas/InstanceHealthWebhooks"
+          },
+          "aiProcessing": {
+            "$ref": "#/components/schemas/InstanceHealthAi"
+          },
+          "servers": {
+            "$ref": "#/components/schemas/InstanceHealthServers"
+          },
+          "tls": {
+            "$ref": "#/components/schemas/InstanceHealthTls"
+          },
+          "oauth2Apps": {
+            "$ref": "#/components/schemas/InstanceHealthOAuth2Apps"
           }
         }
       },
@@ -15017,6 +15551,54 @@
           }
         }
       },
+      "CheckAiFilterMessage": {
+        "type": "object",
+        "description": "The email, as `data` of a messageNew webhook carries it, with its `account` and folder `path` added",
+        "example": {
+          "account": "example",
+          "path": "INBOX",
+          "subject": "Hello",
+          "from": {
+            "address": "sender@example.com"
+          }
+        }
+      },
+      "CheckAiFilterRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/CheckAiFilterMessage"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "CheckAiFilterResponse": {
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "boolean",
+            "description": "Does the filter select the email. Always true without a filter",
+            "example": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the email is not selected. Only present if matches=false",
+            "example": "the message is not in a listed folder"
+          },
+          "hasFilter": {
+            "type": "boolean",
+            "description": "Is a filter stored. Without one every new email is selected",
+            "example": true
+          },
+          "processingEnabled": {
+            "type": "boolean",
+            "description": "Is AI processing on, with an API key set. No email is processed while it is not",
+            "example": true
+          }
+        }
+      },
       "QueueIdResponse": {
         "type": "string",
         "description": "Queue ID",
@@ -15930,18 +16512,19 @@
             "export": "Bulk export an account. One call archives every folder, so this is separate from message access",
             "template": "Manage stored email templates",
             "blocklist": "Manage suppression lists",
-            "webhook": "Read webhook route definitions",
+            "webhook": "Read webhook route definitions, and send a test event to a webhook target already configured",
             "gateway": "Manage SMTP gateways, which hold outbound SMTP credentials",
             "events": "Subscribe to the instance-wide change stream, which covers every account",
             "diagnostics": "Read statistics and service status",
             "logs": "Read the per-account connection log. Entries include the protocol or API trace, so they include folder names and message subjects",
-            "settings": "Read and change instance settings and pause or resume the queues. A write reaches the global webhook target. The keys that would widen a token beyond settings (operator scripts, the link signing secret, the authentication server, proxy trust and local addresses, proxies, the built-in listeners, TLS certificates and provisioning, the service URL, mail certificate checking, the AI key and endpoint, the webhook target and its custom headers, the webhook route target hosts, hosted page markup, the MCP and audit switches, admin session binding, and error reporting) are refused to a restricted token, on reads and writes alike",
+            "settings": "Read and change instance settings and pause or resume the queues. A write decides which webhook events are sent and what they carry. The keys that would widen a token beyond settings (operator scripts, the link signing secret, the authentication server, proxy trust and local addresses, proxies, the built-in listeners, TLS certificates and provisioning, the service URL, mail certificate checking, the AI key and endpoint, the webhook target and its custom headers, the webhook route target hosts, hosted page markup, the MCP and audit switches, admin session binding, and error reporting) are refused to a restricted token, on reads and writes alike",
             "oauth2": "Manage OAuth2 applications. Client secrets are write-only, and a change can move where the provider sends authorization codes",
             "license": "Read, apply and remove the license key",
             "token": "List, inspect and revoke access tokens and read their audit logs, which record who read which account. Cannot create tokens",
             "provisioning": "Add and reconfigure email accounts and SMTP gateways, including where they connect. A stored credential is sent to whatever host the record names after the change",
-            "webhook-deliveries": "List, retry and remove the webhook deliveries that failed for good. A listing names the account, folder and message each failed event was about, across every account",
+            "webhook-deliveries": "List the webhook deliveries that failed for good or are still queued, and retry or remove the failed ones. A listing names the account, folder and message each event was about, across every account",
             "webhook-routes": "Create, change, test and delete custom webhook routes, which send events, message text included, to the URL they name. A restricted token writes the code-free filter only, never scripts, and only to hosts listed in the webhookRouteTargetHosts setting",
+            "webhook-target": "Move the global webhook target, which receives the events of every account, message text included. A restricted token may use only hosts listed in the webhookRouteTargetHosts setting, and is refused while custom headers are set for the target",
             "calendar": "Read and change calendars and events, answer invitations and check free/busy. A change to an event with attendees makes the provider email them",
             "contacts": "Read and change address books and contacts",
             "tasks": "Read and change task lists and tasks"
@@ -15967,6 +16550,7 @@
           "token",
           "webhook-deliveries",
           "webhook-routes",
+          "webhook-target",
           "provisioning",
           "calendar",
           "contacts",
@@ -15975,7 +16559,7 @@
       },
       "TokenGroups": {
         "type": "array",
-        "description": "Which parts of the API this token may reach. Omitted, the token reaches every section except the instance sections (`settings`, `oauth2`, `license`, `token`, `webhook-deliveries`, `webhook-routes`, `provisioning`, `calendar`, `contacts`, `tasks`), which have to be named",
+        "description": "Which parts of the API this token may reach. Omitted, the token reaches every section except the instance sections (`settings`, `oauth2`, `license`, `token`, `webhook-deliveries`, `webhook-routes`, `webhook-target`, `provisioning`, `calendar`, `contacts`, `tasks`), which have to be named",
         "example": [
           "message",
           "mailbox"
@@ -17307,9 +17891,74 @@
           }
         }
       },
+      "CheckWebhookRoutePayload": {
+        "type": "object",
+        "description": "Check this event, in the form a webhook carries it: `event`, `account`, `path` and `data`",
+        "example": {
+          "event": "messageNew",
+          "account": "example",
+          "path": "INBOX",
+          "data": {
+            "subject": "Hello"
+          }
+        }
+      },
+      "CheckWebhookRouteRequest": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "description": "Check a sample of this webhook event, for example `messageNew` or `messageSent`",
+            "example": "messageNew",
+            "maxLength": 64
+          },
+          "payload": {
+            "$ref": "#/components/schemas/CheckWebhookRoutePayload"
+          }
+        }
+      },
+      "CheckWebhookRouteBody": {
+        "type": "object",
+        "description": "What the receiver would get. Only present if matches=true",
+        "example": {
+          "event": "messageNew",
+          "account": "example",
+          "data": {
+            "subject": "Hello"
+          }
+        }
+      },
+      "CheckWebhookRouteResponse": {
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "boolean",
+            "description": "Does the route select the event",
+            "example": false
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the event is not selected. Only present if matches=false",
+            "example": "the route takes no events"
+          },
+          "body": {
+            "$ref": "#/components/schemas/CheckWebhookRouteBody"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Is the route enabled. A disabled route delivers nothing",
+            "example": true
+          },
+          "webhooksEnabled": {
+            "type": "boolean",
+            "description": "Are webhooks enabled for the instance. Nothing is delivered while they are not",
+            "example": true
+          }
+        }
+      },
       "TestWebhookEvent": {
         "type": "string",
-        "description": "What to send. The default `test` event checks the connection and the signature. Any other value sends a sample of that event, marked `test: true` and naming a placeholder account, so the receiver can be checked against the payload it will get",
+        "description": "The default `test` event checks the connection and the signature. Any other value sends a sample of that event, marked `test: true` and naming a placeholder account",
         "example": "messageNew",
         "default": "test",
         "enum": [
@@ -17413,6 +18062,44 @@
             "type": "integer",
             "description": "HTTP status the receiver answered with, when it answered with an error",
             "example": 503
+          }
+        }
+      },
+      "SetWebhookTargetRequest": {
+        "type": "object",
+        "properties": {
+          "targetUrl": {
+            "type": "string",
+            "description": "Where to post webhook events",
+            "example": "https://hooks.example.com/emailengine",
+            "maxLength": 2048,
+            "x-format": {
+              "uri": {
+                "scheme": [
+                  "http",
+                  "https"
+                ],
+                "allowRelative": false
+              }
+            }
+          }
+        },
+        "required": [
+          "targetUrl"
+        ]
+      },
+      "SetWebhookTargetResponse": {
+        "type": "object",
+        "properties": {
+          "updated": {
+            "type": "boolean",
+            "description": "Did the target change. False when it was already the target",
+            "example": true
+          },
+          "webhooksEnabled": {
+            "type": "boolean",
+            "description": "Are webhooks enabled. Nothing is delivered while they are not",
+            "example": true
           }
         }
       },
@@ -31461,6 +32148,162 @@
         "x-ee-group": "webhook-deliveries"
       }
     },
+    "/v1/account/{account}/webhooks/queued": {
+      "get": {
+        "summary": "List queued webhook deliveries of an account",
+        "operationId": "getV1AccountAccountWebhooksQueued",
+        "description": "Lists the webhook deliveries that have not been made yet, one queue state at a time. Each entry says what the event is about, when a delayed one is due and why its last attempt failed; the event payload itself is not included. With an account or a route filter only the head of the state is scanned, and `scanLimited` says when the scan stopped before the end.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          },
+          {
+            "name": "account",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "Unique identifier for the email account",
+              "example": "user123",
+              "maxLength": 256,
+              "x-convert": {
+                "trim": true
+              }
+            },
+            "description": "Unique identifier for the email account",
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "description": "Page number (zero indexed, so use 0 for first page)",
+              "example": 0,
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "description": "Page number (zero indexed, so use 0 for first page)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "description": "How many entries per page",
+              "example": 20,
+              "default": 20,
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "description": "How many entries per page"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Which deliveries to list: `waiting` for a free worker (or for a paused queue), `delayed` until a retry or a penalised target is due, or `active`, being sent right now",
+              "example": "delayed",
+              "default": "waiting",
+              "enum": [
+                "waiting",
+                "delayed",
+                "active"
+              ]
+            },
+            "description": "Which deliveries to list: `waiting` for a free worker (or for a paused queue), `delayed` until a retry or a penalised target is due, or `active`, being sent right now"
+          },
+          {
+            "name": "webhookRoute",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "List only the deliveries of this custom webhook route",
+              "example": "AAABgS-UcAYAAAABAA",
+              "maxLength": 256
+            },
+            "description": "List only the deliveries of this custom webhook route"
+          }
+        ],
+        "tags": [
+          "Webhooks"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a page of queued webhook deliveries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueuedWebhookDeliveriesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-action": "read",
+        "x-ee-group": "webhook-deliveries"
+      }
+    },
     "/v1/accounts": {
       "get": {
         "summary": "List accounts",
@@ -33594,6 +34437,94 @@
         },
         "x-ee-action": "read",
         "x-ee-group": "gateway"
+      }
+    },
+    "/v1/instance/health": {
+      "get": {
+        "summary": "Return instance health",
+        "operationId": "getV1InstanceHealth",
+        "description": "Returns what needs attention on this instance, and the state behind it: worker threads, queues, webhook delivery, AI processing, the built-in SMTP and IMAP servers, TLS certificates and OAuth2 applications. It names no webhook target, hostname or key; a failure is described by its code and HTTP status. For a liveness probe use `/health` instead.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          }
+        ],
+        "tags": [
+          "Stats"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the health of this instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceHealthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-action": "read",
+        "x-ee-group": "diagnostics"
       }
     },
     "/v1/license": {
@@ -36703,6 +37634,104 @@
         "x-ee-group": "settings"
       }
     },
+    "/v1/settings/aiFilter/check": {
+      "post": {
+        "summary": "Check AI processing filter",
+        "operationId": "postV1SettingsAifilterCheck",
+        "description": "Tells whether the stored `openAiPreProcessingFilter` selects an email for AI processing, and why not. Nothing is sent to the AI provider. The answer is about the filter: `processingEnabled` tells whether AI processing is on and has an API key. When the deprecated filter script is in use there is nothing to check.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          }
+        ],
+        "tags": [
+          "Settings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckAiFilterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the decision of the filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckAiFilterResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-impact": "readonly",
+        "x-ee-action": "read",
+        "x-ee-group": "settings"
+      }
+    },
     "/v1/settings/queue/{queue}": {
       "get": {
         "summary": "Show queue information",
@@ -39013,6 +40042,126 @@
         "x-ee-group": "webhook-routes"
       }
     },
+    "/v1/webhookRoutes/webhookRoute/{webhookRoute}/check": {
+      "post": {
+        "summary": "Check webhook route filter",
+        "operationId": "postV1WebhookroutesWebhookrouteWebhookrouteCheck",
+        "description": "Tells whether the filter of a webhook route selects an event, and why not, or the body the receiver would get. Send either `event`, to check a sample of that event from an account the route covers, or `payload`, a whole event as a webhook carries it. Nothing is delivered. The answer is about the filter: `enabled` and `webhooksEnabled` tell whether the route and the instance's webhooks are on. A route that runs scripts can not be checked.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          },
+          {
+            "name": "webhookRoute",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "description": "Webhook route ID",
+              "example": "AAABgS-UcAYAAAABAA",
+              "maxLength": 256
+            },
+            "description": "Webhook route ID",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Webhooks"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckWebhookRouteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the decision of the filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckWebhookRouteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found - the requested entity (account, message, mailbox, etc.) does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-impact": "readonly",
+        "x-ee-action": "read",
+        "x-ee-group": "webhook"
+      }
+    },
     "/v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
       "post": {
         "summary": "Test webhook route",
@@ -39499,6 +40648,258 @@
         },
         "x-ee-action": "write",
         "x-ee-group": "webhook-deliveries"
+      }
+    },
+    "/v1/webhooks/queued": {
+      "get": {
+        "summary": "List queued webhook deliveries",
+        "operationId": "getV1WebhooksQueued",
+        "description": "Lists the webhook deliveries that have not been made yet, one queue state at a time. Each entry says what the event is about, when a delayed one is due and why its last attempt failed; the event payload itself is not included. With an account or a route filter only the head of the state is scanned, and `scanLimited` says when the scan stopped before the end.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "description": "Page number (zero indexed, so use 0 for first page)",
+              "example": 0,
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1048576
+            },
+            "description": "Page number (zero indexed, so use 0 for first page)"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "description": "How many entries per page",
+              "example": 20,
+              "default": 20,
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "description": "How many entries per page"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Which deliveries to list: `waiting` for a free worker (or for a paused queue), `delayed` until a retry or a penalised target is due, or `active`, being sent right now",
+              "example": "delayed",
+              "default": "waiting",
+              "enum": [
+                "waiting",
+                "delayed",
+                "active"
+              ]
+            },
+            "description": "Which deliveries to list: `waiting` for a free worker (or for a paused queue), `delayed` until a retry or a penalised target is due, or `active`, being sent right now"
+          },
+          {
+            "name": "webhookRoute",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "List only the deliveries of this custom webhook route",
+              "example": "AAABgS-UcAYAAAABAA",
+              "maxLength": 256
+            },
+            "description": "List only the deliveries of this custom webhook route"
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "List only the deliveries of this account",
+              "example": "user123",
+              "maxLength": 256,
+              "x-convert": {
+                "trim": true
+              }
+            },
+            "description": "List only the deliveries of this account"
+          }
+        ],
+        "tags": [
+          "Webhooks"
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a page of queued webhook deliveries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueuedWebhookDeliveriesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-action": "read",
+        "x-ee-group": "webhook-deliveries"
+      }
+    },
+    "/v1/webhooks/target": {
+      "put": {
+        "summary": "Set global webhook target",
+        "operationId": "putV1WebhooksTarget",
+        "description": "Sets the URL that receives the webhook events of every account without a target of its own, events already queued included. A token with restricted permissions may use only https hosts listed in the `webhookRouteTargetHosts` setting, and is refused while custom headers are set for the global target. Until an administrator or an unrestricted token saves the target, deliveries to a target set by such a token follow no redirects and leave out the custom headers of accounts. This does not enable webhooks: `webhooksEnabled` in the response tells whether they are on.",
+        "parameters": [
+          {
+            "name": "x-ee-timeout",
+            "in": "header",
+            "schema": {
+              "type": "integer",
+              "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect",
+              "example": 30000,
+              "minimum": 0,
+              "maximum": 7200000
+            },
+            "description": "Request timeout in milliseconds. Raises the command timeout above the EENGINE_TIMEOUT default for a long-running request; a value below the default has no effect"
+          }
+        ],
+        "tags": [
+          "Webhooks"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetWebhookTargetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns whether the target changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetWebhookTargetResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input - the path parameters, query arguments, or request payload did not pass validation. Also returned when the email server refused the request, in which case the response carries a code and the server response instead of a field list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed - the access token is missing, invalid, or was not accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied - the access token does not grant permission for this operation (token scope, account, or IP address restriction)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDeniedErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - too many requests were made with this access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RateLimitErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error - an unexpected error occurred while processing the request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-ee-action": "write",
+        "x-ee-group": "webhook-target"
       }
     },
     "/v1/webhooks/test": {

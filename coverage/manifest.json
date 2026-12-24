@@ -1703,6 +1703,10 @@
             "status": "planned",
             "phase": 3
         },
+        "route:GET /v1/account/{account}/webhooks/queued": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: queued deliveries are listed by state, for the instance and for one account"]
+        },
         "route:GET /v1/accounts": {
             "status": "covered",
             "scenarios": [
@@ -1738,6 +1742,10 @@
         "route:GET /v1/gateways": {
             "status": "covered",
             "scenarios": ["narrowed-tokens: a 404 carries code NotFound, and the list filters narrow"]
+        },
+        "route:GET /v1/instance/health": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: the instance health tells what needs attention and names no target"]
         },
         "route:GET /v1/license": {
             "status": "covered",
@@ -1826,6 +1834,10 @@
         "route:GET /v1/webhooks/failed": {
             "status": "planned",
             "phase": 5
+        },
+        "route:GET /v1/webhooks/queued": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: queued deliveries are listed by state, for the instance and for one account"]
         },
         "route:POST /accounts/new": {
             "status": "planned",
@@ -2461,6 +2473,10 @@
                 "locales: every listed locale is accepted as the default locale and read back"
             ]
         },
+        "route:POST /v1/settings/aiFilter/check": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: the AI processing filter answers which message it selects"]
+        },
         "route:POST /v1/templates/template": {
             "status": "covered",
             "scenarios": ["templates: a template is created, read back, changed, listed and deleted, alone and with its account"]
@@ -2487,6 +2503,10 @@
                 "webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"
             ]
         },
+        "route:POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/check": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: the stored filter of a route is checked without delivering, and a script is never run"]
+        },
         "route:POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
             "status": "planned",
             "phase": 5
@@ -2496,8 +2516,8 @@
             "phase": 5
         },
         "route:POST /v1/webhooks/test": {
-            "status": "planned",
-            "phase": 5
+            "status": "covered",
+            "scenarios": ["webhook-observability: a failed test delivery gives its message to an unrestricted token only"]
         },
         "route:PUT /v1/account/{account}": {
             "status": "covered",
@@ -2606,6 +2626,10 @@
         "route:PUT /v1/webhookRoutes/webhookRoute/{webhookRoute}": {
             "status": "covered",
             "scenarios": ["webhook-routes: with the group it writes the filter, to listed hosts only, and a move clears the stored headers"]
+        },
+        "route:PUT /v1/webhooks/target": {
+            "status": "covered",
+            "scenarios": ["webhook-observability: a restricted token moves the global webhook target to an allowed host only"]
         },
         "runtime:log-fields": {
             "status": "planned",

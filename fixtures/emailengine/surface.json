@@ -1874,6 +1874,12 @@
         },
         {
             "method": "GET",
+            "path": "/v1/account/{account}/webhooks/queued",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "GET",
             "path": "/v1/accounts",
             "auth": "api-token/required",
             "surface": "api"
@@ -1977,6 +1983,12 @@
         {
             "method": "GET",
             "path": "/v1/gateways",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "GET",
+            "path": "/v1/instance/health",
             "auth": "api-token/required",
             "surface": "api"
         },
@@ -2091,6 +2103,12 @@
         {
             "method": "POST",
             "path": "/v1/settings",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "POST",
+            "path": "/v1/settings/aiFilter/check",
             "auth": "api-token/required",
             "surface": "api"
         },
@@ -2234,6 +2252,12 @@
         },
         {
             "method": "POST",
+            "path": "/v1/webhookRoutes/webhookRoute/{webhookRoute}/check",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "POST",
             "path": "/v1/webhookRoutes/webhookRoute/{webhookRoute}/test",
             "auth": "api-token/required",
             "surface": "api"
@@ -2253,6 +2277,18 @@
         {
             "method": "POST",
             "path": "/v1/webhooks/failed/{delivery}/retry",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "GET",
+            "path": "/v1/webhooks/queued",
+            "auth": "api-token/required",
+            "surface": "api"
+        },
+        {
+            "method": "PUT",
+            "path": "/v1/webhooks/target",
             "auth": "api-token/required",
             "surface": "api"
         },
