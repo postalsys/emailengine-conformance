@@ -57,13 +57,13 @@ test('an IMAP account is added through the hosted form and connects', { skip, ti
 
     // the server settings step: example.com publishes nothing autodiscovery can use, so the user enters them, in the
     // IMAP and SMTP groups
-    await page.getByText('Server settings could not be detected automatically').waitFor();
+    await page.getByText("We couldn't find the mail server settings").waitFor();
     for (const [name, server] of [
         ['IMAP', imap],
         ['SMTP', smtp]
     ] as const) {
         const section = page.getByRole('group', { name });
-        await section.getByRole('textbox', { name: 'Hostname' }).fill(server.host);
+        await section.getByRole('textbox', { name: 'Server address' }).fill(server.host);
         await section.getByRole('spinbutton', { name: 'Port' }).fill(String(server.port));
         await section.getByRole('checkbox', { name: 'Use TLS' }).setChecked(server.secure);
         assert.equal(await section.getByRole('textbox', { name: 'Username' }).inputValue(), email);

@@ -449,6 +449,12 @@
     "POST /v1/account/{account}/webhooks/failed/{delivery}/retry": {
         "status": 404
     },
+    "GET /v1/account/{account}/webhooks/queued": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
     "GET /v1/accounts": {
         "status": 400,
         "error": "Bad Request",
@@ -542,6 +548,9 @@
         "message": "Invalid input",
         "fields": ["__conformance_unknown__"]
     },
+    "GET /v1/instance/health": {
+        "status": 200
+    },
     "GET /v1/license": {
         "status": 200
     },
@@ -622,6 +631,12 @@
         "error": "Bad Request",
         "message": "Invalid input",
         "fields": ["__conformance_unknown__"]
+    },
+    "POST /v1/settings/aiFilter/check": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "message"]
     },
     "GET /v1/settings/queue/{queue}": {
         "status": 400,
@@ -746,6 +761,12 @@
         "message": "Invalid input",
         "fields": ["__conformance_unknown__"]
     },
+    "POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/check": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["", "__conformance_unknown__"]
+    },
     "POST /v1/webhookRoutes/webhookRoute/{webhookRoute}/test": {
         "status": 400,
         "error": "Bad Request",
@@ -763,6 +784,18 @@
     },
     "POST /v1/webhooks/failed/{delivery}/retry": {
         "status": 404
+    },
+    "GET /v1/webhooks/queued": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__"]
+    },
+    "PUT /v1/webhooks/target": {
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Invalid input",
+        "fields": ["__conformance_unknown__", "targetUrl"]
     },
     "POST /v1/webhooks/test": {
         "status": 400,
