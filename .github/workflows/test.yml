@@ -31,8 +31,8 @@ jobs:
             - name: Check formatting
               run: npm run format:check
 
-    # The suite has to run on every platform pull request CI covers for EmailEngine (Linux x64,
-    # macOS arm64, Windows x64), on the oldest Node EmailEngine supports and the current one
+    # The suite has to run on Linux x64 and Windows x64, on the oldest Node EmailEngine supports and
+    # the current one. macOS is run locally: GitHub often has no macOS runner to give
     test:
         name: Tests (${{ matrix.os }}, Node ${{ matrix.node }})
         runs-on: ${{ matrix.os }}
@@ -40,7 +40,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                os: [ubuntu-24.04, macos-15, windows-2025]
+                os: [ubuntu-24.04, windows-2025]
                 node: ['22.19.0', '24']
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,10 +53,8 @@ jobs:
             - name: Run tests
               run: npm test
 
-    # The scenarios against EmailEngine's master branch, on every platform pull request CI covers
-    # for EmailEngine. The build is started from its source (node bin/emailengine.js); Redis comes
-    # from a service container on Linux, Homebrew on macOS and Memurai on Windows, which cannot
-    # run service containers. A run without the EE_CI_LICENSE_TOKEN secret (a fork) runs unlicensed
+    # The scenarios against EmailEngine's master branch, on Linux and Windows. The build is started from its source (node bin/emailengine.js); Redis comes
+    # from a service container on Linux and Memurai on Windows, which cannot run service containers. A run without the EE_CI_LICENSE_TOKEN secret (a fork) runs unlicensed
     scenarios:
         name: Scenarios (${{ matrix.os }})
         runs-on: ${{ matrix.os }}
@@ -65,7 +63,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                os: [ubuntu-24.04, macos-15, windows-2025]
+                os: [ubuntu-24.04, windows-2025]
         services:
             redis:
                 image: ${{ matrix.os == 'ubuntu-24.04' && 'redis:8.2.10-alpine' || '' }}
@@ -91,19 +89,6 @@ jobs:
               run: |
                   for i in $(seq 1 30); do
                       if (exec 3<>/dev/tcp/127.0.0.1/6379) 2>/dev/null; then exit 0; fi
-                      sleep 1
-                  done
-                  echo "redis never answered" >&2
-                  exit 1
-            - name: Start Redis (macOS)
-              if: runner.os == 'macOS'
-              env:
-                  HOMEBREW_NO_AUTO_UPDATE: '1'
-              run: |
-                  brew install redis
-                  redis-server --daemonize yes
-                  for i in $(seq 1 30); do
-                      if redis-cli ping; then exit 0; fi
                       sleep 1
                   done
                   echo "redis never answered" >&2

@@ -27,7 +27,7 @@ Each CI job mints a license of at most 24 hours from `POST https://postalsys.com
 ## Code rules
 
 - TypeScript that Node can run by stripping types: `erasableSyntaxOnly` (no enums, no parameter properties, no namespaces). Relative imports carry the `.ts` extension.
-- Node 22.19 is the minimum, as for EmailEngine. CI runs 22.19.0 and 24 on Linux x64, macOS arm64 and Windows x64, so no shelling out to Unix tools and no platform-specific paths.
+- Node 22.19 is the minimum, as for EmailEngine. CI runs 22.19.0 and 24 on Linux x64 and Windows x64, and macOS arm64 is run locally, so no shelling out to Unix tools and no platform-specific paths.
 - Never use em or en dashes, or emojis, anywhere.
 - Actions are pinned to commit SHAs with a version comment; Dependabot keeps them current.
 - No AI attribution lines (Co-Authored-By, "Generated with") in commits or pull requests.
