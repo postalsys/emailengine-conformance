@@ -176,21 +176,53 @@
             "status": "planned",
             "phase": 2
         },
+        "cli:accounts": {
+            "status": "covered",
+            "scenarios": ["operator-cli: a paused account is disconnected and refuses requests until it is started"]
+        },
+        "cli:accounts pause": {
+            "status": "covered",
+            "scenarios": ["operator-cli: a paused account is disconnected and refuses requests until it is started"]
+        },
+        "cli:accounts paused": {
+            "status": "covered",
+            "scenarios": [
+                "operator-cli: a paused account is disconnected and refuses requests until it is started",
+                "operator-cli: an account comes back paused from an encrypted export"
+            ]
+        },
+        "cli:accounts start": {
+            "status": "covered",
+            "scenarios": ["operator-cli: a paused account is disconnected and refuses requests until it is started"]
+        },
         "cli:check-bounce": {
             "status": "planned",
             "phase": 2
+        },
+        "cli:console": {
+            "status": "planned",
+            "phase": 2,
+            "note": "a screen in the terminal; it runs only in one, so a scenario needs a pseudo-terminal"
+        },
+        "cli:doctor": {
+            "status": "covered",
+            "scenarios": ["operator-cli: the doctor finds nothing to repair in a database only the build has written to"]
         },
         "cli:encrypt": {
             "status": "planned",
             "phase": 2
         },
         "cli:export": {
-            "status": "planned",
-            "phase": 2
+            "status": "covered",
+            "scenarios": ["operator-cli: an account comes back paused from an encrypted export"]
         },
         "cli:help": {
             "status": "planned",
             "phase": 2
+        },
+        "cli:import": {
+            "status": "covered",
+            "scenarios": ["operator-cli: an account comes back paused from an encrypted export"]
         },
         "cli:license": {
             "status": "planned",
@@ -338,6 +370,10 @@
         "env:EENGINE_EXPORT_MAX_AGE": {
             "status": "planned",
             "phase": 2
+        },
+        "env:EENGINE_EXPORT_PASSPHRASE": {
+            "status": "covered",
+            "scenarios": ["operator-cli: an account comes back paused from an encrypted export"]
         },
         "env:EENGINE_EXPORT_PATH": {
             "status": "planned",
