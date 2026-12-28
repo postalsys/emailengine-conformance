@@ -442,6 +442,9 @@
                 }
             ],
             "messageId": "<otp@example.com>",
+            "headers": {
+                "otp-token": ["\"482910\"; origin=\"https://login.example.com\""]
+            },
             "text": {
                 "plain": "Your code is 482910.\n",
                 "hasMore": false
