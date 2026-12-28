@@ -238,7 +238,10 @@
         },
         "cli:password": {
             "status": "covered",
-            "scenarios": ["mcp-oauth: an approval redeems into a token that works at /mcp with the read tools only"]
+            "scenarios": [
+                "mcp-oauth: an approval redeems into a token that works at /mcp with the read tools only",
+                "operator-cli: ending the admin sessions signs out a running build and keeps the password"
+            ]
         },
         "cli:scan": {
             "status": "planned",
