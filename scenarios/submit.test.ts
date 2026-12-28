@@ -52,6 +52,16 @@ after(async () => {
     await Promise.allSettled([instance?.stop(), webhooks?.close(), imapkit?.stop()]);
 });
 
+test('a message nobody would receive is refused instead of queued', { skip }, async () => {
+    for (const payload of [{ subject: 'x', text: 'y' }, { raw: Buffer.from('Subject: x\r\n\r\ny').toString('base64') }]) {
+        const res = await instance.api('POST', `/v1/account/${ACCOUNT}/submit`, payload);
+        assert.equal(res.status, 400, JSON.stringify(res.body));
+        assert.equal((res.body as { code: string }).code, 'NoRecipients');
+    }
+    const outbox = await instance.api('GET', '/v1/outbox');
+    assert.equal((outbox.body as { total: number }).total, 0, JSON.stringify(outbox.body));
+});
+
 test('a submitted message is queued, sent over SMTP and reaches the server', { skip }, async () => {
     const submitted = await instance.api('POST', `/v1/account/${ACCOUNT}/submit`, {
         from: { name: 'Sender', address: `${user}@example.com` },

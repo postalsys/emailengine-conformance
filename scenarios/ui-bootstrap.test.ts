@@ -31,6 +31,12 @@ after(async () => {
     await instance?.stop();
 });
 
+test('without a license the API refuses from the first request on, not some time after the start', async () => {
+    const res = await instance.api('GET', '/v1/accounts');
+    assert.equal(res.status, 403, JSON.stringify(res.body));
+    assert.equal((res.body as { code: string }).code, 'LicenseRequired');
+});
+
 test('without a password the dashboard says so, and the password set from it protects the admin UI', { timeout: 60000 }, async () => {
     await page.goto('/admin');
     await page.getByText('Authentication not enabled').waitFor();

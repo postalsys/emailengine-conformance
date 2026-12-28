@@ -154,6 +154,9 @@ export async function startInstance(options: InstanceOptions = {}, config: SutCo
                 EENGINE_EXPORT_PATH: exportDir
             },
             licenseFile ? { EENGINE_PREPARED_LICENSE: licenseFile } : {},
+            // A run without a CI token still covers what needs no worker: the Node build then checks its license ten
+            // minutes in instead of at the start. A build that does not know the variable ignores it
+            licenseFile || options.unlicensed ? {} : { APPCONF_service_deferLicenseCheck: 'true' },
             options.settings ? { EENGINE_SETTINGS: JSON.stringify(options.settings) } : {},
             options.env || {}
         );

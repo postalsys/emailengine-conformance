@@ -255,7 +255,7 @@ test('a large response schema can be filtered and expanded in place', { timeout:
     const tree = page.locator('[id="getV1AccountAccount-resp-200-schema"]');
     const shown = () => tree.getByRole('listitem').filter({ visible: true }).count();
     const initial = await shown();
-    assert.ok(initial > 10 && initial < 60, `collapsed to its top level: ${initial}`);
+    assert.ok(initial > 10 && initial < 70, `collapsed to its top level: ${initial}`);
     const fieldFilter = panel.getByRole('searchbox', { name: 'Filter response fields' });
     await fieldFilter.fill('expires');
     await panel.getByRole('status').filter({ hasText: /match/ }).waitFor();

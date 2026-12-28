@@ -210,6 +210,8 @@ test('a mailbox is created, renamed, unsubscribed, and takes a moved message', {
     assert.deepEqual([both.body.path, both.body.newPath, both.body.renamed, both.body.subscribed], ['My Renamed Folder', 'My Final Folder', true, true]);
     assert.ok(await listed('My Final Folder'));
 
+    const refused = await api('PUT', `/v1/account/${ACCOUNT}/message/${message2.id}/move`, { path: 'No Such Folder' });
+    assert.equal(refused.status, 404, `a move to a folder that does not exist: ${JSON.stringify(refused.body)}`);
     const moved = await api('PUT', `/v1/account/${ACCOUNT}/message/${message2.id}/move`, { path: 'My Final Folder' });
     assert.equal(moved.status, 200, JSON.stringify(moved.body));
     assert.equal(moved.body.path, 'My Final Folder');

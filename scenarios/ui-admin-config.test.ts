@@ -368,7 +368,7 @@ test('general: the language override is explained, the timezones are current, an
     const timezone = page.getByRole('combobox', { name: 'Timezone' });
     assert.equal(await timezone.locator('option[value="Europe/Kyiv"]').textContent(), 'Europe/Kyiv (GMT+02:00)');
     assert.equal(await timezone.locator('option[value="Europe/Kiev"]').count(), 0, 'the old name is gone');
-    await button('Clear completed jobs').click();
+    await button('Clear finished jobs').click();
     await page.getByText('Cleanup request sent').waitFor();
     assert.deepEqual(browser.takeErrors(), []);
 });
