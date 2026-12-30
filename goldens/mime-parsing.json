@@ -75,7 +75,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><p>See <img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=\"></p></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><p>See <img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=\"></p></section></div>"
     },
     "autoreply-rfc3834-01.eml": {
         "path": "INBOX",
@@ -424,7 +424,7 @@
         "isAutoReply": true,
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div>This email inbox (<a href=\"mailto:kijitora@example.com\" target=\"_blank\" rel=\"noopener noreferrer\">kijitora@example.com</a>) is no longer in use. Please contact someone else at Example or visit https://www.example.com/en/contact for assistance.</div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section>This email inbox (<a href=\"mailto:kijitora@example.com\" target=\"_blank\" rel=\"noopener noreferrer\">kijitora@example.com</a>) is no longer in use. Please contact someone else at Example or visit https://www.example.com/en/contact for assistance.</section></div>"
     },
     "bounce-delayed.eml": {
         "path": "INBOX",
@@ -1056,7 +1056,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><span>html sectionÜ</span></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><span>html sectionÜ</span></section></div>"
     },
     "mailparser-delivery-status.eml": {
         "path": "INBOX",
@@ -1123,7 +1123,7 @@
         "messageSpecialUse": "\\Inbox",
         "isBounce": true,
         "relatedMessageId": "<xxxxx@email.amazonses.com>",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><div>Hi, <div>&nbsp;</div><div>test email</div></div></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><div>Hi, <div>&nbsp;</div><div>test email</div></div></section></div>"
     },
     "mailparser-mixed.eml": {
         "path": "INBOX",
@@ -1141,7 +1141,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><hr> This e-mail message has been scanned for Viruses and Content and cleared <hr></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><hr> This e-mail message has been scanned for Viruses and Content and cleared <hr></section></div>"
     },
     "mailparser-nested.eml": {
         "path": "INBOX",
@@ -1174,7 +1174,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><p>Dear Sir</p><p>Good evening.</p><p></p><p>The footer</p></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><p>Dear Sir</p><p>Good evening.</p><p></p><p>The footer</p></section></div>"
     },
     "no-content-type.eml": {
         "path": "INBOX",
@@ -1399,7 +1399,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div style=\"background: url(https://evil.example.net/bg.png);\"><p class=\"x\" style=\"color: blue; behavior: url(x.htc);\">Click <a target=\"_blank\" rel=\"noopener noreferrer\">here</a> or <a href=\"https://example.com/ok\" target=\"_blank\" rel=\"noopener noreferrer\">there</a>.</p> Send <img src=\"x\"><a target=\"_blank\" rel=\"noopener noreferrer\">data link</a></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section style=\"background: url(https://evil.example.net/bg.png);\"><p class=\"x\" style=\"color: blue; behavior: url(x.htc);\">Click <a target=\"_blank\" rel=\"noopener noreferrer\">here</a> or <a href=\"https://example.com/ok\" target=\"_blank\" rel=\"noopener noreferrer\">there</a>.</p> Send <img src=\"x\"><a target=\"_blank\" rel=\"noopener noreferrer\">data link</a></section></div>"
     },
     "webhtml-images.eml": {
         "path": "INBOX",
@@ -1453,7 +1453,7 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><table width=\"600\"><tbody><tr><td><img src=\"https://cdn.example.com/hero.png\" width=\"600\" alt=\"Hero\"><img src=\"https://track.example.com/open?id=1\" width=\"1\" height=\"1\"><img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=\" alt=\"Logo\"></td></tr></tbody></table><p style=\"font-family:Arial;font-size:14px\">Read <a href=\"https://example.com/article\" target=\"_blank\" rel=\"noopener noreferrer\">the article</a>.</p></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><table width=\"600\"><tbody><tr><td><img src=\"https://cdn.example.com/hero.png\" width=\"600\" alt=\"Hero\"><img src=\"https://track.example.com/open?id=1\" width=\"1\" height=\"1\"><img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=\" alt=\"Logo\"></td></tr></tbody></table><p style=\"font-family:Arial;font-size:14px\">Read <a href=\"https://example.com/article\" target=\"_blank\" rel=\"noopener noreferrer\">the article</a>.</p></section></div>"
     },
     "webhtml-quoted-thread.eml": {
         "path": "INBOX",
@@ -1499,6 +1499,6 @@
         },
         "specialUse": "\\Inbox",
         "messageSpecialUse": "\\Inbox",
-        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><div><div>Sounds good, see you at noon.</div><br><details class=\"ee-collapsed-thread\"><summary class=\"ee-collapsed-thread-toggle\"></summary><div class=\"gmail_quote\"><div class=\"gmail_attr\">On Mon, Dec 7, 2026 at 9:00 AM Alice &lt;alice@example.com&gt; wrote:<br></div><blockquote class=\"gmail_quote\" style=\"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex\">Lunch tomorrow? I was thinking of the new place on the corner, the one with the long tables by the window. They open at eleven and get busy after noon, so we should be there early.<br><br>Alice</blockquote></div></details></div></div>"
+        "webSafeHtml": "<div style=\"overflow: auto; contain: paint;\"><section><div>Sounds good, see you at noon.</div><br><details class=\"ee-collapsed-thread\"><summary class=\"ee-collapsed-thread-toggle\"></summary><div class=\"gmail_quote\"><div class=\"gmail_attr\">On Mon, Dec 7, 2026 at 9:00 AM Alice &lt;alice@example.com&gt; wrote:<br></div><blockquote class=\"gmail_quote\" style=\"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex\">Lunch tomorrow? I was thinking of the new place on the corner, the one with the long tables by the window. They open at eleven and get busy after noon, so we should be there early.<br><br>Alice</blockquote></div></details></section></div>"
     }
 }

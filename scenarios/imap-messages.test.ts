@@ -125,7 +125,7 @@ test('the text, an attachment, the details plain and web-safe, and the raw sourc
 
     const webSafe = (await api('GET', `/v1/account/${ACCOUNT}/message/${message2.id}?webSafeHtml=true`)).body;
     assert.equal(webSafe.text.plain, TEXT);
-    assert.equal(webSafe.text.html, `<div style="overflow: auto; contain: paint;"><div>${HTML}</div></div>`);
+    assert.equal(webSafe.text.html, `<div style="overflow: auto; contain: paint;"><section>${HTML}</section></div>`);
     assert.equal(webSafe.text.webSafe, true);
 
     // Markdown is one rendering in place of the parts, made from the web-safe HTML
