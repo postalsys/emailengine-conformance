@@ -7,6 +7,7 @@
 // - `password --end-sessions` signs everybody out of the admin UI of a running build, and the password still works
 // - `import` refuses a secret that is not the one the running build uses, also while nothing is encrypted yet
 // - `doctor` finds nothing to repair in a database only the build has written to
+// - `memory` measures what fills Redis, clears finished queue entries and refuses to clear accounts
 //
 // Pausing a connected account needs running workers, the rest does not.
 
@@ -142,6 +143,18 @@ test('the doctor finds nothing to repair in a database only the build has writte
         45000
     );
     assert.ok(report.results.length > 5);
+});
+
+test('memory use is measured, and only what is safe to lose can be cleared', { timeout: 60000 }, async () => {
+    const measured = JSON.parse(await run('memory', '--json')) as { used: number; groups: { id: string; keys: number; bytes: number; clearable: boolean }[] };
+    assert.ok(measured.used > 0);
+    const accounts = measured.groups.find(({ id }) => id === 'accounts');
+    assert.ok(accounts && accounts.keys > 0 && accounts.bytes > 0 && !accounts.clearable, JSON.stringify(accounts));
+
+    const refused = await instance.cli(['memory', '--clear', 'accounts', '--yes']);
+    assert.notEqual(refused.status, 0, 'accounts can not be cleared');
+    await run('memory', '--clear', 'queue-finished', '--yes');
+    assert.equal((await instance.api('GET', `/v1/account/${MOVED}`)).status, 200, 'the accounts are still there');
 });
 
 // Last, because the admin UI asks everybody to sign in from here on

@@ -195,10 +195,6 @@
             "status": "covered",
             "scenarios": ["operator-cli: a paused account is disconnected and refuses requests until it is started"]
         },
-        "cli:check-bounce": {
-            "status": "planned",
-            "phase": 2
-        },
         "cli:console": {
             "status": "planned",
             "phase": 2,
@@ -236,6 +232,10 @@
             "status": "planned",
             "phase": 2
         },
+        "cli:memory": {
+            "status": "covered",
+            "scenarios": ["operator-cli: memory use is measured, and only what is safe to lose can be cleared"]
+        },
         "cli:password": {
             "status": "covered",
             "scenarios": [
@@ -246,6 +246,10 @@
         "cli:scan": {
             "status": "planned",
             "phase": 2
+        },
+        "cli:setup": {
+            "status": "covered",
+            "scenarios": ["operator-setup: a build that was set up before its first start keeps every answer, and asks for the password"]
         },
         "cli:tokens": {
             "status": "covered",
